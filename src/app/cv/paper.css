@@ -395,3 +395,31 @@ body {
     break-before: page;
   }
 }
+#paper.application .appendix img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+@media screen {
+  .appendix {
+    border-top: 12px solid #101116;
+  }
+}
+@page visualAppendix {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  #paper.application .appendix {
+    page: visualAppendix;
+    break-before: page;
+    break-inside: avoid;
+  }
+  #paper.application .appendix img {
+    width: 210mm;
+    height: 296.5mm;
+    object-fit: contain;
+  }
+}

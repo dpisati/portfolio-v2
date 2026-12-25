@@ -57,3 +57,9 @@
     a:active { transform: scale(.96); }
   }
 }
+
+// The initial theme script runs before React loads. Show only the target mode.
+:global([data-theme="dark"]) .themeToggle > :last-child,
+:global([data-theme="light"]) .themeToggle > :first-child {
+  display: none;
+}

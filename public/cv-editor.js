@@ -227,63 +227,144 @@ for (const option of ["visual", "application"]) {
   };
 }
 
+function visual(v) {
+  return (
+    '<aside class="rail"><div><h1>' +
+    escape(v.name) +
+    '</h1><p class="position">' +
+    escape(v.title) +
+    "</p></div>" +
+    (v.rights ? "<section>" + title(v.rightsTitle) + escape(v.rights) + "</section>" : "") +
+    info(v.contactTitle, v.contact, false, false) +
+    info(v.socialTitle, v.social) +
+    info(v.languageTitle, v.languages, true) +
+    (v.skills.length
+      ? '<section class="sub">' +
+        title(v.skillsTitle) +
+        v.skills
+          .map((s) => '<div class="skill">' + escape(s.heading) + list(s.items) + "</div>")
+          .join("") +
+        "</section>"
+      : "") +
+    '</aside><div class="timeline">' +
+    (v.summary
+      ? '<section class="stage">' +
+        title(v.summaryTitle) +
+        '<p class="summary">' +
+        escape(v.summary) +
+        "</p></section>"
+      : "") +
+    (v.jobs.length
+      ? '<section class="stage experience">' +
+        title(v.jobsTitle) +
+        v.jobs.map(job).join("") +
+        "</section>"
+      : "") +
+    (v.schools.length
+      ? '<section class="stage">' +
+        title(v.educationTitle) +
+        '<div class="schools">' +
+        v.schools
+          .map(
+            (s) =>
+              '<div class="school">' +
+              brand(s) +
+              escape(s.degree) +
+              "<small>" +
+              escape(s.dates) +
+              "</small></div>",
+          )
+          .join("") +
+        "</div></section>"
+      : "") +
+    "</div>"
+  );
+}
+// Keep the visual page independent of viewport size and free of editor controls.
+function visualImage(v) {
+  const host = document.createElement("div");
+  host.style.cssText = "position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none";
+  const root = host.attachShadow({ mode: "closed" });
+  const style = element(
+    root,
+    "style",
+    Array.from($("paperStyle").sheet.cssRules)
+      .filter((rule) => rule instanceof CSSStyleRule)
+      .map((rule) => rule.cssText)
+      .join("\n"),
+  );
+  const paper = element(root, "article");
+  paper.id = "paper";
+  paper.innerHTML = visual(v);
+  document.body.append(host);
+  const width = paper.scrollWidth,
+    height = paper.scrollHeight;
+  host.remove();
+  const serializer = new XMLSerializer();
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="' +
+    width +
+    '" height="' +
+    height +
+    '" viewBox="0 0 ' +
+    width +
+    " " +
+    height +
+    '"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">' +
+    serializer.serializeToString(style) +
+    serializer.serializeToString(paper) +
+    "</div></foreignObject></svg>";
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+let appendixTimer;
+function appendVisual(v) {
+  const page = element($("paper"), "div");
+  page.className = "appendix";
+  const img = element(page, "img");
+  img.alt = "Visual CV";
+  $("print").disabled = $("download").disabled = true;
+  appendixTimer = setTimeout(
+    async () => {
+      if (!img.isConnected) return;
+      try {
+        img.src = visualImage(v);
+        await img.decode();
+        if (!img.isConnected) return;
+        // Flatten the page so PDF readers index the application text only once.
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth * 3;
+        canvas.height = img.naturalHeight * 3;
+        const context = canvas.getContext("2d");
+        context.fillStyle = "#fff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(img, 0, 0, canvas.width, canvas.height);
+        try {
+          const png = canvas.toDataURL("image/png");
+          if (png.startsWith("data:image/png")) img.src = png;
+        } catch {
+          // Some browsers restrict canvas export. The self-contained SVG still prints.
+        }
+        canvas.width = canvas.height = 0;
+        await img.decode();
+        if (img.isConnected) $("print").disabled = $("download").disabled = false;
+      } catch {
+        if (img.isConnected)
+          statusLine("Could not render the visual page. Switch layouts to retry.");
+      }
+    },
+    $("editor").hidden ? 0 : 220,
+  );
+}
+
 function render() {
   const v = versions[region];
   $("paper").classList.toggle("application", layout === "application");
   for (const option of ["visual", "application"])
     $(option).setAttribute("aria-pressed", String(layout === option));
-  $("paper").innerHTML =
-    layout === "application"
-      ? application(v)
-      : '<aside class="rail"><div><h1>' +
-        escape(v.name) +
-        '</h1><p class="position">' +
-        escape(v.title) +
-        "</p></div>" +
-        (v.rights ? "<section>" + title(v.rightsTitle) + escape(v.rights) + "</section>" : "") +
-        info(v.contactTitle, v.contact, false, false) +
-        info(v.socialTitle, v.social) +
-        info(v.languageTitle, v.languages, true) +
-        (v.skills.length
-          ? '<section class="sub">' +
-            title(v.skillsTitle) +
-            v.skills
-              .map((s) => '<div class="skill">' + escape(s.heading) + list(s.items) + "</div>")
-              .join("") +
-            "</section>"
-          : "") +
-        '</aside><div class="timeline">' +
-        (v.summary
-          ? '<section class="stage">' +
-            title(v.summaryTitle) +
-            '<p class="summary">' +
-            escape(v.summary) +
-            "</p></section>"
-          : "") +
-        (v.jobs.length
-          ? '<section class="stage experience">' +
-            title(v.jobsTitle) +
-            v.jobs.map(job).join("") +
-            "</section>"
-          : "") +
-        (v.schools.length
-          ? '<section class="stage">' +
-            title(v.educationTitle) +
-            '<div class="schools">' +
-            v.schools
-              .map(
-                (s) =>
-                  '<div class="school">' +
-                  brand(s) +
-                  escape(s.degree) +
-                  "<small>" +
-                  escape(s.dates) +
-                  "</small></div>",
-              )
-              .join("") +
-            "</div></section>"
-          : "") +
-        "</div>";
+  clearTimeout(appendixTimer);
+  $("print").disabled = $("download").disabled = false;
+  $("paper").innerHTML = layout === "application" ? application(v) : visual(v);
+  if (layout === "application") appendVisual(v);
   for (const r of Object.keys(regions)) $(r).setAttribute("aria-pressed", String(region === r));
   statusLine();
 }
@@ -291,12 +372,13 @@ function statusLine(message) {
   const paper = $("paper");
   const isApplication = layout === "application";
   const tooLong = isApplication
-    ? window.innerWidth > 820 && [...paper.children].some((sheet) => sheet.offsetHeight > 1136)
+    ? window.innerWidth > 820 &&
+      [...paper.querySelectorAll(".sheet")].some((sheet) => sheet.offsetHeight > 1136)
     : paper.scrollHeight > paper.clientHeight + 1;
   $("status").className = tooLong ? "warn" : "";
   $("status").textContent =
     (message || regions[region] + (dirty.has(region) ? " · Unsaved changes" : " · Private CV")) +
-    (isApplication ? " · Single column · Earlier roles condensed" : "") +
+    (isApplication ? " · Single column · Visual CV on final page" : "") +
     (tooLong ? " · Check page breaks in print preview." : "");
 }
 function changed() {

@@ -1,30 +1,19 @@
 "use client";
 
 import { ToggleButton, useTheme } from "@once-ui-system/core";
-import type React from "react";
-import { useEffect, useState } from "react";
+import styles from "./Header.module.scss";
 
-export const ThemeToggle: React.FC = () => {
-  const { resolvedTheme, setTheme } = useTheme();
-  const [currentTheme, setCurrentTheme] = useState("light");
-
-  useEffect(() => {
-    setCurrentTheme(resolvedTheme);
-  }, [resolvedTheme]);
-
-  const icon = currentTheme === "dark" ? "light" : "dark";
-  const nextTheme = currentTheme === "light" ? "dark" : "light";
-
-  const handleToggle = () => {
-    setTheme(nextTheme);
-  };
+export const ThemeToggle = () => {
+  const { setTheme } = useTheme();
 
   return (
     <ToggleButton
       size="l"
-      prefixIcon={icon}
-      onClick={handleToggle}
-      aria-label={`Switch to ${nextTheme} mode`}
+      className={styles.themeToggle}
+      prefixIcon="light"
+      suffixIcon="dark"
+      aria-label="Toggle light and dark mode"
+      onClick={() => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark")}
     />
   );
 };
