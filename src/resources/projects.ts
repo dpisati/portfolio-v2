@@ -85,9 +85,9 @@ export const projects: Project[] = [
     title: "ProWorkflow",
     tagline: "Redesigning a next-generation project management suite",
     role: "UX Designer & Frontend Developer",
-    timeframe: "Dec 2023 – Present",
+    timeframe: "Dec 2023 – Sep 2026",
     summary:
-      "Helping lead the design and frontend build of ProWorkflow's next generation of project management, time tracking, quoting and invoicing apps — from Figma mockups through to pixel-perfect React implementation.",
+      "I helped lead the design and frontend development of ProWorkflow’s project management, time tracking, quoting and invoicing apps, from early Figma mockups to the React implementation.",
     coverImage: "/images/projects/proworkflow-main.png",
     accentColor: "#FF5733",
     url: "https://proworkflow.com/",

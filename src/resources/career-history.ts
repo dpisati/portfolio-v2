@@ -27,12 +27,12 @@ export interface LegacyCareerEntry {
 export const careerHistory: LegacyCareerEntry[] = [
   syncaidaExperience,
   {
-    year: "Dec 2023 - Present",
+    year: "Dec 2023 – Sep 2026",
     slug: "proworkflow",
-    company: "Proworkflow",
+    company: "ProWorkflow",
     title: "UX Designer and Frontend Developer",
     description:
-      "I joined the team to help lead the design and frontend efforts for their next generation of project management tools. It’s been a fun challenge—I get to jump between Figma mockups to validate ideas with the team, and then hop into the codebase to make sure those designs come to life exactly as intended.",
+      "I helped design and build ProWorkflow’s project management tools. I worked with the team to test ideas in Figma, then implemented the designs in React.",
     tools: ["claude", "react", "typescript", "graphql", "material-ui", "tailwind", "playwright", "figma"],
     url: "https://proworkflow.com/",
     color: "#FF5733",

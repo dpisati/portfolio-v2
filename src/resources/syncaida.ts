@@ -21,13 +21,13 @@ export const syncaida = {
   role: "UX Designer & Frontend Developer",
   timeframe: "Sep 2026 – Present",
   summary:
-    "I design Syncaida’s layouts, components and interactions. I supervise Claude and Codex as they write the frontend code, then review every screen and interaction before it ships.",
+    "Syncaida is the first place I’ve worked where AI writes all the code. I design the user experience and draw on my frontend background to guide multiple Claude and Codex agents from an idea to a working interface.",
   coverImage: "/images/projects/syncaida-now.webp",
   fullBleedCover: true,
   laptopPreview: true,
   accentColor: "#6BDECD",
   url: "https://syncaida.com/now",
-  technologies: ["claude", "codex", "react", "typescript", "tailwind"],
+  technologies: ["claude", "codex", "react", "typescript", "tailwind", "graphql", "go", "python", "docker"],
   designTools: [],
   company: {
     industry: "SaaS · Business Management Software",
@@ -64,6 +64,12 @@ export const syncaida = {
     },
   ],
   challenges: [
+    {
+      challenge:
+        "I had to rethink my workflow when I joined Syncaida. It was my first time working at a company built around AI. Claude and Codex could write code faster than I could, but when several agents worked in parallel, I needed a way to keep their work consistent with the experience I had in mind.",
+      solution:
+        "I brought my UX and frontend experience together. I mapped the flow, chose the components to reuse and gave each agent a specific part of the implementation. Then I reviewed the code and walked through the whole feature in the browser. In the inbox, for example, I wanted people to be able to read a message, create a task and move on without losing their place in the list.",
+    },
     {
       challenge: "Tables need to show different kinds of information without making people relearn the controls on each screen.",
       solution:

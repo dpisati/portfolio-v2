@@ -176,11 +176,32 @@ export const tools: ToolMeta[] = [
     icon: "/images/tools/tailwindcss.svg",
   },
   {
+    title: "Go (Golang)",
+    id: "go",
+    backgroundColor: "#007D9C",
+    textColor: "#FFFFFF",
+    icon: "/images/tools/go.svg",
+  },
+  {
+    title: "Python",
+    id: "python",
+    backgroundColor: "#306998",
+    textColor: "#FFFFFF",
+    icon: "/images/tools/python.svg",
+  },
+  {
+    title: "Docker",
+    id: "docker",
+    backgroundColor: "#086DD7",
+    textColor: "#FFFFFF",
+    icon: "/images/tools/docker.svg",
+  },
+  {
     title: "GraphQL",
     id: "graphql",
     backgroundColor: "#E535AB",
     textColor: "#FFFFFF",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/graphql/graphql-plain.svg",
+    icon: "/images/tools/graphql.svg",
   },
   {
     title: "HTML",
