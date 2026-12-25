@@ -296,15 +296,12 @@ export default function Home() {
               <Column fillWidth gap="40">
                 {home.collaboration.items.map((item, index) => (
                   <RevealFx key={item.title} translateY="12" delay={0.1 * (index + 1)} fillWidth>
-                    <Row fillWidth gap="32">
-                      <Icon name={item.icon} onBackground="brand-medium" size="m" />
-                      <Column gap="8">
-                        <Text variant="heading-strong-m">{item.title}</Text>
-                        <Text variant="body-default-s" onBackground="neutral-weak">
-                          {item.description}
-                        </Text>
-                      </Column>
-                    </Row>
+                    <Column gap="8">
+                      <Text variant="heading-strong-m">{item.title}</Text>
+                      <Text variant="body-default-s" onBackground="neutral-weak">
+                        {item.description}
+                      </Text>
+                    </Column>
                   </RevealFx>
                 ))}
               </Column>

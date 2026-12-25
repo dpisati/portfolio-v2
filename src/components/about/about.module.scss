@@ -30,6 +30,7 @@
     align-items: center;
     gap: .75rem;
   }
+  .skillSlot { display: grid; place-items: center; width: 38px; height: 38px; }
   svg { color: var(--brand-on-background-medium); }
   .mark {
     width: 38px;
@@ -40,5 +41,21 @@
   li:first-child .mark { background: #d97757; }
   @media(max-width: 520px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.developmentSkills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: 2rem .75rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .6rem;
+    color: var(--neutral-on-background-strong);
   }
 }

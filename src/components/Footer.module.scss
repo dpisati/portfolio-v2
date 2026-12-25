@@ -3,5 +3,6 @@
 @media (max-width: breakpoints.$s) {
     .mobile {
         text-align: center;
+        padding-bottom: env(safe-area-inset-bottom);
     }
 }

@@ -206,46 +206,38 @@ const Slider: React.FC<BeforeAndAfterProps> = ({
       setValue(next);
     }
 
-    function onPointerMove(e: PointerEvent) {
-      if (!hover && !(e.pressure > 0 || e.buttons > 0)) return;
-      updateFromEvent(e.clientX, e.clientY);
+    // Let the browser handle vertical scrolling and pinch zoom on touchscreens.
+    let start: { x: number; y: number } | undefined;
+    function onDown(event: PointerEvent) {
+      if (!event.isPrimary) return;
+      start = { x: event.clientX, y: event.clientY };
+      el?.setPointerCapture(event.pointerId);
     }
-
-    function onMouseMove(e: MouseEvent) {
-      if (!hover) return;
-      updateFromEvent(e.clientX, e.clientY);
-    }
-
-    // Touch event handlers for mobile
-    function onTouchStart(e: TouchEvent) {
-      if (!el) return;
-      if (e.touches.length > 0) {
-        updateFromEvent(e.touches[0].clientX, e.touches[0].clientY);
+    function onMove(event: PointerEvent) {
+      if (!event.isPrimary) return;
+      if (event.pointerType === "mouse" && hover) {
+        updateFromEvent(event.clientX, event.clientY);
+        return;
+      }
+      if (!start) return;
+      const dx = Math.abs(event.clientX - start.x);
+      const dy = Math.abs(event.clientY - start.y);
+      if (vertical ? dy > Math.max(dx, 4) : dx > Math.max(dy, 4)) {
+        updateFromEvent(event.clientX, event.clientY);
       }
     }
-    function onTouchMove(e: TouchEvent) {
-      if (!el) return;
-      if (e.touches.length > 0) {
-        updateFromEvent(e.touches[0].clientX, e.touches[0].clientY);
-      }
+    function onEnd() {
+      start = undefined;
     }
-
-    if (hover) {
-      el.addEventListener("mousemove", onMouseMove);
-      el.addEventListener("touchstart", onTouchStart, { passive: false });
-      el.addEventListener("touchmove", onTouchMove, { passive: false });
-    } else {
-      window.addEventListener("pointermove", onPointerMove);
-    }
-
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerup", onEnd);
+    el.addEventListener("pointercancel", onEnd);
     return () => {
-      if (hover) {
-        el.removeEventListener("mousemove", onMouseMove);
-        el.removeEventListener("touchstart", onTouchStart);
-        el.removeEventListener("touchmove", onTouchMove);
-      } else {
-        window.removeEventListener("pointermove", onPointerMove);
-      }
+      el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerup", onEnd);
+      el.removeEventListener("pointercancel", onEnd);
     };
   }, [hover, vertical, mode]);
 

@@ -65,7 +65,7 @@ export async function POST(req: Request) {
       !CONTACT_SMTP_PASS ||
       !CONTACT_TO
     ) {
-      return NextResponse.json({ error: "Server email configuration missing" }, { status: 500 });
+      return NextResponse.json({ error: "Email is unavailable at the moment. Please try again later." }, { status: 500 });
     }
 
     const transporter = nodemailer.createTransport({
@@ -99,6 +99,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (err: any) {
-    return NextResponse.json({ error: "Failed to send message" }, { status: 500 });
+    return NextResponse.json({ error: "Your message didn’t go through. Please try again in a moment." }, { status: 500 });
   }
 }

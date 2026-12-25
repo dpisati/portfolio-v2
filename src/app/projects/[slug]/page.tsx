@@ -196,7 +196,7 @@ export default async function ProjectCaseStudy({
       </Section>
 
       {/* Overview & objectives */}
-      <Section title="Overview & objectives">
+      <Section title="What we wanted to make easier">
         <Text variant="body-default-m" onBackground="neutral-weak">
           {project.overview}
         </Text>
@@ -204,13 +204,13 @@ export default async function ProjectCaseStudy({
       </Section>
 
       {/* Contributions */}
-      <Section title="What I did">
+      <Section title="My part in the project">
         <BulletList items={project.contributions} />
       </Section>
 
       {/* Process */}
       {project.process && project.process.length > 0 && (
-        <Section title="Process">
+        <Section title="How we worked">
           <Column gap="24">
             {project.process.map((step, i) => (
               <Row key={i} gap="16" vertical="start">
@@ -242,7 +242,7 @@ export default async function ProjectCaseStudy({
 
       {/* Challenges */}
       {project.challenges && project.challenges.length > 0 && (
-        <Section title="Challenges & solutions">
+        <Section title="Questions we worked through">
           <Column gap="24">
             {project.challenges.map((item, i) => (
               <Column
@@ -277,7 +277,7 @@ export default async function ProjectCaseStudy({
 
       {/* Outcomes */}
       {project.outcomes && project.outcomes.length > 0 && (
-        <Section title="Outcomes & impact">
+        <Section title="What changed">
           <BulletList items={project.outcomes} />
         </Section>
       )}

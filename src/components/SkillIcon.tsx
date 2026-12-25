@@ -1,37 +1,27 @@
-"use client";
 import Image from "next/image";
-import React from "react";
+import type { IconType } from "react-icons";
+import { FiLink } from "react-icons/fi";
+import {
+  SiAmazonwebservices,
+  SiCssmodules,
+  SiExpress,
+  SiGithub,
+  SiNextdotjs,
+} from "react-icons/si";
 
-interface SkillIconProps {
-  title: string;
-  src: string;
-}
-
-export const SkillIcon: React.FC<SkillIconProps> = ({ title, src }) => {
-  const ref = React.useRef<HTMLImageElement | null>(null);
-  console.log("src: ", src);
-
-  return (
-    <Image
-      ref={ref}
-      width={48}
-      height={48}
-      alt={title}
-      src={src}
-      style={{ objectFit: "contain" }}
-      onError={() => {
-        const el = ref.current;
-        if (el && !el.dataset.fallback) {
-          el.dataset.fallback = "true";
-          const letter = title.charAt(0).toUpperCase();
-          const svg = encodeURIComponent(
-            `<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><rect width='100%' height='100%' rx='8' ry='8' fill='%23222'/><text x='50%' y='54%' font-family='sans-serif' font-size='24' fill='white' text-anchor='middle'>${letter}</text></svg>`,
-          );
-          el.src = `data:image/svg+xml,${svg}`;
-        }
-      }}
-    />
-  );
+const symbols: Record<string, IconType> = {
+  AWS: SiAmazonwebservices,
+  "CSS Modules": SiCssmodules,
+  Express: SiExpress,
+  GitHub: SiGithub,
+  "Next.js": SiNextdotjs,
+  "REST APIs": FiLink,
 };
 
-export default SkillIcon;
+export default function SkillIcon({ title, src }: { title: string; src?: string }) {
+  const Symbol = symbols[title];
+  if (Symbol) return <Symbol aria-hidden size={36} />;
+  return src ? (
+    <Image width={36} height={36} alt="" src={src} style={{ objectFit: "contain" }} />
+  ) : null;
+}

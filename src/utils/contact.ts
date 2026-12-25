@@ -13,8 +13,12 @@ export function checkContact(input: Contact) {
   const errors: Partial<Contact> = {};
 
   if (!name) errors.name = "Please enter your name.";
-  else if (!/\p{L}/u.test(name) || name.length > limits.name || /[<>@\r\n]|https?:|www\./i.test(name)) {
-    errors.name = "Please enter your name, without links or an email address.";
+  else if (
+    !/\p{L}/u.test(name) ||
+    name.length > limits.name ||
+    /[<>@\r\n]|https?:|www\./i.test(name)
+  ) {
+    errors.name = "Use your name only.";
   }
   if (
     email.length > limits.email ||
@@ -23,15 +27,14 @@ export function checkContact(input: Contact) {
       email,
     )
   ) {
-    errors.email = "Please enter an email like name@example.com.";
+    errors.email = "Enter a valid email address.";
   }
   const links = message.match(/(?:https?:\/\/|www\.)\S+/gi) ?? [];
   const words = message.replace(/(?:https?:\/\/|www\.)\S+/gi, "").trim();
-  if (message.length > limits.message)
-    errors.message = "Please keep your message under 3,001 characters.";
-  else if (links.length > 2) errors.message = "Please share up to two links.";
+  if (message.length > limits.message) errors.message = "Use up to 3,000 characters.";
+  else if (links.length > 2) errors.message = "Use up to two links.";
   else if (words.length < 20 || !/\p{L}/u.test(words) || /^(..{0,5})\1{3,}$/u.test(words)) {
-    errors.message = "Please tell me a little more (at least 20 characters, excluding links).";
+    errors.message = "Add 20 characters without links.";
   }
   return { errors, body: { name, email, message } };
 }

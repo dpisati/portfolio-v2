@@ -232,6 +232,7 @@ export interface About extends BasePageConfig {
     title: string;
     /** List of institutions attended */
     institutions: Array<{
+      logo: string;
       /** Institution name */
       name: string;
       /** Description of studies */

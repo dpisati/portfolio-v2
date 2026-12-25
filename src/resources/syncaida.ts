@@ -42,16 +42,16 @@ export const syncaida = {
       "Syncaida brings email, scheduling, projects, inventory and production into one workspace. A team can turn a customer email into a task, schedule the work and track the resulting order.",
   },
   overview:
-    "At Syncaida, I use an AI-first workflow. Anthropic’s Claude and OpenAI’s Codex write all the frontend code for my work. I own the UX and the implementation, from deciding which actions belong on a screen to reviewing how the finished interface behaves.",
+    "I start by thinking about what someone needs to do and what they’ll want to keep in view. I design the layout and interactions, then guide Anthropic’s Claude and OpenAI’s Codex as they write all the frontend code for my work. I review the code and try each screen before it ships.",
   objectives: [
     "Keep the information people need in view as they move between tasks, messages and orders.",
     "Give similar actions a consistent place across tables, calendars and visual editors.",
   ],
   contributions: [
     "I redesigned the sidebar to put search beside the everyday tools, bring settings into view and let people organise modules around their work.",
-    "I design the layout, hierarchy and UI elements for each workflow, including how controls behave when content changes or space is tight.",
-    "I manage the AI harness, the instructions, tools and checks that guide each agent. I divide the implementation into tasks and coordinate changes to shared components.",
-    "I review every UI change in the running app, check the generated code and direct revisions until the interaction matches the design.",
+    "I work out which details to show first and how the controls should fit when space is tight.",
+    "I look after the AI harness. That means setting up the instructions, tools and checks for each agent and planning how their changes fit together.",
+    "I try the changes in the app and work through anything that feels awkward, even when the code passes its checks.",
   ],
   process: [
     {
@@ -60,9 +60,9 @@ export const syncaida = {
         "In the inbox, opening a message used to cover the list. I wanted people to read a message and move straight to the next one, so I designed an Outlook-style reading pane alongside the list.",
     },
     {
-      title: "Direct the implementation",
+      title: "Working with agents",
       description:
-        "I specify the layout and interaction rules. Claude and Codex handle repetitive, time-consuming implementation work such as connecting controls, updating related components and writing tests.",
+        "I show the agents how the screen should behave. They help me save time on repetitive work like wiring up controls, updating related components and writing tests.",
     },
     {
       title: "Review the result in context",
@@ -75,7 +75,7 @@ export const syncaida = {
       challenge:
         "I had to rethink my workflow when I joined Syncaida. It was my first time working at a company built around AI. Claude and Codex could write code faster than I could, but when several agents worked in parallel, I needed a way to keep their work consistent with the experience I had in mind.",
       solution:
-        "I brought my UX and frontend experience together. I mapped the flow, chose the components to reuse and gave each agent a specific part of the implementation. Then I reviewed the code and walked through the whole feature in the browser. In the inbox, for example, I wanted people to be able to read a message, create a task and move on without losing their place in the list.",
+        "My years in UX and frontend development helped here. I mapped the flow, chose which components to reuse and gave each agent one part of the work. Then I reviewed the code and walked through the whole feature in the browser. In the inbox, for example, I wanted people to be able to read a message, create a task and move on without losing their place in the list.",
     },
     {
       challenge:

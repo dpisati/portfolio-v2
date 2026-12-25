@@ -1,4 +1,5 @@
 import { FiGitBranch, FiSliders, FiCheckSquare } from "react-icons/fi";
+import Image from "next/image";
 import SkillIcon from "@/components/SkillIcon";
 import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
@@ -305,14 +306,24 @@ export default function About() {
               </Heading>
               <Column fillWidth gap="l" marginBottom="40">
                 {about.studies.institutions.map((institution, index) => (
-                  <Column key={`${institution.name}-${index}`} fillWidth gap="4">
-                    <Text id={institution.name} variant="heading-strong-l">
-                      {institution.name}
-                    </Text>
-                    <Text variant="heading-default-xs" onBackground="neutral-weak">
-                      {institution.description}
-                    </Text>
-                  </Column>
+                  <Row key={`${institution.name}-${index}`} fillWidth gap="16" vertical="start">
+                    <Image
+                      src={institution.logo}
+                      alt=""
+                      width={32}
+                      height={32}
+                      unoptimized
+                      style={{ borderRadius: 7, flexShrink: 0 }}
+                    />
+                    <Column fillWidth gap="4">
+                      <Text id={institution.name} variant="heading-strong-l">
+                        {institution.name}
+                      </Text>
+                      <Text variant="heading-default-xs" onBackground="neutral-weak">
+                        {institution.description}
+                      </Text>
+                    </Column>
+                  </Row>
                 ))}
               </Column>
             </>
@@ -329,56 +340,46 @@ export default function About() {
               >
                 {about.technical.title}
               </Heading>
-              <Column fillWidth gap="16" marginBottom="40">
-                <Heading as="h3" variant="heading-strong-m">Working with AI agents</Heading>
+              <Column fillWidth gap="16" marginBottom="64">
+                <Heading as="h3" variant="heading-strong-m">
+                  Working with AI agents
+                </Heading>
                 <Text variant="body-default-m" onBackground="neutral-weak">
-                  I use Claude and Codex to try out ideas in a working interface. I set up the instructions,
-                  tools and checks for each agent, connect them to project context through MCP
-                  (Model Context Protocol), and split up the work. Then I read the code and try the
-                  whole flow myself.
+                  I use Claude and Codex to try out ideas in a working interface. I set up the
+                  instructions, tools and checks for each agent, connect them to project context
+                  through MCP (Model Context Protocol), and split up the work. Then I read the code
+                  and try the whole flow myself.
                 </Text>
                 <ul className={styles.agentSkills}>
                   {agentSkills.map(({ title, src, icon: Symbol }) => (
                     <li key={title}>
-                      {Symbol ? <Symbol size={38} aria-hidden /> :
-                        <span className={styles.mark} style={{ maskImage: "url(" + src + ")" }} aria-hidden />}
-                      <Text variant="body-default-m" wrap="balance" align="center">{title}</Text>
+                      <span className={styles.skillSlot} aria-hidden>
+                        {Symbol ? (
+                          <Symbol size={28} />
+                        ) : (
+                          <span className={styles.mark} style={{ maskImage: "url(" + src + ")" }} />
+                        )}
+                      </span>
+                      <Text variant="body-default-m" wrap="balance" align="center">
+                        {title}
+                      </Text>
                     </li>
                   ))}
                 </ul>
               </Column>
-              <Heading as="h3" variant="heading-strong-m" marginBottom="24">Design & development</Heading>
-              <Row
-                as="div"
-                wrap
-                gap="24"
-                fillWidth
-                paddingTop="8"
-                style={{
-                  listStyle: "none",
-                  paddingLeft: 0,
-                  justifyContent: "center",
-                  alignItems: "flex-start",
-                }}
-              >
+              <Heading as="h3" variant="heading-strong-m" marginBottom="24">
+                Design & development
+              </Heading>
+              <ul className={styles.developmentSkills}>
                 {about.technical.skills.map(({ title, src }) => (
-                  <Column
-                    as="div"
-                    key={title}
-                    gap="8"
-                    align="center"
-                    style={{
-                      width: "110px",
-                      alignItems: "center",
-                    }}
-                  >
-                    <SkillIcon title={title} src={src || "/images/icons/react.png"} />
-                    <Text as="span" variant="body-default-m" align="center" wrap="balance">
+                  <li key={title}>
+                    <SkillIcon title={title} src={src} />
+                    <Text variant="body-default-m" align="center" wrap="balance">
                       {title}
                     </Text>
-                  </Column>
+                  </li>
                 ))}
-              </Row>
+              </ul>
             </>
           )}
         </Column>

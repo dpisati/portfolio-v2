@@ -85,7 +85,7 @@ export const projects: Project[] = [
   {
     slug: "proworkflow",
     title: "ProWorkflow",
-    tagline: "Redesigning a next-generation project management suite",
+    tagline: "Helping teams keep track of projects, time and invoices",
     role: "UX Designer & Frontend Developer",
     timeframe: "Dec 2023 – Sep 2026",
     summary:
@@ -98,40 +98,40 @@ export const projects: Project[] = [
     company: {
       industry: "SaaS · Project Management Software",
       about:
-        "ProWorkflow is a long-established cloud project management platform that helps agencies, teams and service businesses plan work, track time, and manage quotes and invoices in one place.",
+        "ProWorkflow brings project planning, time tracking, quotes and invoices together for teams working with clients.",
       notable:
-        "One of the longest-running project management tools on the market, ProWorkflow is trusted by thousands of businesses across more than 100 countries.",
+        "People in more than 100 countries use ProWorkflow, often as part of their daily routine.",
     },
     overview:
-      "ProWorkflow set out to modernise its ageing product suite — a set of powerful but visually dated web and mobile apps — into a cohesive, component-driven experience. The goal was to rebuild the Project Management, Time Tracker, Quote and Invoice apps around a shared design language while preserving the depth of functionality long-time customers rely on.",
+      "If you’ve used the same project board for years, even moving a button can slow you down. As we refreshed the web and mobile apps, I wanted people to recognise their usual way of working.",
     objectives: [
-      "Modernise a feature-rich legacy interface without disrupting established user workflows.",
-      "Establish a consistent, reusable design system spanning web and mobile.",
-      "Bridge the gap between design and engineering so mockups ship pixel-perfect.",
-      "Improve clarity and usability across dense, data-heavy screens.",
+      "Keep familiar actions easy to find.",
+      "Use the same patterns across the web and mobile apps.",
+      "Check how the designs feel in a working browser.",
+      "Make it easier to follow a single project in a busy list.",
     ],
     contributions: [
-      "Helped lead the end-to-end UX design, creating mockups and prototypes in Figma to validate ideas with decision-makers before build.",
-      "Worked hands-on with the frontend team, implementing designs in React to help deliver a pixel-perfect result.",
-      "Helped define and maintain shared UI components and patterns for consistency across the app suite.",
-      "Redesigned core screens including the Projects list, Kanban board, Project details and the Gantt chart module.",
-      "Added end-to-end coverage with Playwright to protect critical flows as the UI evolved.",
+      "I worked with the team on the UX and made Figma prototypes we could discuss before building.",
+      "I joined the frontend team in turning those ideas into React screens.",
+      "I helped maintain the components shared across the apps.",
+      "I redesigned the project list, Kanban board, project details and Gantt chart.",
+      "I wrote Playwright tests for the steps people rely on most.",
     ],
     process: [
       {
-        title: "Discovery & audit",
+        title: "Learning the routines",
         description:
-          "Reviewed the legacy interface screen by screen, mapping user workflows and pinpointing the biggest sources of friction in dense, data-heavy views.",
+          "I followed a project through the existing screens, looking for places where it was easy to lose track of a task.",
       },
       {
-        title: "Design & validation",
+        title: "Trying ideas together",
         description:
-          "Produced high-fidelity Figma mockups and interactive prototypes, validating direction with stakeholders and decision-makers before a line of code was written.",
+          "A clickable mockup gave us something specific to talk through. We could compare layouts and change direction while the ideas were still sketches.",
       },
       {
-        title: "Implementation",
+        title: "Working in React",
         description:
-          "Partnered with the frontend team to build the approved designs in React, translating components faithfully and refining details in-browser for a pixel-perfect result.",
+          "I worked alongside the frontend team to check spacing, labels and interactions with the screens open in front of us.",
       },
     ],
     beforeAfter: [
@@ -179,27 +179,27 @@ export const projects: Project[] = [
     challenges: [
       {
         challenge:
-          "Long-time customers depend on deep, established workflows, so a visual overhaul risked disrupting the way they work.",
+          "How could we make the screens easier to read without asking regular users to learn their way around again?",
         solution:
-          "Kept information architecture and interaction patterns familiar while modernising the visual layer, and validated every direction with stakeholders before build.",
+          "We kept familiar navigation and actions in place and tried out changes to the layout in Figma first.",
       },
       {
         challenge:
-          "Screens like the Gantt chart and Kanban board pack a lot of data into limited space.",
+          "A Gantt chart can get crowded quickly. It takes effort to follow the right row all the way across.",
         solution:
-          "Introduced a consistent component system with clearer hierarchy, spacing and states so dense views stay readable and scannable.",
+          "I used spacing and consistent colours to help the eye move from a task to its dates. We carried the same cues over to the board.",
       },
     ],
     outcomes: [
-      "A cohesive, component-driven design system now spans the web and mobile app suite.",
-      "Core screens were rebuilt with a modern, consistent look while retaining full functionality.",
-      "Pixel-perfect handoff between design and engineering, backed by Playwright end-to-end tests.",
+      "The web and mobile apps share a set of familiar controls.",
+      "Teams can still plan work in a list, on a board or along a timeline.",
+      "The Playwright tests give us a way to check everyday tasks when a shared component changes.",
     ],
   },
   {
     slug: "urban-intelligence",
     title: "Urban Intelligence",
-    tagline: "Translating between design and engineering for climate-risk tools",
+    tagline: "Exploring local climate risks, one map layer at a time",
     role: "UI/UX Designer & Fullstack Developer",
     timeframe: "Mar 2023 – Dec 2023",
     summary:
@@ -222,40 +222,40 @@ export const projects: Project[] = [
     company: {
       industry: "GovTech · Geospatial & Climate-Risk Analytics",
       about:
-        "Urban Intelligence builds data-driven tools that help councils, planners and government understand natural hazard and climate risk through interactive maps and spatial dashboards.",
+        "Urban Intelligence helps councils and planners explore how natural hazards could affect their communities.",
       notable:
-        "Grown out of University of Canterbury research, the team turns complex resilience and hazard-exposure data into decisions people can actually act on.",
+        "The work grew out of research at the University of Canterbury.",
     },
     overview:
-      "Urban Intelligence needed to revamp a suite of web applications that surface natural-hazard and climate-risk data on interactive maps and dashboards. The work spanned the full stack — from wireframes and a reusable component library through to the RESTful API and databases powering the experience.",
+      "When you’re looking at a property, it helps to see what’s nearby while you read the numbers. I worked on bringing the map, the details panel and the charts closer together.",
     objectives: [
-      "Modernise map- and dashboard-heavy web apps while keeping complex data legible.",
-      "Establish a reusable component library for design and engineering consistency.",
-      "Ensure brand compliance across products.",
-      "Keep the data flow between backend and UI fast and reliable.",
+      "Keep the location visible while someone checks the details.",
+      "Give the team a shared set of map controls.",
+      "Keep labels, colours and symbols familiar across products.",
+      "Make sure the right data reaches each view.",
     ],
     contributions: [
-      "Acted as the bridge between design and development, translating requirements into both design and working software.",
-      "Designed wireframes and prototypes in Figma and ensured brand compliance across products.",
-      "Integrated interactive maps, custom layers and multi-dashboard views into the web apps.",
-      "Built a component library with a strong emphasis on design precision, documented in Storybook.",
-      "Developed the backend with Node and Express for a RESTful API, backed by Postgres databases and AWS services.",
+      "I worked through the requirements with the team and turned them into screens we could try.",
+      "I sketched the layouts in Figma using the existing brand guidelines.",
+      "I added interactive maps, layers and dashboards to the web apps.",
+      "I built shared components and documented them in Storybook.",
+      "I also worked on the REST API with Node, Express, Postgres and AWS.",
     ],
     process: [
       {
-        title: "Design",
+        title: "Starting with the map",
         description:
-          "Created wireframes and interactive prototypes in Figma, aligning them to brand guidelines before handing off to development.",
+          "I used Figma to try different ways of fitting the information panel beside the map without losing sight of the property.",
       },
       {
-        title: "Component library",
+        title: "Sharing the details",
         description:
-          "Built and documented reusable components in Storybook so design intent carried cleanly into implementation across every app.",
+          "I put working examples in Storybook so teammates could see how each control behaved before using it in another view.",
       },
       {
-        title: "Fullstack build",
+        title: "Connecting the data",
         description:
-          "Implemented the UI in React while developing the Node/Express RESTful API and Postgres data layer that feed the maps and dashboards.",
+          "I worked on both the React views and the API that supplies the map data. That helped me follow a value from the database to the screen.",
       },
     ],
     beforeAfter: [
@@ -291,26 +291,26 @@ export const projects: Project[] = [
     challenges: [
       {
         challenge:
-          "Natural-hazard data is dense and spatial, which makes it easy to overwhelm users on a map-based interface.",
+          "Several layers can tell different stories about the same place. Showing them all at once makes the map hard to read.",
         solution:
-          "Designed clear layer controls and dashboard views that let users add and interpret data progressively, one layer at a time.",
+          "I gave people a preview of each layer so they could decide what to add while keeping the map in view.",
       },
       {
-        challenge: "Design and engineering needed to move in step across several products.",
+        challenge: "How could we keep similar controls familiar as we worked on several products?",
         solution:
-          "Built a documented component library in Storybook so the same building blocks — and the same design decisions — were reused everywhere.",
+          "We used the same documented components and checked examples together in Storybook.",
       },
     ],
     outcomes: [
-      "Delivered modernised, map-driven web apps with clearer hazard and accessibility views.",
-      "A reusable, documented component library kept design and engineering consistent across products.",
-      "End-to-end ownership from Figma to a Node/Express + Postgres backend kept the data-to-UI flow smooth.",
+      "Planners can explore hazards and property access alongside the map.",
+      "The team has a shared reference for the controls across products.",
+      "Working on both sides of the API helped me understand which details the interface needed to show.",
     ],
   },
   {
     slug: "phocas",
     title: "Phocas Software",
-    tagline: "Building data-rich micro-frontends for 30,000+ business users",
+    tagline: "Making business data easier to explore",
     role: "Software Developer",
     timeframe: "Oct 2021 – Mar 2023",
     summary:
@@ -331,51 +331,51 @@ export const projects: Project[] = [
     company: {
       industry: "SaaS · Business Intelligence & Analytics",
       about:
-        "Phocas Software builds business intelligence tools that help companies explore their data and make faster, more confident decisions through interactive dashboards and reporting.",
+        "Phocas helps teams explore their business data through charts, dashboards and reports.",
       notable:
-        "Phocas serves thousands of customers across manufacturing, distribution and retail, and is consistently rated one of the highest-satisfaction BI platforms on the market.",
+        "Its customers include people working in manufacturing, distribution and retail.",
     },
     overview:
-      "Phocas was scaling a large business intelligence platform built from independently deployable micro-frontends. The work centred on translating designs into fast, reliable applications that surface business insights — interactive dashboards and charts — for a user base of more than 30,000 people, all within an Agile delivery process.",
+      "A dashboard can be part of someone’s morning routine. At Phocas, I worked on keeping those screens familiar and responsive while different teams updated parts of the product independently.",
     objectives: [
-      "Ship features as independently deployable micro-frontends within a large, established platform.",
-      "Turn complex, high-volume data into dashboards and charts that stay fast and readable.",
-      "Collaborate closely across product, design and engineering at every stage of delivery.",
-      "Maintain quality and consistency across a codebase serving tens of thousands of users.",
+      "Let teams release their part of the interface independently.",
+      "Keep charts readable as the amount of data grows.",
+      "Give designers and developers a chance to try changes together.",
+      "Keep shared controls predictable across the product.",
     ],
     contributions: [
-      "Built and maintained micro-frontend applications serving over 30,000 users.",
-      "Translated designs into dynamic, data-driven dashboards and interactive charts.",
-      "Worked in a fast-paced Agile team alongside development managers, product owners, designers and fellow developers.",
-      "Contributed reusable components documented in Storybook and covered by Jest tests.",
+      "I helped maintain micro-frontends for a platform used by more than 30,000 people.",
+      "I built charts and dashboards from the team’s designs.",
+      "I worked with product owners, designers, developers and managers to plan each change.",
+      "I added examples to Storybook and tests in Jest.",
     ],
     process: [
       {
-        title: "Agile delivery",
+        title: "Starting small",
         description:
-          "Worked in short, iterative cycles with product owners and development managers, breaking large features into shippable increments.",
+          "We broke larger features into smaller pieces so we could look at one change together before moving on.",
       },
       {
-        title: "Component-driven build",
+        title: "Sharing components",
         description:
-          "Implemented UI as reusable React components documented in Storybook, keeping the micro-frontends consistent and testable.",
+          "I built React components and documented the different states in Storybook. It gave us a place to check the details away from a busy dashboard.",
       },
       {
-        title: "Data visualisation",
+        title: "Working with larger datasets",
         description:
-          "Turned complex datasets into interactive dashboards and charts, tuning them for performance at scale.",
+          "I worked on how the charts responded as the amount of data grew, looking for ways to keep them quick to use.",
       },
     ],
     outcomes: [
-      "Delivered dashboard and charting features used daily by a 30,000+ user base.",
-      "Reusable, Storybook-documented components kept the micro-frontend suite consistent.",
-      "Close cross-functional collaboration kept a large platform shipping smoothly in Agile cycles.",
+      "The charts became part of the dashboards people used in their daily work.",
+      "Other teams could use the same components and see examples in Storybook.",
+      "I learned how helpful it is to share a small change early when several teams work on the same screen.",
     ],
   },
   {
     slug: "tripod-digital",
     title: "Tripod Digital",
-    tagline: "Designing and building Mixr, an augmented-reality experience creator",
+    tagline: "Helping people create augmented reality experiences with Mixr",
     role: "Frontend Developer & UI/UX Designer",
     timeframe: "Mar 2021 – Sep 2021",
     summary:
@@ -388,37 +388,37 @@ export const projects: Project[] = [
     company: {
       industry: "AR/VR · Immersive Experiences",
       about:
-        "Tripod Digital builds augmented-reality experiences and the tools to create them, making immersive content approachable for teams without deep technical backgrounds.",
+        "Tripod Digital builds augmented reality experiences and tools for people who want to create their own.",
     },
     overview:
-      "Tripod Digital needed a creator tool that let people build augmented-reality experiences through a friendly web interface. Wearing both hats, I owned the design and the frontend build of Mixr — shaping the product's usability from the design system through to a working application backed by Firebase cloud functions.",
+      "The team wanted someone new to augmented reality to feel comfortable making a first project in a browser. I worked on the design and frontend, trying to make the next step clear along the way.",
     objectives: [
-      "Make creating augmented-reality experiences approachable through a clear web interface.",
-      "Define a design system and user flow that improve the product's usability.",
-      "Communicate features and functionality with interactive prototypes.",
-      "Ship a frontend that talks smoothly to a serverless Firebase backend.",
+      "Give first-time creators a clear starting point.",
+      "Make familiar controls work the same way at each step.",
+      "Let the team try ideas in a prototype.",
+      "Connect the editor to Firebase.",
     ],
     contributions: [
-      "Acted as both designer and developer for the AR experience creator.",
-      "Defined the design system and end-to-end user flow to improve usability.",
-      "Built interactive prototypes to showcase the product's features and functionality.",
-      "Implemented the frontend application, powered by Firebase cloud functions, that drives the creation of augmented realities.",
+      "I designed the steps people follow to create an experience.",
+      "I put the shared controls and layout patterns together in Figma.",
+      "I made clickable prototypes to help the team talk through each feature.",
+      "I built the React frontend and connected it to Firebase Cloud Functions.",
     ],
     process: [
       {
-        title: "Design system & flow",
+        title: "Sketching the journey",
         description:
-          "Established the visual language and mapped the user flow in Figma so the AR creation process felt guided rather than technical.",
+          "I mapped the steps in Figma and looked for places where someone might need a little guidance.",
       },
       {
-        title: "Prototyping",
+        title: "Trying the editor",
         description:
-          "Built interactive prototypes to validate and communicate features before committing them to code.",
+          "We used prototypes to walk through the editor together and decide which ideas to take further.",
       },
       {
-        title: "Frontend build",
+        title: "Building the interface",
         description:
-          "Implemented the app in React, wiring it up to Firebase cloud functions to power the augmented-reality creation flow.",
+          "I carried the controls into React and connected the actions in the editor to Firebase.",
       },
     ],
     gallery: [
@@ -426,15 +426,15 @@ export const projects: Project[] = [
       { src: "/images/projects/mkt/mixr/mixr-1.png", alt: "Mixr AR experience creator interface" },
     ],
     outcomes: [
-      "Delivered Mixr as a working AR experience creator with a coherent design system and user flow.",
-      "Interactive prototypes made the product's features easy to communicate and validate.",
-      "A Firebase-powered frontend let users create augmented realities smoothly end to end.",
+      "Mixr gave people a browser-based way to create an augmented reality experience.",
+      "The team could demonstrate features and discuss changes using the prototypes.",
+      "Working on the design and code let me revisit small decisions as I tried the editor myself.",
     ],
   },
   {
     slug: "motorly",
     title: "Motorly",
-    tagline: "A seamless vehicle search and comparison tool",
+    tagline: "Giving people a way to compare cars side by side",
     role: "Frontend Developer & UI/UX Designer",
     timeframe: "Mar 2021 – Sep 2021",
     summary:
@@ -447,43 +447,43 @@ export const projects: Project[] = [
     company: {
       industry: "Automotive · Online Marketplace",
       about:
-        "Motorly is a vehicle search and comparison platform that helps people find and weigh up cars through a clean, easy-to-use online experience.",
+        "Motorly helps people search for cars and compare their options.",
     },
     overview:
-      "Motorly set out to make finding and comparing vehicles effortless. My role spanned design and development: shaping the design system and user flow in Figma, then implementing the frontend with a primary focus on a seamless, user-friendly interface for search and comparison.",
+      "When you’re choosing between cars, it’s easy to forget which details belong to which one. I worked on keeping that information in familiar places from the first search through to the comparison.",
     objectives: [
-      "Make vehicle search and comparison fast and intuitive.",
-      "Establish a design system and user flow that keep the experience consistent.",
-      "Deliver a clean, responsive, user-friendly interface.",
-      "Build on a modern Next.js and Firebase stack.",
+      "Make it easy to move from a search to a comparison.",
+      "Keep the same details in the same order across views.",
+      "Make room for smaller screens.",
+      "Use Next.js and Firebase to bring the vehicle data into the interface.",
     ],
     contributions: [
-      "Shaped the design system and user flow using Figma.",
-      "Implemented the frontend, focused on a seamless interface for vehicle search and comparison.",
-      "Built the app on Next.js and React with CSS Modules for styling.",
-      "Integrated a Firebase backend to power the product.",
+      "I mapped the search journey in Figma and designed the shared controls.",
+      "I built the search results and comparison views.",
+      "I used Next.js, React and CSS Modules for the layout and styling.",
+      "I connected the screens to Firebase.",
     ],
     process: [
       {
-        title: "Design system & flow",
+        title: "From search to comparison",
         description:
-          "Defined the visual language and user flow in Figma so search and comparison stayed consistent and intuitive.",
+          "I sketched the views together so I could check whether the same information was easy to find in both.",
       },
       {
-        title: "Frontend build",
+        title: "Trying different layouts",
         description:
-          "Implemented the interface with Next.js, React and CSS Modules, prioritising a seamless, user-friendly experience.",
+          "I built the layouts in React and adjusted the spacing as I tried them at different screen widths.",
       },
       {
-        title: "Backend integration",
+        title: "Bringing in the details",
         description:
-          "Connected the app to Firebase to serve vehicle data behind the search and comparison views.",
+          "I connected both views to Firebase so people could follow a car from the results into a comparison.",
       },
     ],
     outcomes: [
-      "Delivered a clean, user-friendly interface for searching and comparing vehicles.",
-      "A shared design system and user flow kept the experience consistent throughout.",
-      "A Next.js + Firebase build gave the product a fast, modern foundation.",
+      "People can search for a car and then look at their options side by side.",
+      "Shared layouts keep the details in familiar places.",
+      "The search and comparison views draw from the same vehicle data.",
     ],
   },
 ];

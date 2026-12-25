@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
@@ -44,6 +44,30 @@ export default TimeDisplay;
 
 export const Header = () => {
   const pathname = usePathname() ?? "";
+  const navigation = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const nav = navigation.current;
+    if (!nav) return;
+    const measure = () => {
+      const current = Array.from(nav.querySelectorAll<HTMLElement>('a[aria-current="page"]')).find(
+        (item) => item.offsetWidth > 0,
+      );
+      if (!current) {
+        nav.removeAttribute("data-selected");
+        return;
+      }
+      const bounds = nav.getBoundingClientRect();
+      const link = current.getBoundingClientRect();
+      nav.style.setProperty("--selection-left", link.left - bounds.left - nav.clientLeft + "px");
+      nav.style.setProperty("--selection-width", link.width + "px");
+      nav.dataset.selected = "true";
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   return (
     <>
@@ -85,27 +109,17 @@ export const Header = () => {
         <Row paddingLeft="12" fillWidth vertical="center" textVariant="body-default-s">
           {display.location && <Row s={{ hide: true }}>{person.location}</Row>}
         </Row>
-        <Row
-          padding="4"
-          fillWidth
-          horizontal="center"
-          className={styles.navContainer}
-          style={{
-            scale: 1.2,
-          }}
-        >
-          <Row
-            background="page"
-            border="neutral-alpha-weak"
-            radius="m-4"
-            shadow="l"
-            padding="4"
-            horizontal="center"
-            zIndex={2}
-          >
+        <Row padding="4" fillWidth horizontal="center" className={styles.navContainer}>
+          <nav ref={navigation} aria-label="Main" className={styles.glass}>
             <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
               {routes["/"] && (
-                <ToggleButton prefixIcon="home" size="l" href="/" selected={pathname === "/"} />
+                <ToggleButton
+                  aria-label="Home"
+                  prefixIcon="home"
+                  size="l"
+                  href="/"
+                  aria-current={pathname === "/" ? "page" : undefined}
+                />
               )}
               <Line background="neutral-alpha-medium" vert maxHeight="24" />
               {routes["/about"] && (
@@ -113,17 +127,19 @@ export const Header = () => {
                   <Row s={{ hide: true }}>
                     <ToggleButton
                       size="l"
+                      aria-label="About"
                       prefixIcon="person"
                       href="/about"
                       label={about.label}
-                      selected={pathname === "/about"}
+                      aria-current={pathname === "/about" ? "page" : undefined}
                     />
                   </Row>
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
+                      aria-label="About"
                       prefixIcon="person"
                       href="/about"
-                      selected={pathname === "/about"}
+                      aria-current={pathname === "/about" ? "page" : undefined}
                       size="l"
                     />
                   </Row>
@@ -134,18 +150,20 @@ export const Header = () => {
                   <Row s={{ hide: true }}>
                     <ToggleButton
                       size="l"
+                      aria-label="Projects"
                       prefixIcon="grid"
                       href="/projects"
                       label={projects.label}
-                      selected={pathname.startsWith("/projects")}
+                      aria-current={pathname.startsWith("/projects") ? "page" : undefined}
                     />
                   </Row>
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
+                      aria-label="Projects"
                       prefixIcon="grid"
                       href="/projects"
                       size="l"
-                      selected={pathname.startsWith("/projects")}
+                      aria-current={pathname.startsWith("/projects") ? "page" : undefined}
                     />
                   </Row>
                 </>
@@ -154,19 +172,21 @@ export const Header = () => {
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
+                      aria-label="Blog"
                       prefixIcon="book"
                       size="l"
                       href="/blog"
                       label={blog.label}
-                      selected={pathname.startsWith("/blog")}
+                      aria-current={pathname.startsWith("/blog") ? "page" : undefined}
                     />
                   </Row>
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
+                      aria-label="Blog"
                       prefixIcon="book"
                       size="l"
                       href="/blog"
-                      selected={pathname.startsWith("/blog")}
+                      aria-current={pathname.startsWith("/blog") ? "page" : undefined}
                     />
                   </Row>
                 </>
@@ -175,19 +195,21 @@ export const Header = () => {
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
+                      aria-label="Gallery"
                       prefixIcon="gallery"
                       size="l"
                       href="/gallery"
                       label={gallery.label}
-                      selected={pathname.startsWith("/gallery")}
+                      aria-current={pathname.startsWith("/gallery") ? "page" : undefined}
                     />
                   </Row>
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
+                      aria-label="Gallery"
                       prefixIcon="gallery"
                       size="l"
                       href="/gallery"
-                      selected={pathname.startsWith("/gallery")}
+                      aria-current={pathname.startsWith("/gallery") ? "page" : undefined}
                     />
                   </Row>
                 </>
@@ -199,7 +221,7 @@ export const Header = () => {
                 </>
               )}
             </Row>
-          </Row>
+          </nav>
         </Row>
         <Flex
           fillWidth

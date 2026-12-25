@@ -58,14 +58,21 @@ export function ContactForm({ ...flex }: ContactFormProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...body, website }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to send");
+      if (!res.ok) {
+        setStatus("error");
+        setServerMessage(
+          res.status === 429
+            ? "Message limit reached. Please try later."
+            : "Couldn’t send. Please try again.",
+        );
+        return;
+      }
       setStatus("success");
-      setServerMessage("Message sent successfully.");
+      setServerMessage("Thanks! Your message is on its way.");
       setForm(initialState);
-    } catch (err: any) {
+    } catch {
       setStatus("error");
-      setServerMessage(err.message || "Unexpected error");
+      setServerMessage("Couldn’t connect. Please try again.");
     }
   };
 
@@ -147,7 +154,7 @@ export function ContactForm({ ...flex }: ContactFormProps) {
           onSubmit={handleSubmit}
           style={{ width: "100%", display: "flex", justifyContent: "center" }}
         >
-          <Column fillWidth maxWidth={24} gap="12">
+          <Column fillWidth maxWidth={24} gap="4">
             <input
               type="text"
               name="website"
@@ -168,8 +175,16 @@ export function ContactForm({ ...flex }: ContactFormProps) {
               value={form.name}
               required
               onChange={(e) => update("name", e.target.value)}
-              errorMessage={errors.name}
+              aria-describedby="contact-name-hint"
             />
+            <span
+              className="contact-feedback"
+              id="contact-name-hint"
+              data-error={!!errors.name}
+              aria-live="polite"
+            >
+              {errors.name}
+            </span>
             <Input
               id="contact-email"
               name="email"
@@ -183,8 +198,16 @@ export function ContactForm({ ...flex }: ContactFormProps) {
               value={form.email}
               required
               onChange={(e) => update("email", e.target.value)}
-              errorMessage={errors.email}
+              aria-describedby="contact-email-hint"
             />
+            <span
+              className="contact-feedback"
+              id="contact-email-hint"
+              data-error={!!errors.email}
+              aria-live="polite"
+            >
+              {errors.email}
+            </span>
             <Textarea
               id="contact-message"
               name="message"
@@ -193,26 +216,28 @@ export function ContactForm({ ...flex }: ContactFormProps) {
               disabled={disabled}
               aria-invalid={Boolean(errors.message)}
               onBlur={() => checkField("message")}
-              description="20–3,000 characters, up to two links"
               value={form.message}
               required
               rows={5}
               onChange={(e: any) => update("message", e.target.value)}
-              errorMessage={errors.message}
+              aria-describedby="contact-message-hint"
             />
-            {serverMessage && (
-              <Text
-                role="status"
-                onBackground={status === "error" ? "danger-weak" : "success-weak"}
-              >
-                {serverMessage}
-              </Text>
-            )}
+            <span
+              className="contact-feedback"
+              id="contact-message-hint"
+              data-error={!!errors.message}
+              aria-live="polite"
+            >
+              {errors.message || "20–3,000 characters · 2 links max"}
+            </span>
             <Row height="48" vertical="center">
               <Button type="submit" size="m" fillWidth disabled={disabled}>
                 {status === "submitting" ? "Sending..." : "Send Message"}
               </Button>
             </Row>
+            <span className="contact-feedback" role="status" data-error={status === "error"}>
+              {serverMessage}
+            </span>
           </Column>
         </form>
       </div>

@@ -4,12 +4,13 @@
   overflow: hidden;
   cursor: ew-resize;
   user-select: none;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
   width: 100%;
 }
 
 .container.vertical {
   cursor: ns-resize;
+  touch-action: pan-x pinch-zoom;
 }
 
 .inner {
@@ -242,7 +243,7 @@
     border-radius: 7px;
     cursor: pointer;
     &:hover { background: var(--neutral-alpha-weak); }
-    &[aria-pressed=true] { color: var(--brand-on-background-strong); background: var(--brand-alpha-medium); }
+    &[aria-pressed=true] { color: #092c37; background: #88e2ef; }
   }
 }
 .container[data-mode]:not([data-mode=Compare]) {
@@ -252,7 +253,8 @@
 }
 @media (max-width: 650px) {
   .appFrameTitle, .appFrameButtons { display: none; }
-  .controls { margin: auto; }
+  .controls { margin: auto; button { min-height: 40px; padding-inline: 12px; } }
+  .appFrameBar { height: 50px; }
 }
 
 .sidebarDetail {
@@ -269,7 +271,7 @@
   figcaption {
     margin-bottom: 8px;
     font-size: 14px;
-    line-height: 28px;
+    line-height: 40px;
     text-align: center;
     button {
       display: inline-flex;

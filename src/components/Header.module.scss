@@ -16,7 +16,7 @@
     header.position {
         position: fixed;
         top: auto;
-        bottom: var(--static-space-24);
+        bottom: max(8px, env(safe-area-inset-bottom));
     }
 
     .mask {
@@ -25,6 +25,35 @@
     }
 
     .navContainer {
-        touch-action: manipulation;
+        a, button { min-width: 44px; min-height: 44px; }
     }
+}
+.glass {
+  position: relative;
+  z-index: 2;
+  padding: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--page-background) 75%, transparent);
+  border: 1px solid var(--neutral-alpha-medium);
+  box-shadow: inset 0 1px 0 #ffffff14, 0 6px 24px #0002;
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  a, button { position: relative; border-radius: 999px; }
+  a[aria-current="page"] { background: transparent; }
+  &::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 4px auto 4px 0;
+    width: var(--selection-width, 0px);
+    transform: translateX(var(--selection-left, 0px));
+    border-radius: inherit;
+    background: var(--neutral-alpha-medium);
+    opacity: 0;
+  }
+  &[data-selected]::before { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    &::before { transition: transform .3s cubic-bezier(.2,.8,.25,1), width .3s ease, opacity .15s; }
+    a:active { transform: scale(.96); }
+  }
 }

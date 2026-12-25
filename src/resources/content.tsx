@@ -224,20 +224,21 @@ const about: About = {
     institutions: [
       {
         name: "Bachelor of Industrial Design",
-        description: <>Mackenzie University (2007 - 2011)</>,
+        logo: "/images/tools/mackenzie.png",
+        description: <>Universidade Presbiteriana Mackenzie · São Paulo, Brazil (2007–2011)</>,
       },
       {
         name: "UX Design Certificate",
+        logo: "/images/tools/google.png",
         description: (
           <>
-            Google. Completed seven-course program covering full UX process: user research, defining
-            pain points, ideation, wireframes, prototyping, usability testing, and iterative
-            refinement (2023).
+            Google (2023). I practised interviewing people, sketching ideas and testing prototypes.
           </>
         ),
       },
       {
-        name: "Fullstack Development Certification",
+        name: "Full Stack Development Certification",
+        logo: "/images/tools/rocketseat.png",
         description: <>Rocketseat – Fullstack Development (2022) - React / Node / TypeScript.</>,
       },
       // {
@@ -250,27 +251,39 @@ const about: About = {
     display: true, // set to false to hide this section
     title: "Technical skills",
     skills: [
-      { title: "HTML", src: "/images/icons/html.png" },
-      { title: "CSS", src: "/images/icons/css.png" },
-      { title: "SASS", src: "/images/icons/sass.png" },
-      { title: "Tailwind", src: "/images/icons/tailwind.png" },
-      { title: "Emotion CSS", src: "/images/icons/emotion.png" },
-      { title: "Material UI", src: "/images/icons/mui.png" },
-      { title: "React", src: "/images/icons/react.png" },
-      { title: "JavaScript", src: "/images/icons/javascript.png" },
-      { title: "TypeScript", src: "/images/icons/typescript.png" },
-      { title: "Node", src: "/images/icons/node.png" },
-      { title: "Git", src: "/images/icons/git.png" },
-      { title: "GraphQL", src: "/images/icons/graphql.png" },
-
       { title: "Figma", src: "/images/icons/figma.png" },
       { title: "Layout", src: "/images/icons/ui-ux.png" },
       { title: "Wireframing", src: "/images/icons/wireframing.png" },
       { title: "Prototyping", src: "/images/icons/prototyping.png" },
-      { title: "Responsive Design", src: "/images/icons/responsive.png" },
-      // { title: "AutoCAD", src: "/images/icons/autocad.png" },
-      // { title: "3D Modelling", src: "/images/icons/inventor.png" },
-      // { title: "Photoshop", src: "/images/icons/photoshop.png" },
+      { title: "Responsive design", src: "/images/icons/responsive.png" },
+      { title: "HTML", src: "/images/icons/html.png" },
+      { title: "CSS", src: "/images/icons/css.png" },
+      { title: "Sass", src: "/images/icons/sass.png" },
+      { title: "CSS Modules" },
+      { title: "Tailwind CSS", src: "/images/icons/tailwind.png" },
+      { title: "Emotion CSS", src: "/images/icons/emotion.png" },
+      { title: "Material UI", src: "/images/icons/mui.png" },
+      { title: "JavaScript", src: "/images/icons/javascript.png" },
+      { title: "TypeScript", src: "/images/icons/typescript.png" },
+      { title: "React", src: "/images/icons/react.png" },
+      { title: "Next.js" },
+      { title: "Redux", src: "/images/tools/redux-original.svg" },
+      { title: "Storybook", src: "/images/tools/storybook-original.svg" },
+      { title: "Node.js", src: "/images/tools/nodejs-original.svg" },
+      { title: "Express" },
+      { title: "Go", src: "/images/tools/go.svg" },
+      { title: "Python", src: "/images/tools/python.svg" },
+      { title: "GraphQL", src: "/images/icons/graphql.png" },
+      { title: "REST APIs" },
+      { title: "PostgreSQL", src: "/images/tools/postgresql-original.svg" },
+      { title: "Firebase", src: "/images/tools/firebase-original.svg" },
+      { title: "AWS" },
+      { title: "Docker", src: "/images/tools/docker.svg" },
+      { title: "Git", src: "/images/icons/git.png" },
+      { title: "GitHub" },
+      { title: "VS Code", src: "/images/tools/vscode-original.svg" },
+      { title: "Jest", src: "/images/tools/jest-plain.svg" },
+      { title: "Playwright", src: "/images/tools/playwright-original.svg" },
     ],
   },
 };
@@ -501,7 +514,7 @@ const gallery: Gallery = {
       ],
     },
     {
-      title: "Additional Samples",
+      title: "More from the studio",
       desc: "A mix of posters and illustrations I made along the way.",
       images: [
         // {

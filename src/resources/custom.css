@@ -325,3 +325,25 @@ body {
   }
   .thinking-card:hover .thinking-icon { transform: rotate(-9deg) scale(1.18); }
 }
+
+@media (max-width: 768px) {
+  html { scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+  .contact-form :is(input, textarea) { font-size: 16px !important; }
+}
+
+.contact-feedback {
+  display: block;
+  width: 100%;
+  min-height: 1.5em;
+  padding-inline: 3px;
+  text-align: left;
+  color: var(--neutral-on-background-weak);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.contact-feedback[data-error="true"] { color: #ab263b; }
+[data-theme="dark"] .contact-feedback[data-error="true"] { color: #ffaca1; }
+.contact-feedback[role="status"], #contact-message-hint { min-height: 3em; }
+@media (min-width: 420px) {
+  #contact-message-hint { min-height: 1.5em; }
+}
