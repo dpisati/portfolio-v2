@@ -207,7 +207,7 @@
   background: #000;
 }
 
-.appFrameDark {
+:global([data-theme="dark"]) .appFrame {
   --background: #101114;
   --bar-background: #1c1d21 linear-gradient(to bottom, #1e1f23, #1a1b1f);
   --border-color: #2a2b30;

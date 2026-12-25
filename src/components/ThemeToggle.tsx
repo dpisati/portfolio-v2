@@ -5,12 +5,12 @@ import type React from "react";
 import { useEffect, useState } from "react";
 
 export const ThemeToggle: React.FC = () => {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [currentTheme, setCurrentTheme] = useState("light");
 
   useEffect(() => {
-    setCurrentTheme(document.documentElement.getAttribute("data-theme") || "light");
-  }, [theme]);
+    setCurrentTheme(resolvedTheme);
+  }, [resolvedTheme]);
 
   const icon = currentTheme === "dark" ? "light" : "dark";
   const nextTheme = currentTheme === "light" ? "dark" : "light";
@@ -24,10 +24,6 @@ export const ThemeToggle: React.FC = () => {
       size="l"
       prefixIcon={icon}
       onClick={handleToggle}
-      onTouchEnd={(e: React.TouchEvent) => {
-        e.preventDefault();
-        handleToggle();
-      }}
       aria-label={`Switch to ${nextTheme} mode`}
     />
   );

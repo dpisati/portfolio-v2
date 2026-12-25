@@ -1,6 +1,5 @@
 "use client";
 
-import { useTheme } from "@once-ui-system/core";
 import {
   FiMousePointer,
   FiPlay,
@@ -187,7 +186,6 @@ const Slider: React.FC<BeforeAndAfterProps> = ({
   const ref = React.useRef<HTMLDivElement | null>(null);
   const [value, setValue] = React.useState(() => Math.min(HOVER_MAX, Math.max(HOVER_MIN, initial)));
 
-  const { theme } = useTheme();
   const [mode, setMode] = React.useState("Compare");
   const filename = before.src.split("/").pop() ?? "";
   const caption = captions[filename];
@@ -311,12 +309,11 @@ const Slider: React.FC<BeforeAndAfterProps> = ({
   );
 
   if (frame) {
-    const isDark = theme === "dark";
     return (
       <figure className={styles.figure}>
         {caption && <figcaption>{caption}</figcaption>}
         <div
-          className={classNames(styles.appFrame, isDark && styles.appFrameDark)}
+          className={styles.appFrame}
           data-title={frameTitle}
           data-url={frameUrl}
         >
