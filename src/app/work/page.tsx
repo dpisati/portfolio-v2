@@ -1,3 +1,4 @@
+import { syncaida } from "@/resources/syncaida";
 import { BeforeAndAfter } from "@/components";
 import { about, baseURL, person, work } from "@/resources";
 import { Column, Heading, Meta, Schema, Text } from "@once-ui-system/core";
@@ -13,6 +14,12 @@ export async function generateMetadata() {
 }
 
 const beforeAndAfters = [
+  ...syncaida.beforeAfter.map(({ before, after, description }) => ({
+    frameTitle: `${syncaida.title} — ${description}`,
+    frame: true,
+    before: { src: before, alt: `${description} before`, label: "Before" },
+    after: { src: after, alt: `${description} after`, label: "After" },
+  })),
   ...[1, 2, 3, 4].map((n) => ({
     frameTitle: `ProWorkflow Redesign - ${n}`,
     frame: true,

@@ -1,3 +1,5 @@
+import { syncaida } from "./syncaida";
+
 // Case-study data for the /projects section.
 //
 // Each entry powers both the /projects listing card and the full
@@ -73,6 +75,7 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  syncaida,
   {
     slug: "proworkflow",
     title: "ProWorkflow",

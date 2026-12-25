@@ -1,3 +1,5 @@
+import { syncaidaExperience } from "./syncaida";
+
 // Transformed career history data adapted from legacy portfolio format
 // Only the fields needed for the About page work.experiences section are mapped.
 // Images here are not yet added because original data lacks sizing; adjust width/height if you later want to surface them in the UI.
@@ -23,6 +25,7 @@ export interface LegacyCareerEntry {
 
 // Original array pasted manually from user input (trimmed comments for clarity)
 export const careerHistory: LegacyCareerEntry[] = [
+  syncaidaExperience,
   {
     year: "Dec 2023 - Present",
     slug: "proworkflow",

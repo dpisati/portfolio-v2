@@ -1,3 +1,5 @@
+import { syncaidaExperience } from "./syncaida";
+
 export interface BeforeAfterEntry {
   before: string;
   after: string;
@@ -19,6 +21,7 @@ export interface CareerHistoryEntry {
 }
 
 export const careerHistory: CareerHistoryEntry[] = [
+  syncaidaExperience,
   {
     year: "Dec 2023 - Present",
     slug: "proworkflow",
