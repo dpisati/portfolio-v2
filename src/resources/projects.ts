@@ -9,6 +9,7 @@ import { syncaida } from "./syncaida";
 // with the matching brand colour and label.
 
 export interface ProjectImage {
+  featuredInGallery?: boolean;
   caption?: string;
   aspectRatio?: string;
   src: string;
@@ -496,7 +497,7 @@ export const projects: Project[] = [
     timeframe: "Personal project",
     role: "UX design & full-stack development",
     summary:
-      "I had an old phone with a perfectly good camera and two dogs I missed when I was out. In my spare time, I built PawWatch so I could check in on them and see when they’d been barking.",
+      "I built PawWatch in my spare time to check in on my two Scotties. An old phone lets me see how they’re doing, say hello and catch up on any barking I missed.",
     coverImage: "/images/projects/pawwatch/pawcover.webp",
     accentColor: "#F3D397",
     fullBleedCover: true,
@@ -510,16 +511,16 @@ export const projects: Project[] = [
         "I wondered if an old phone tucked away in a drawer could double as a home security camera. My two Scottish Terriers gave me a good reason to try. I wanted to see how they were doing while I was out and know if they’d been barking before I checked in.",
     },
     overview:
-      "I prop up the old phone at home, plug it in and leave PawWatch open. From another device, I join the same private room to see and hear what’s happening at home. If I join later, I can still see what happened while I was away.",
+      "I prop up the old phone at home, plug it in and leave PawWatch open. From another device, I join the same private room to see and hear what’s happening at home. When I tap “I’m heading out”, the app marks the start of my time away. I can check the bark history later, even if I never opened the viewer while I was out.",
     objectives: [
-      "Let me get back to the last room without typing the code every time.",
-      "Keep the video in view while I listen in or check the history.",
-      "Show earlier activity, even if I’ve only just joined.",
+      "Rejoin the last room with a tap, or forget it on a shared device.",
+      "Keep the camera in view while I check the activity log or adjust the sound.",
+      "See how often the dogs barked and for how long, with a breakdown by day.",
     ],
     contributions: [
-      "I designed the camera setup and the full-screen viewer, then built both sides of the connection.",
-      "I added automatic reconnection and adjustable bark detection so I could try different settings at home.",
-      "I made the app installable so I can open it from my home screen.",
+      "I put the controls over the full-screen feed so I can reach them with one thumb without scrolling past the dogs.",
+      "I separated listening from speaking. I can keep listening in the background, say a quick hello or play a gentle music loop on the phone at home.",
+      "I made PawWatch an installable web app and added automatic reconnection for brief network drops. Background audio and picture in picture depend on the browser and device.",
     ],
     process: [
       {
@@ -528,7 +529,7 @@ export const projects: Project[] = [
       },
       {
         title: "Listening for barks",
-        description: "I wanted to know whether my dogs were barking, not just whether the room was noisy. An AudioWorklet collects short samples on the camera phone. A Web Worker runs Google’s YAMNet model through MediaPipe to score likely barks and yips. I can fine-tune both the microphone threshold and the minimum score from the viewer.",
+        description: "A door closing can be as loud as a bark. I needed a way to tell those sounds apart. An AudioWorklet collects short samples on the camera phone. A Web Worker runs Google’s YAMNet model through MediaPipe to score likely barks and yips. I can fine-tune both the microphone threshold and the minimum score from the viewer.",
       },
       {
         title: "Catching up later",
@@ -551,37 +552,46 @@ export const projects: Project[] = [
         caption: "I gave my two Scotties a spot on the welcome screen. The blue and red collars are a little nod to them.",
       },
       {
-        src: "/images/projects/pawwatch/pawroom.webp",
-        alt: "Watch and Set up camera tabs on the room screen",
+        src: "/images/projects/pawwatch/saved-room.webp",
+        alt: "Watch tab with the living room saved and the passcode hidden",
         aspectRatio: "390 / 844",
-        caption: "I choose which device stays home. PawWatch remembers my last room so I can get back in with a tap.",
+        caption: "On my own phone, I can rejoin the living room without typing the code again. If I’ve borrowed a device, I can forget the room when I’m done.",
       },
       {
-        src: "/images/projects/pawwatch/pawhost.webp",
-        alt: "Camera host preview with microphone, camera and viewer controls",
+        src: "/images/projects/pawwatch/camera-host.webp",
+        featuredInGallery: true,
+        alt: "Camera host showing one viewer and a button to stop the music playing at home",
         aspectRatio: "390 / 844",
-        caption: "On the phone at home I check the framing, leave it plugged in and mark when I’m heading out.",
+        caption: "The phone at home shows how many people are watching. If music is playing, I can stop it here too.",
       },
       {
-        src: "/images/projects/pawwatch/pawwatch.webp",
-        alt: "Full-screen viewer with floating listening and camera controls",
+        src: "/images/projects/pawwatch/live-viewer.webp",
+        featuredInGallery: true,
+        alt: "Full-screen viewer with background listening and calm music switched on",
         aspectRatio: "390 / 844",
-        caption: "I can listen in, open the activity log or start a quiet music loop on the phone at home. The controls float over the video.",
+        caption: "The headphones let me keep listening when I switch apps. The music note plays a quiet loop for the dogs back home.",
       },
       {
-        src: "/images/projects/pawwatch/pawnight.webp",
+        src: "/images/projects/pawwatch/talk-back.webp",
+        alt: "Live viewer with the microphone active and a red Stop talking button",
+        aspectRatio: "390 / 844",
+        caption: "When I want to say hello, I tap Talk. The red button shows my microphone is live. I can stop at any time, and it switches off after 30 seconds.",
+      },
+      {
+        src: "/images/projects/pawwatch/low-light.webp",
         alt: "Simulated camera feed with the moon button active and shadow detail enhanced in grayscale",
         aspectRatio: "390 / 844",
         caption: "As the room gets darker, I can tap the moon to bring out details in the shadows. Tapping again brings back the original colour feed.",
       },
       {
-        src: "/images/projects/pawwatch/pawsettings.webp",
+        src: "/images/projects/pawwatch/bark-settings.webp",
         alt: "Volume and bark classification thresholds with live meters",
         aspectRatio: "390 / 844",
-        caption: "The phone at home checks sounds locally. I can see the microphone level and bark score from anywhere I can reach the room, and adjust both thresholds as I listen.",
+        caption: "If a quiet bark goes unnoticed, I can lower the volume threshold remotely. If everyday sounds keep showing up, I can raise the minimum bark score.",
       },
       {
-        src: "/images/projects/pawwatch/pawhistory.webp",
+        src: "/images/projects/pawwatch/camera-activity.webp",
+        featuredInGallery: true,
         alt: "Bark history grouped by day with episode times, duration and peak level",
         aspectRatio: "390 / 844",
         caption: "If I missed something, I can look back by day or just at the time I was away. Each episode shows its estimated duration and peak microphone level.",

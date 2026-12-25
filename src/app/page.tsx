@@ -312,7 +312,7 @@ export default function Home() {
                     <ToolSketch stage={index} />
                     <Text variant="heading-strong-m">{category.title}</Text>
                     <Text variant="body-default-s" onBackground="neutral-weak">{category.description}</Text>
-                    <ToolTags tools={category.items} />
+                    <ToolTags tools={category.items} neutral />
                   </Column>
                 </RevealFx>
               ))}

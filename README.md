@@ -25,7 +25,7 @@ I wanted to know what my dogs were up to while I was out. I built a small app th
 
 | 1 · Set up the camera | 2 · Watch remotely | 3 · Catch up later |
 | --- | --- | --- |
-| ![The camera host with a preview and room controls](public/images/projects/pawwatch/pawhost.webp) | ![A viewer with floating audio, picture-in-picture and camera controls](public/images/projects/pawwatch/pawwatch.webp) | ![Bark episodes grouped by day, with duration and peak volume](public/images/projects/pawwatch/pawhistory.webp) |
+| ![The camera host with a preview and room controls](public/images/projects/pawwatch/camera-host.webp) | ![A viewer with floating audio, picture-in-picture and camera controls](public/images/projects/pawwatch/live-viewer.webp) | ![Bark episodes grouped by day, with duration and peak volume](public/images/projects/pawwatch/camera-activity.webp) |
 | Leave the camera phone plugged in with PawWatch open. | Join the room from a second device to watch and listen. | Check when the dogs may have barked, even before you joined. |
 
 These screenshots use a simulated feed and sample events. [Explore the PawWatch source](https://github.com/dpisati/PawWatch).

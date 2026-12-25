@@ -1,0 +1,39 @@
+.neutral {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.56rem;
+  background: transparent;
+  border: 1px solid var(--neutral-alpha-medium);
+  border-radius: 0.55rem;
+  color: var(--neutral-on-background-strong);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+
+  img, svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    object-fit: contain;
+  }
+
+  &[data-tool="css-modules"] svg { stroke: currentColor; stroke-width: .35; }
+  img { filter: brightness(0); }
+  &[data-tool="playwright"] img { filter: grayscale(1) brightness(.65); }
+  &[data-tool="affinity"] img,
+  &[data-tool="microvellum"] img,
+  &[data-tool="nextjs"] img {
+    filter: grayscale(1) contrast(1.5);
+  }
+}
+
+:global([data-theme="dark"]) .neutral {
+  img { filter: brightness(0) invert(1); }
+  &[data-tool="playwright"] img { filter: grayscale(1) brightness(.65) invert(1); }
+  &[data-tool="affinity"] img,
+  &[data-tool="microvellum"] img,
+  &[data-tool="nextjs"] img {
+    filter: grayscale(1) contrast(1.5) invert(1);
+  }
+}
