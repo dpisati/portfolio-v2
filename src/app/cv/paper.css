@@ -133,7 +133,11 @@ body {
   height: 1.6mm;
   border-radius: 50%;
   background: #5831aa;
-  box-shadow: 0 0 0 2mm white, 0 .5mm 3mm 2mm #25204017;
+}
+#paper .stage:before {
+  box-sizing: content-box;
+  border: 2mm solid white;
+  transform: translate(calc(-50% - .5px), -50%);
 }
 #paper .summary {
   font-size: 7.15pt;
@@ -159,7 +163,6 @@ body {
   left: -4.7mm;
   width: .85mm;
   height: .85mm;
-  box-shadow: none;
 }
 #paper .date {
   color: #606274;
@@ -177,7 +180,15 @@ body {
   flex: none;
   background: white;
   border-radius: 1.5mm;
-  box-shadow: 0 .5mm 2mm #20203b14;
+}
+/* Blurred shadows can print as grey rectangles in PDF viewers. */
+@media screen {
+  #paper .stage:before {
+    box-shadow: 0 .5mm 3mm #25204017;
+  }
+  #paper .job img {
+    box-shadow: 0 .5mm 2mm #20203b14;
+  }
 }
 #paper .place {
   font-size: 6.15pt;
