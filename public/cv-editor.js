@@ -303,6 +303,7 @@ function editor() {
     try {
       const data = await unseal(await file.files[0].text(), "backup");
       if (!confirm("Replace both drafts from this backup? Save each version to keep it.")) return;
+      for (const r of Object.keys(regions)) updateDefaults(data[r], r);
       versions = data;
       dirty.add("au");
       dirty.add("nz");
@@ -336,6 +337,24 @@ async function unseal(value, scope) {
     new Uint8Array(data),
   );
   return JSON.parse(new TextDecoder().decode(plain));
+}
+// Refresh untouched fields in earlier drafts without overwriting personal edits.
+function updateDefaults(draft, region) {
+  const latest = base[region];
+  if (draft.revision === latest.revision) return;
+  if (draft.summary === base.previous[region]) draft.summary = latest.summary;
+  if (region === "au") {
+    const location = draft.contact.find((row) => row.icon === "pin");
+    if (location?.value === base.previous.location) {
+      location.value = latest.contact.find((row) => row.icon === "pin").value;
+    }
+  }
+  for (const job of draft.jobs) {
+    const original = base.previous.jobs[job.company];
+    const updated = latest.jobs.find((row) => row.company === job.company);
+    if (updated && job.points === original) job.points = updated.points;
+  }
+  draft.revision = latest.revision;
 }
 const storage = (r) => "private-cv-v1-" + r;
 async function save(r) {
@@ -484,6 +503,7 @@ $("login").onsubmit = async (e) => {
       try {
         const data = localStorage.getItem(storage(r));
         if (data) versions[r] = await unseal(data, r);
+        updateDefaults(versions[r], r);
       } catch {
         failed = true;
       }
