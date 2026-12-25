@@ -42,6 +42,9 @@ const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" })
 
 export default TimeDisplay;
 
+// Once UI forwards link props to Next. Load destination pages on demand instead of prefetching the whole menu.
+const navLinkProps = { size: "l", prefetch: false } as const;
+
 export const Header = () => {
   const pathname = usePathname() ?? "";
   const navigation = useRef<HTMLElement>(null);
@@ -116,7 +119,7 @@ export const Header = () => {
                 <ToggleButton
                   aria-label="Home"
                   prefixIcon="home"
-                  size="l"
+                  {...navLinkProps}
                   href="/"
                   aria-current={pathname === "/" ? "page" : undefined}
                 />
@@ -126,7 +129,7 @@ export const Header = () => {
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
-                      size="l"
+                      {...navLinkProps}
                       aria-label="About"
                       prefixIcon="person"
                       href="/about"
@@ -140,7 +143,7 @@ export const Header = () => {
                       prefixIcon="person"
                       href="/about"
                       aria-current={pathname === "/about" ? "page" : undefined}
-                      size="l"
+                      {...navLinkProps}
                     />
                   </Row>
                 </>
@@ -149,7 +152,7 @@ export const Header = () => {
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
-                      size="l"
+                      {...navLinkProps}
                       aria-label="Projects"
                       prefixIcon="grid"
                       href="/projects"
@@ -162,7 +165,7 @@ export const Header = () => {
                       aria-label="Projects"
                       prefixIcon="grid"
                       href="/projects"
-                      size="l"
+                      {...navLinkProps}
                       aria-current={pathname.startsWith("/projects") ? "page" : undefined}
                     />
                   </Row>
@@ -174,7 +177,7 @@ export const Header = () => {
                     <ToggleButton
                       aria-label="Blog"
                       prefixIcon="book"
-                      size="l"
+                      {...navLinkProps}
                       href="/blog"
                       label={blog.label}
                       aria-current={pathname.startsWith("/blog") ? "page" : undefined}
@@ -184,7 +187,7 @@ export const Header = () => {
                     <ToggleButton
                       aria-label="Blog"
                       prefixIcon="book"
-                      size="l"
+                      {...navLinkProps}
                       href="/blog"
                       aria-current={pathname.startsWith("/blog") ? "page" : undefined}
                     />
@@ -197,7 +200,7 @@ export const Header = () => {
                     <ToggleButton
                       aria-label="Gallery"
                       prefixIcon="gallery"
-                      size="l"
+                      {...navLinkProps}
                       href="/gallery"
                       label={gallery.label}
                       aria-current={pathname.startsWith("/gallery") ? "page" : undefined}
@@ -207,7 +210,7 @@ export const Header = () => {
                     <ToggleButton
                       aria-label="Gallery"
                       prefixIcon="gallery"
-                      size="l"
+                      {...navLinkProps}
                       href="/gallery"
                       aria-current={pathname.startsWith("/gallery") ? "page" : undefined}
                     />

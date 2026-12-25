@@ -59,6 +59,7 @@ const label = Geist({
 });
 
 const code = Geist_Mono({
+  preload: false,
   variable: "--font-code",
   subsets: ["latin"],
   display: "swap",

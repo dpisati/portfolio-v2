@@ -225,7 +225,7 @@ export default function Home() {
           <Grid fillWidth columns="2" s={{ columns: 1 }} gap="32" paddingTop="24">
             {featuredProjects.map((project, index) => (
               <RevealFx key={project.slug} translateY="16" delay={0.1 * (index + 1)} fillWidth>
-                <ProjectPreviewCard project={project} priority={index < 2} />
+                <ProjectPreviewCard project={project} />
               </RevealFx>
             ))}
           </Grid>

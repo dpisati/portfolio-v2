@@ -10,6 +10,7 @@ import {
   FiGrid,
   FiSettings,
 } from "react-icons/fi";
+import Image from "next/image";
 import classNames from "classnames";
 import * as React from "react";
 import styles from "./BeforeAndAfter.module.scss";
@@ -58,6 +59,13 @@ const captions: Record<string, string> = {
     "I grouped assets by type and kept the selected layers visible while you choose what to add to the map.",
 };
 
+// Reserve space before the comparison screenshots scroll into view.
+const mapSizes: Record<string, [number, number]> = {
+  "01_B.png": [2018, 1310],
+  "03_B.png": [1662, 1080],
+  "04_B.png": [1662, 1080],
+};
+
 const HOVER_MIN = 0;
 const HOVER_MAX = 1;
 
@@ -102,7 +110,7 @@ export function BeforeAndAfter({ sidebarDetail, ...props }: BeforeAndAfterProps)
         {[props.before, props.after].map(({ src, alt, label }) => (
           <figure key={src}>
             <figcaption>{label}</figcaption>
-            <img src={src} alt={alt} />
+            <img loading="lazy" decoding="async" src={src} alt={alt} />
           </figure>
         ))}
         <SidebarDemo />
@@ -181,7 +189,9 @@ const Slider: React.FC<BeforeAndAfterProps> = ({
 
   const { theme } = useTheme();
   const [mode, setMode] = React.useState("Compare");
-  const caption = captions[before.src.split("/").pop() ?? ""];
+  const filename = before.src.split("/").pop() ?? "";
+  const caption = captions[filename];
+  const [baseWidth, baseHeight] = mapSizes[filename] ?? [16, 9];
   const vertical = orientation === "vertical";
 
   React.useEffect(() => {
@@ -270,19 +280,25 @@ const Slider: React.FC<BeforeAndAfterProps> = ({
       {...rest}
     >
       <div className={styles.base} aria-label={before.label || "Before"}>
-        <img
+        <Image
           src={before.src}
           alt={before.alt || before.label || "Before"}
           draggable={false}
-          onLoad={() => {
-            if (ref.current) setValue((v) => v);
-          }}
+          width={baseWidth}
+          height={baseHeight}
+          sizes="(max-width: 1200px) 100vw, 1200px"
         />
         {!frame && before.label && <span className={styles.label}>{before.label}</span>}
       </div>
       <div className={styles.overlay} aria-label={after.label || "After"}>
         <div className={styles.overlayContent} style={clipStyle}>
-          <img src={after.src} alt={after.alt || after.label || "After"} draggable={false} />
+          <Image
+            src={after.src}
+            alt={after.alt || after.label || "After"}
+            draggable={false}
+            fill
+            sizes="(max-width: 1200px) 100vw, 1200px"
+          />
         </div>
         {!frame && after.label && (
           <span className={classNames(styles.label, styles.after)}>{after.label}</span>

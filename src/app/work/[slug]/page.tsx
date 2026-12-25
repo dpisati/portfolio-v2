@@ -254,7 +254,6 @@ export default async function Project({
                 {fullExperience.marketingImgs.map((img, i) => (
                   <Media
                     key={i}
-                    as="img"
                     radius="s"
                     aspectRatio="16 / 9"
                     alt="marketing image"

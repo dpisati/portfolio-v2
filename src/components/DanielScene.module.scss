@@ -52,18 +52,25 @@
   }
   &:focus-visible { outline: 2px solid var(--brand-on-background-medium); outline-offset: 3px; }
   &:nth-of-type(1) { left: 7%; top: 31%; }
-  &:nth-of-type(2) { left: 23%; top: 17%; width: 14.5%; }
+  &:nth-of-type(2) { left: 20.5%; top: 14.5%; width: 14.5%; }
   &:nth-of-type(3) {
-    left: 14%;
-    top: -5%;
+    left: 8%;
+    top: -9%;
     width: 18%;
-    rotate: 9deg;
+    rotate: 4deg;
     animation-delay: -3s;
-    background: #ffd6be;
+    border-radius: 26%;
+    background: linear-gradient(175deg, #ea7750, #ee6339 78%, #e85b33);
+    box-shadow: inset 0 1px 1px #ffffff70, inset 0 0 0 1px #ffffff1a, 0 2px 2px #54241355, 0 9px 22px #00112238;
+    img {
+      width: 73%;
+      height: 73%;
+      filter: brightness(0) invert(1);
+    }
   }
   &:nth-of-type(4) {
-    left: -6%;
-    top: 9%;
+    left: -8%;
+    top: 11%;
     width: 16%;
     rotate: -7deg;
     animation-delay: -1s;
@@ -73,7 +80,7 @@
 }
 .scene[data-scene=design] {
   margin-block: 1.5rem;
-  .character { transform: translateY(6%) scale(.9); }
+  .character { transform: translate(4%, 9%) scale(.9); }
   .token {
     &:first-of-type { width: 17%; left: 7%; top: 4%; }
     &:nth-of-type(2) { width: 12%; left: 83%; top: 25%; color: #ff997f; }
@@ -91,6 +98,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .token { animation: float 4.8s ease-in-out infinite; transition: scale .4s; }
   .scene[data-scene=hero] .token {
+    animation-name: hoverTool;
+    animation-duration: 5.8s;
     transition: scale .26s cubic-bezier(.2,1.6,.45,1), rotate .3s, box-shadow .3s;
     @media (hover: hover) {
       &:hover {
@@ -103,10 +112,15 @@
     &:active { scale: 1.1; }
   }
 }
+@keyframes hoverTool { 50% { transform: translateY(-7%) rotate(3deg); } }
 @keyframes float { 50% { transform: translateY(-14%) rotate(6deg); } }
 @media (max-width: 768px) {
   .split { grid-template-columns: minmax(0,1fr); }
-  .intro { row-gap: 2.75rem; padding-top: 1rem; text-align: center; }
+  .scene[data-scene=hero] .token:nth-of-type(4) {
+    left: max(-8%, calc(12px + 50% - 50vw));
+    .tooltip { left: 70%; }
+  }
+  .intro { row-gap: 3.5rem; padding-top: 1rem; text-align: center; }
   .intro > :first-child { align-items: center; }
   .scene { max-width: 17rem; }
   .scene[data-scene=contact] { max-width: 11rem; }

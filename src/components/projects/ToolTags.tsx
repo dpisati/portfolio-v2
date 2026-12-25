@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { toolLookup } from "@/resources/tools";
 import { Row, Tag } from "@once-ui-system/core";
 
@@ -29,7 +30,8 @@ export function ToolTags({ tools, size = "m" }: ToolTagsProps) {
             {typeof meta.icon !== "string" ? (
               <meta.icon aria-hidden size={20} style={{ verticalAlign: "middle", marginRight: 6 }} />
             ) : (
-              <img
+              <Image
+                loading="lazy"
                 src={meta.icon}
                 alt=""
                 width={18}

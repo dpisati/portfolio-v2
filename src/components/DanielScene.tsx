@@ -1,14 +1,22 @@
+import Image from "next/image";
 import { FiMail, FiMessageCircle, FiHeart, FiUsers, FiMessageSquare } from "react-icons/fi";
 import styles from "./DanielScene.module.scss";
 
 export function DanielScene({ scene }: { scene: "hero" | "design" | "contact" }) {
   return (
     <div className={styles.scene} data-scene={scene} aria-hidden={scene !== "hero"}>
-      <img
+      <Image
         className={styles.character}
+        width={1254}
+        height={1254}
+        sizes={
+          scene === "contact"
+            ? "224px"
+            : "(max-width: 768px) 272px, (max-width: 1024px) 42vw, 448px"
+        }
         src={"/images/daniel-" + scene + ".webp"}
         alt=""
-        loading={scene === "hero" ? "eager" : "lazy"}
+        preload={scene === "hero"}
       />
       {scene === "hero" ? (
         [
