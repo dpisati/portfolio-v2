@@ -112,10 +112,11 @@ const home: Home = {
   toolkit: {
     display: true,
     title: "What I work with",
+    description: "Take a small detail like a filter on a busy table. Here’s how I’d take it from a rough idea to something a teammate can try.",
     categories: [
-      { icon: "figma", title: "Design & prototyping", items: ["figma", "affinity", "canva", "photoshop", "autocad", "inventor", "microvellum"] },
-      { icon: "nextjs", title: "Frontend", items: ["react", "nextjs", "typescript", "javascript", "tailwind", "css-modules"] },
-      { icon: "grid", title: "Development & testing", items: ["claude", "codex", "graphql", "playwright", "docker"] },
+      { title: "Design & prototyping", description: "I sketch a few ways to show active filters and ask a teammate which one feels easiest to clear.", items: ["figma", "affinity", "canva", "photoshop", "autocad", "inventor", "microvellum"] },
+      { title: "Frontend", description: "I build a reusable filter in React and try it with long labels, a small screen and just a keyboard.", items: ["react", "nextjs", "typescript", "javascript", "tailwind", "css-modules"] },
+      { title: "Development & testing", description: "I ask Claude and Codex to help with repetitive code, then review the changes and use Playwright to check the flow.", items: ["claude", "codex", "graphql", "playwright", "docker"] },
     ],
   },
   collaboration: {

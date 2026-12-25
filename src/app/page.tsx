@@ -1,3 +1,4 @@
+import { ToolSketch } from "@/components/ToolSketch";
 import { ToolTags } from "@/components/projects/ToolTags";
 import { DanielScene } from "@/components/DanielScene";
 import sceneStyles from "@/components/DanielScene.module.scss";
@@ -250,41 +251,8 @@ export default function Home() {
           </Row>
         </Column>
       )}
-      {home.toolkit?.display && (
-        <Column fillWidth gap="48" marginBottom="80">
-          <Column fillWidth horizontal="center" gap="48">
-            <RevealFx fillWidth horizontal="center">
-              <Heading as="h2" variant="display-strong-xs" wrap="balance">
-                {home.toolkit.title}
-              </Heading>
-            </RevealFx>
-            <Row fillWidth gap="20" wrap paddingTop="48" s={{ direction: "column" }}>
-              {home.toolkit.categories.map((category, index) => (
-                <RevealFx
-                  key={category.title}
-                  translateY="16"
-                  delay={0.1 * (index + 1)}
-                  flex={1}
-                  style={{ minWidth: "240px" }}
-                >
-                  <Column fillWidth gap="32" padding="24" radius="l" border="neutral-alpha-weak">
-                    <Row gap="8" vertical="center">
-                      <Icon name={category.icon} onBackground="brand-medium" />
-                      <Text variant="heading-strong-m">{category.title}</Text>
-                    </Row>
-                    <ToolTags tools={category.items} />
-                  </Column>
-                </RevealFx>
-              ))}
-            </Row>
-          </Column>
-          <Row fillWidth paddingRight="128" paddingTop="128">
-            <Line maxWidth={48} />
-          </Row>
-        </Column>
-      )}
       {home.collaboration?.display && (
-        <Column fillWidth gap="48" marginBottom="0">
+        <Column fillWidth gap="48" marginBottom="80">
           <Column fillWidth horizontal="center" gap="48">
             <RevealFx fillWidth horizontal="center">
               <Heading as="h2" variant="display-strong-xs" wrap="balance">
@@ -313,6 +281,41 @@ export default function Home() {
         </Column>
       )}
 
+      {home.toolkit?.display && (
+        <Column fillWidth gap="48" marginBottom="0">
+          <Column fillWidth horizontal="center" gap="48">
+            <RevealFx fillWidth horizontal="center">
+              <Heading as="h2" variant="display-strong-xs" wrap="balance">
+                {home.toolkit.title}
+              </Heading>
+            </RevealFx>
+            <Text align="center" variant="body-default-m" onBackground="neutral-weak" style={{maxWidth: "38rem", marginTop: "-1.5rem"}}>
+              {home.toolkit.description}
+            </Text>
+            <Row fillWidth gap="20" wrap s={{ direction: "column" }}>
+              {home.toolkit.categories.map((category, index) => (
+                <RevealFx
+                  key={category.title}
+                  translateY="16"
+                  delay={0.1 * (index + 1)}
+                  flex={1}
+                  style={{ minWidth: "min(100%, 265px)" }}
+                >
+                  <Column fillWidth gap="20" padding="20" radius="l" border="neutral-alpha-weak">
+                    <ToolSketch stage={index} />
+                    <Text variant="heading-strong-m">{category.title}</Text>
+                    <Text variant="body-default-s" onBackground="neutral-weak">{category.description}</Text>
+                    <ToolTags tools={category.items} />
+                  </Column>
+                </RevealFx>
+              ))}
+            </Row>
+          </Column>
+          <Row fillWidth paddingRight="128" paddingTop="48">
+            <Line maxWidth={48} />
+          </Row>
+        </Column>
+      )}
       {/* <RevealFx translateY="16" delay={0.6}>
         <Projects range={[1, 1]} />
       </RevealFx> */}

@@ -115,8 +115,9 @@ export interface Home extends BasePageConfig {
   toolkit?: {
     display: boolean;
     title: string;
+    description: string;
     categories: Array<{
-      icon: IconName;
+      description: string;
       title: string;
       items: string[];
     }>;
