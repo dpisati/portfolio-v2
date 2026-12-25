@@ -6,10 +6,10 @@ const folder = "/images/projects/before-after/syncaida";
 const screens = [
   { id: "nav", description: "Sidebar navigation" },
   { id: "board", description: "Workboard table" },
+  { id: "task", description: "Task details and rich text editing" },
   { id: "email", description: "Email inbox and Outlook-style reading pane" },
   { id: "inventory", description: "Inventory table" },
-  { id: "production", description: "Production orders table" },
-  { id: "week", description: "Weekly calendar" },
+  { id: "month", description: "Monthly calendar and event preview" },
   { id: "forms", description: "Form builder" },
   { id: "builder", description: "Email campaign builder" },
 ];
@@ -71,11 +71,12 @@ export const syncaida = {
     },
   ],
   outcomes: [
+    "The task drawer brings the description, assignments and due date together. Teams can use headings, lists and links to make long briefs easier to scan.",
     "The new inbox keeps the message list visible while a reader opens an email, creates a task or schedules a meeting.",
     "The form and email builders put editing controls alongside the live design, so people can see the effect of a change as they make it.",
   ],
   comparisonNote:
-    "These comparisons show the August and December 2026 versions of Syncaida with fictional data. The inbox shows a preview of the Outlook-style layout from my local development branch.",
+    "These comparisons show the August and December 2026 versions of Syncaida with fictional data. The original calendar’s browser tooltip is reproduced from the event title. The inbox shows a preview of the Outlook-style layout from my local development branch.",
   beforeAfter: screens.map(({ id, description }) => ({
     before: `${folder}/before-${id}.webp`,
     after: `${folder}/current-${id}.webp`,
@@ -103,7 +104,7 @@ export const syncaida = {
       src: `${folder}/current-${id}.webp`,
       alt: `Syncaida — ${description}`,
     })),
-    { src: `${folder}/current-hover.webp`, alt: "Calendar event preview" },
+    { src: `${folder}/current-production.webp`, alt: "Production orders table" },
   ],
 } satisfies Project;
 

@@ -72,10 +72,10 @@ const home: Home = {
   subline: <>UX design, frontend development and AI-assisted implementation.</>,
   quickPitch: (
     <>
-      I have a bachelor’s degree in Industrial Design and over a decade of design experience.
-      I spent years building production interfaces in React before adding AI to my workflow.
-      Today I use Claude and Codex to speed up implementation while I make the design decisions
-      and review the code and the finished UI.
+      I earned my bachelor’s degree in Industrial Design and found my way into frontend development
+      because I loved seeing my designs come to life. I’ve spent over a decade in design, including
+      several years building interfaces in React. These days, Claude and Codex help me move faster
+      and leave me more time to try ideas and get the little details right.
     </>
   ),
   philosophy: {

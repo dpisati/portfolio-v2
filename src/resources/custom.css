@@ -180,3 +180,90 @@ body {
     transition: none;
   }
 }
+
+/* A soft dot grid fades away at the edges of the page. */
+.portfolio-texture {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--neutral-on-background-strong) 9%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000, transparent 82%);
+}
+
+.portfolio-intro,
+.project-preview {
+  position: relative;
+  isolation: isolate;
+}
+
+.cursor-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  z-index: 1;
+}
+
+.portfolio-intro .cursor-glow {
+  z-index: -1;
+  mask-image: radial-gradient(ellipse, black 25%, transparent 73%);
+}
+
+@property --edge-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 120deg;
+}
+
+@keyframes edge-sweep {
+  to { --edge-angle: 480deg; }
+}
+
+@keyframes accent-sweep {
+  0%, 100% { transform: scaleX(1); background-position: 0% 50%; }
+  50% { transform: scaleX(1.7); background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mindset-closing::before {
+    background: conic-gradient(from var(--edge-angle),
+      var(--brand-solid-strong), var(--brand-alpha-weak) 18%,
+      var(--accent-solid-strong) 46%, var(--brand-alpha-weak) 72%,
+      var(--brand-solid-strong));
+    animation: edge-sweep 10s linear infinite;
+  }
+
+  .mindset-bar {
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--brand-solid-strong), var(--accent-solid-strong), #42cdbb, var(--brand-solid-strong)) 0 50% / 230% 100%;
+    animation: accent-sweep 4.5s ease-in-out infinite;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-glow {
+    background: radial-gradient(320px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgb(38 180 221 / 15%), transparent),
+      radial-gradient(230px circle at calc(var(--glow-x, 50%) + 100px) calc(var(--glow-y, 50%) + 48px), rgb(20 183 145 / 10%), transparent);
+    transition: opacity 300ms ease;
+  }
+
+  :hover > .cursor-glow {
+    opacity: 1;
+  }
+
+  .project-preview:hover {
+    box-shadow: 0 16px 44px -24px rgb(28 181 218 / 55%);
+  }
+
+  .project-preview .cursor-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: radial-gradient(210px circle at var(--glow-x, 50%) var(--glow-y, 50%), #74ead7, #269cdd 45%, transparent);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+}

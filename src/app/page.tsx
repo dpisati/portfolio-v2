@@ -1,3 +1,4 @@
+import { CursorGlow } from "@/components/CursorGlow";
 import { ProjectPreviewCard } from "@/components";
 import { ContactForm } from "@/components/ContactForm";
 import { Posts } from "@/components/blog/Posts";
@@ -56,7 +57,8 @@ export default function Home() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Column fillWidth horizontal="center" gap="48">
+      <Column fillWidth horizontal="center" gap="48" className="portfolio-intro">
+        <CursorGlow />
         <Column maxWidth="s" horizontal="center" align="center">
           {home.featured.display && (
             <RevealFx
@@ -243,6 +245,7 @@ export default function Home() {
               </Row>
               <RevealFx translateY="16" delay={0.3} fillWidth>
                 <Column fillWidth gap="20" padding="40" radius="l" className="mindset-closing">
+                  <CursorGlow />
                   <div className="mindset-bar" />
                   <Text variant="heading-default-xl" wrap="balance" onBackground="neutral-strong">
                     {home.designMindset.closing}

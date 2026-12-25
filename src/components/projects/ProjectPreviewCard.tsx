@@ -1,3 +1,4 @@
+import { CursorGlow } from "@/components/CursorGlow";
 import Image from "next/image";
 import styles from "./ProjectPreviewCard.module.scss";
 import { ToolTags } from "@/components/projects/ToolTags";
@@ -20,7 +21,9 @@ export function ProjectPreviewCard({ project, priority }: ProjectPreviewCardProp
       background="surface"
       overflow="hidden"
       transition="macro-medium"
+      className="project-preview"
     >
+      <CursorGlow />
       {project.laptopPreview ? (
         <div className={styles.preview} style={{ background: project.accentColor }}>
           <div className={styles.laptop}>

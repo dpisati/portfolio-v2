@@ -156,6 +156,7 @@ export default async function RootLayout({
               }}
             />
           </RevealFx>
+          <div aria-hidden="true" className="portfolio-texture" />
           <ScrollToTop />
           <Flex fillWidth minHeight="16" s={{ hide: true }} />
           <Header />
