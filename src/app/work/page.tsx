@@ -1,4 +1,4 @@
-import { syncaida } from "@/resources/syncaida";
+import { getProjects } from "@/resources/projects";
 import { BeforeAndAfter } from "@/components";
 import { about, baseURL, person, work } from "@/resources";
 import { Column, Heading, Meta, Schema, Text } from "@once-ui-system/core";
@@ -13,43 +13,15 @@ export async function generateMetadata() {
   });
 }
 
-const beforeAndAfters = [
-  ...syncaida.beforeAfter.map(({ before, after, description }) => ({
-    frameTitle: `${syncaida.title} — ${description}`,
+const beforeAndAfters = getProjects().flatMap((project) =>
+  (project.beforeAfter ?? []).map(({ before, after, description, sidebarDetail }) => ({
+    frameTitle: project.title + " — " + description,
     frame: true,
-    before: { src: before, alt: `${description} before`, label: "Before" },
-    after: { src: after, alt: `${description} after`, label: "After" },
+    sidebarDetail,
+    before: { src: before, alt: description + " before", label: "Before" },
+    after: { src: after, alt: description + " after", label: "After" },
   })),
-  ...[1, 2, 3, 4].map((n) => ({
-    frameTitle: `ProWorkflow Redesign - ${n}`,
-    frame: true,
-    after: {
-      src: `images/projects/before-after/proworkflow/PWF_A_0${n}.png`,
-      alt: "After",
-      label: "After",
-    },
-    before: {
-      src: `images/projects/before-after/proworkflow/PWF_B_0${n}.png`,
-      alt: "Before",
-      label: "Before",
-    },
-  })),
-
-  ...[1, 2, 3, 4].map((n) => ({
-    frameTitle: `UI Redesign - ${n}`,
-    frame: true,
-    after: {
-      src: `images/projects/before-after/ui/0${n}_A.png`,
-      alt: "After",
-      label: "After",
-    },
-    before: {
-      src: `images/projects/before-after/ui/0${n}_B.png`,
-      alt: "Before",
-      label: "Before",
-    },
-  })),
-];
+);
 
 export default function Work() {
   return (
@@ -71,10 +43,7 @@ export default function Work() {
         {work.title}
       </Heading>
       <Text as="div" variant="body-default-l" align="center">
-        I love the challenge of taking a complex problem and turning it into something simple.{" "}
-        <br />
-        These 'Before & After' snapshots show my process of bridging the gap between messy legacy
-        systems and polished, component-based interfaces.
+        Sometimes a small change makes a familiar task easier. Start with the two menus below, then slide across the other screens to see what changed.
       </Text>
       {/* <Heading
         as="h2"

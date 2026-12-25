@@ -72,10 +72,9 @@ const home: Home = {
   subline: <>UX design, frontend development and AI-assisted implementation.</>,
   quickPitch: (
     <>
-      I earned my bachelor’s degree in Industrial Design and found my way into frontend development
-      because I loved seeing my designs come to life. I’ve spent over a decade in design, including
-      several years building interfaces in React. These days, Claude and Codex help me move faster
-      and leave me more time to try ideas and get the little details right.
+      I have a bachelor’s degree in Industrial Design, but it was a little tool I made for a furniture workshop that got me into coding.
+      I’ve spent over a decade in design and several years building interfaces in React.
+      These days, I work with Claude and Codex to try ideas faster and spend more time on how they feel to use.
     </>
   ),
   philosophy: {
@@ -87,18 +86,16 @@ const home: Home = {
         title: "Design the interaction",
         description: (
           <>
-            I start with what someone needs to do and decide what should stay visible, which
-            controls belong together and how the layout should adapt on smaller screens.
+            What’s someone trying to do here? I sketch the steps, then look for places where a clearer label or a simpler layout might help.
           </>
         ),
       },
       {
         icon: "rocket",
-        title: "Supervise Claude and Codex",
+        title: "Work with AI agents",
         description: (
           <>
-            I give agents from Anthropic and OpenAI specific tasks, components to reuse and tests to run.
-            They handle repetitive coding while I coordinate changes across the interface.
+            I split the work between Claude from Anthropic and Codex from OpenAI. I show each agent which components to use and how the pieces should work together.
           </>
         ),
       },
@@ -107,8 +104,7 @@ const home: Home = {
         title: "Review the working UI",
         description: (
           <>
-            I read the code and try the flow myself. I check keyboard navigation, long labels,
-            loading states and error messages, then guide revisions until the details feel right.
+            I review the code and try the flow myself. Can I get through it with a keyboard? What happens if a name is long or a page takes a while to load?
           </>
         ),
       },
@@ -116,33 +112,11 @@ const home: Home = {
   },
   toolkit: {
     display: true,
-    title: "Toolkit & multidisciplinary impact",
+    title: "What I work with",
     categories: [
-      {
-        icon: "figma",
-        title: "Design & UX",
-        items: ["UI/UX Design", "Prototyping (Figma)", "Design Systems", "User-Centric Research"],
-      },
-      {
-        icon: "nextjs",
-        title: "Frontend Engineering",
-        items: [
-          "TypeScript / JavaScript",
-          "React / Next.js",
-          "HTML5 / CSS3 / SASS",
-          "Tailwind / Shadcn UI / Material UI",
-        ],
-      },
-      {
-        icon: "grid",
-        title: "Cross-Team Contribution",
-        items: [
-          "Product Strategy",
-          "Marketing Collaterals",
-          "Brand & Asset Design",
-          "Custom Illustrations",
-        ],
-      },
+      { icon: "figma", title: "Design & prototyping", items: ["figma", "photoshop", "autocad"] },
+      { icon: "nextjs", title: "Frontend", items: ["react", "nextjs", "typescript", "javascript", "tailwind", "css-modules"] },
+      { icon: "grid", title: "Development & testing", items: ["claude", "codex", "graphql", "playwright", "docker"] },
     ],
   },
   collaboration: {
@@ -151,11 +125,10 @@ const home: Home = {
     items: [
       {
         icon: "book",
-        title: "Lifelong student",
+        title: "Learning from each other",
         description: (
           <>
-            I love sharing what I've learned with teammates and, just as much, listening to
-            different perspectives — I really believe growth is a collective effort.
+            A quick sketch often starts my favourite conversations. Someone sees a detail I missed, and we have a better idea to try together.
           </>
         ),
       },
@@ -164,18 +137,16 @@ const home: Home = {
         title: "Happy to lend a hand",
         description: (
           <>
-            Beyond coding and wireframes, I'm always happy to jump into marketing assets, custom
-            illustrations, or product discussions — wherever I can be useful to the team.
+            Sometimes a teammate needs a diagram for a presentation or a hand with a prototype. I enjoy those small chances to work together.
           </>
         ),
       },
       {
         icon: "person",
-        title: "Customer-obsessed",
+        title: "Listening to people",
         description: (
           <>
-            Every line of code or visual element I create passes through one filter: how does this
-            make the user's life easier or better?
+            When someone gets stuck, I like to ask what they expected to happen. Their answer often points to a change I wouldn’t have thought of on my own.
           </>
         ),
       },
@@ -186,8 +157,7 @@ const home: Home = {
     title: "Selected work",
     description: (
       <>
-        A handful of products I've helped design and build — each one a full case study covering my
-        role, the process, and the outcomes.
+        Here are two projects I’ve worked on lately. You can explore the screens and see how we got there.
       </>
     ),
     cta: "View all projects",
@@ -196,19 +166,15 @@ const home: Home = {
   designMindset: {
     display: true,
     eyebrow: "Design × Engineering",
-    title: "Developing with a Designer's Mindset",
+    title: "From a sketch to a working screen",
     lead: (
       <>
-        My background in design and frontend development shapes how I approach UI.{" "}
-        <span className="mindset-highlight">I design for implementation</span>.
+        I like to ask <span className="mindset-highlight">what happens next?</span>
       </>
     ),
     paragraphs: [
       <div key="single">
-        My process considers component composition, states, responsiveness, accessibility, and how
-        each design translates into frontend code. This results in interfaces that are easier to
-        build, maintain, and scale, creating a smoother collaboration between design and
-        development.
+        A form can look just right in Figma. Then someone opens it on a phone, misses a required field or loses their connection. I like to work through those moments with the team while we can still change the design.
       </div>,
     ],
     concepts: ["Component composition", "States", "Variants", "Responsiveness", "Accessibility"],
@@ -242,13 +208,9 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        I’m a designer-turned-developer who loves the space where 'how it looks' meets 'how it
-        works.' With over a decade in design and the last 4 years focused on code, I’ve learned that
-        the best digital tools aren't just pretty—they’re built on solid systems that make life
-        easier for both users and developers. I’m a big fan of pixel-perfection, but I’m even more
-        passionate about being the bridge between creative ideas and technical reality. Whether I’m
-        tinkering in Figma or building out components in React, my goal is always the same: to
-        create something useful, scalable, and intuitive.
+        I’m a designer-turned-developer who loves the space where “how it looks” meets “how it works.”
+        I started out designing furniture. My first bit of code helped get order details from the showroom to the factory.
+        I still love that feeling of making an everyday task a little easier for someone.
       </>
     ),
   },
@@ -343,12 +305,12 @@ const projects: Projects = {
 const gallery: Gallery = {
   path: "/gallery",
   label: "Gallery",
-  title: "Gallery - Marketing Images",
-  description: `One of my favorite parts of being a designer is helping people 'get it.' Throughout my career, I’ve used my spare cycles to support marketing and sales teams by turning technical concepts into clear, engaging visuals. From posters to educational graphics, these projects are all about making knowledge more accessible.`,
+  title: "Gallery",
+  description: `Sometimes a picture makes an idea click. Here are a few illustrations, posters and product visuals I made with marketing and sales teams to help explain how things work.`,
   projects: [
     {
       title: "ProWorkflow",
-      desc: "A collection of screenshots and UI from the ProWorkflow project.",
+      desc: "A few ways we introduced ProWorkflow’s tools to new teams.",
       images: [
         {
           src: "/images/projects/mkt/proworkflow/File10.png",
@@ -505,7 +467,7 @@ const gallery: Gallery = {
     },
     {
       title: "Urban Intelligence",
-      desc: "UI kit and design system screens.",
+      desc: "A closer look at the maps and panels behind the product.",
       images: [
         {
           src: "/images/projects/mkt/ui/01.png",
@@ -541,7 +503,7 @@ const gallery: Gallery = {
     },
     {
       title: "Additional Samples",
-      desc: "A few more marketing images and posters.",
+      desc: "A mix of posters and illustrations I made along the way.",
       images: [
         // {
         //   src: "/images/projects/mkt/mixr/mixr-0.png",

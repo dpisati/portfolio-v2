@@ -43,7 +43,7 @@
   display: block;
   width: 100%;
   height: auto;
-  object-fit: cover;
+  object-fit: contain;
   pointer-events: none;
   user-select: none;
 }
@@ -53,7 +53,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   pointer-events: none;
   user-select: none;
 }
@@ -215,4 +215,91 @@
   --url-color: #9ca3af;
   --box-shadow: rgba(0,0,0,0.6) 0 8px 28px -6px, rgba(0,0,0,0.4) 0 4px 10px -4px;
   color: var(--title-color);
+}
+
+.figure {
+  width: 100%;
+  margin: 0;
+  figcaption {
+    text-align: center;
+    color: var(--neutral-on-background-weak);
+    max-width: 64ch;
+    margin: 0 auto 1.25rem;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+}
+.controls {
+  margin-left: auto;
+  display: flex;
+  gap: 3px;
+  button {
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 6px 9px;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    &:hover { background: var(--neutral-alpha-weak); }
+    &[aria-pressed=true] { color: var(--brand-on-background-strong); background: var(--brand-alpha-medium); }
+  }
+}
+.container[data-mode]:not([data-mode=Compare]) {
+  touch-action: auto;
+  cursor: auto;
+  .handleLineWrapper { display: none; }
+}
+@media (max-width: 650px) {
+  .appFrameTitle, .appFrameButtons { display: none; }
+  .controls { margin: auto; }
+}
+
+.sidebarDetail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: min(100%, 464px);
+  margin: 0 auto;
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption {
+    margin-bottom: 8px;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  // The sidebar occupies the left 256px of each 1600 × 900 capture.
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 256 / 900;
+    object-fit: cover;
+    object-position: left;
+    border: 1px solid var(--neutral-alpha-medium);
+    border-radius: 10px;
+  }
+}
+
+.navigation {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  .notes { display: grid; gap: 1.5rem; }
+  h3 { margin: 0; font-size: 1.35rem; }
+  dt { font-weight: 600; display: flex; align-items: center; gap: .6rem; }
+  dt svg { color: var(--brand-on-background-medium); }
+  dd { margin: .4rem 0 0; line-height: 1.55; color: var(--neutral-on-background-weak); }
+  dl { margin: 0; }
+  kbd { display: inline-block; padding: 0 .34em; border-radius: .35em; border: 1px solid var(--neutral-alpha-medium); color: var(--neutral-on-background-strong); }
+  @media(max-width: 700px) {
+    grid-template-columns: minmax(0,1fr);
+    .notes { width: min(100%,464px); margin: auto; }
+  }
 }

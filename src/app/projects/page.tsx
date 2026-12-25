@@ -37,8 +37,7 @@ export default function Projects() {
           {projectsPage.title}
         </Heading>
         <Text variant="body-default-l" onBackground="neutral-weak" align="center" wrap="balance">
-          A closer look at the products I've helped design and build. Each project is a case study
-          covering my role, the process, before &amp; after comparisons, and the outcomes.
+          These are a few things I’ve helped build with different teams. Pick a project to see where we started, what we tried and how the design changed along the way.
         </Text>
       </Column>
       <Grid fillWidth columns="2" s={{ columns: 1 }} marginBottom="40" className={styles.grid}>

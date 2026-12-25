@@ -1,6 +1,7 @@
 import { syncaidaExperience } from "./syncaida";
 
 export interface BeforeAfterEntry {
+  sidebarDetail?: boolean;
   before: string;
   after: string;
   description: string;
@@ -28,7 +29,7 @@ export const careerHistory: CareerHistoryEntry[] = [
     company: "ProWorkflow",
     title: "UX Designer and Frontend Developer",
     description:
-      "I joined ProWorkflow to lead the design and actively contribute to the frontend development of their new Project Management, Time Tracker, Quote, and Invoice web and mobile apps. My role involved creating mockups from scratch to validate designs with decision-makers, as well as working hands-on with the frontend team to implement the designs, ensuring a pixel-perfect implementation.",
+      "I worked with the ProWorkflow team on the everyday details of planning projects, tracking time and sending invoices. We tried ideas in Figma, then I helped bring them to life in React.",
     tools: ["claude", "react", "typescript", "graphql", "material-ui", "tailwind", "playwright", "figma"],
     url: "https://proworkflow.com/",
     color: "#FF5733",
@@ -90,7 +91,7 @@ export const careerHistory: CareerHistoryEntry[] = [
     company: "Urban Intelligence",
     title: "UI/UX Designer and Fullstack Developer",
     description:
-      "I acted as the bridge between design and development in revamping web applications. This included integrating interactive maps, custom layers, and multi-dashboards. I ensured brand compliance, designed wireframes, and crafted prototypes with Figma. Simultaneously, I built a component library and web apps with a strong emphasis on design precision. On the backend, I utilized Node and Express for a RESTful API, alongside AWS services and Postgres databases.",
+      "I helped people explore local risks by bringing maps and charts together. I worked on the layouts in Figma, the shared components and the API behind them.",
     tools: [
       "react",
       "typescript",
@@ -144,7 +145,7 @@ export const careerHistory: CareerHistoryEntry[] = [
     company: "Phocas Software",
     title: "Software Developer",
     description:
-      "In my role as a front-end developer, I wholeheartedly adopted the Agile methodology to translate designs into dynamic micro front-end applications catering to over 30,000 users. These applications aimed to enhance business insights through interactive dashboards and charts. My work involved close collaboration with development managers, product owners, designers, and fellow developers at every stage of the development process.",
+      "I worked with the team on dashboards for people making sense of business data. I enjoyed figuring out which details belonged in a chart and which could wait for a closer look.",
     tools: ["react", "typescript", "redux", "material-ui", "emotion-css", "storybook", "jest"],
     url: "https://www.phocassoftware.com/",
     color: "#07b8d6",
@@ -161,7 +162,7 @@ export const careerHistory: CareerHistoryEntry[] = [
     company: "Tripod Digital",
     title: "Frontend Developer / UI/UX Designer",
     description:
-      "I served as both the designer and developer for an AR experience creator, where I defined the design system and user flow to enhance the product's usability. I created interactive prototypes to showcase the product's features and functionalities, facilitating the smooth creation of augmented realities through a front-end application powered by Firebase cloud functions.",
+      "I helped build Mixr, a tool for creating augmented reality experiences. I tried out the flow in Figma, then built the interface and connected it to Firebase.",
     tools: ["react", "typescript", "sass", "figma"],
     url: "https://tripod-digital.co.nz/",
     color: "#15aca3",
@@ -178,7 +179,7 @@ export const careerHistory: CareerHistoryEntry[] = [
     company: "Motorly",
     title: "Frontend Developer / UI/UX Designer",
     description:
-      "My role was instrumental in shaping the design system and user flow using Figma and implementing the front-end development, with a primary focus on creating a seamless and user-friendly interface for a vehicle search and comparison tool.",
+      "I worked on a simpler way to compare cars. I sketched the search journey in Figma and built the frontend so people could weigh up their options side by side.",
     tools: ["nextjs", "react", "css-modules", "firebase", "figma"],
     url: "https://www.motorly.co.nz/",
     color: "#FF0042",

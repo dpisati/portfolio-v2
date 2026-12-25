@@ -32,7 +32,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     company: "ProWorkflow",
     title: "UX Designer and Frontend Developer",
     description:
-      "I helped design and build ProWorkflow’s project management tools. I worked with the team to test ideas in Figma, then implemented the designs in React.",
+      "I worked with the ProWorkflow team on the everyday details of planning projects, tracking time and sending invoices. We tried ideas in Figma, then I helped bring them to life in React.",
     tools: ["claude", "react", "typescript", "graphql", "material-ui", "tailwind", "playwright", "figma"],
     url: "https://proworkflow.com/",
     color: "#FF5733",
@@ -94,7 +94,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     company: "Urban Intelligence",
     title: "UI/UX Designer and Fullstack Developer",
     description:
-      "I acted as the 'translator' between the design and dev worlds here. I spent my time revamping web apps with interactive maps and complex dashboards, while building out a component library to keep things consistent. I even got my hands dirty on the backend with Node and Postgres to make sure the data flow was as smooth as the UI.",
+      "I helped people explore local risks by bringing maps and charts together. I worked on the layouts in Figma, the shared components and the API behind them.",
     tools: [
       "react",
       "typescript",
@@ -148,7 +148,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     company: "Phocas Software",
     title: "Software Developer",
     description:
-      "Working in a fast-paced Agile environment, I helped build micro-frontend apps for over 30,000 users. My focus was on turning complex data into easy-to-read charts and dashboards. It was a great lesson in how to collaborate closely with product owners and other devs to keep a massive platform running smoothly.",
+      "I worked with the team on dashboards for people making sense of business data. I enjoyed figuring out which details belonged in a chart and which could wait for a closer look.",
     tools: ["react", "typescript", "redux", "material-ui", "emotion-css", "storybook", "jest"],
     url: "https://www.phocassoftware.com/",
     color: "#07b8d6",
@@ -165,7 +165,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     company: "Tripod Digital",
     title: "Frontend Developer / UI/UX Designer",
     description:
-      "I served as both the designer and developer for an AR experience creator, where I defined the design system and user flow to enhance the product's usability. I created interactive prototypes to showcase the product's features and functionalities, facilitating the smooth creation of augmented realities through a front-end application powered by Firebase cloud functions.",
+      "I helped build Mixr, a tool for creating augmented reality experiences. I tried out the flow in Figma, then built the interface and connected it to Firebase.",
     tools: ["react", "typescript", "sass", "figma"],
     url: "https://tripod-digital.co.nz/",
     color: "#15aca3",
@@ -182,7 +182,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     company: "Motorly",
     title: "Frontend Developer / UI/UX Designer",
     description:
-      "My role was instrumental in shaping the design system and user flow using Figma and implementing the front-end development, with a primary focus on creating a seamless and user-friendly interface for a vehicle search and comparison tool.",
+      "I worked on a simpler way to compare cars. I sketched the search journey in Figma and built the frontend so people could weigh up their options side by side.",
     tools: ["nextjs", "react", "css-modules", "firebase", "figma"],
     url: "https://www.motorly.co.nz/",
     color: "#FF0042",
@@ -199,7 +199,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     company: "Joinery Scene",
     title: "Product Designer",
     description:
-      "This is where my journey into coding actually began. While designing physical furniture, I realized our process between the showroom and the factory had a few speed bumps. To fix it, I wrote my first 'real' algorithm—a tool that pulled order details directly from Excel and translated them into our 3D modeling software. It allowed clients to add much more detail to their orders and created a much smoother handoff to the factory. This app became a key part of how the company scaled its production, and for me, it was the 'lightbulb moment' that sparked my transition into the world of web development.",
+      "I was designing furniture when I wrote my first tool. It carried order details from Excel into our 3D software, saving the factory team a round of retyping. That’s what got me interested in development.",
     tools: ["microvellum", "autocad", "excel", "photoshop", "javascript"],
     url: "https://www.joineryscene.co.nz/",
     color: "#ae9773",
@@ -216,7 +216,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     company: "Promob",
     title: "Project Analyst",
     description:
-      "I started as a designer and eventually found myself leading a team of eight. We built interior design software for over 200 clients. It was my first real dive into managing deadlines, supporting a team through technical hurdles, and bridging the gap between sales and production.",
+      "I started as a designer and later led a team of eight building interior design software. I learned a lot from working with both the sales and production teams.",
     tools: ["photoshop", "autocad", "excel", "project"],
     url: "https://promob.com/",
     color: "#6038e8",
@@ -233,7 +233,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     company: "Intelligent Table",
     title: "Product Designer",
     description:
-      "I began as an intern and later led the product design team, serving architects and designers with tailored solutions for custom design furniture. I created new products, optimized existing ones with Adobe Inventor, and facilitated collaboration between the manufacturing staff and design team for quality control.",
+      "I joined as an intern and later led the product design team. I worked with architects and the factory team to refine custom furniture designs in Autodesk Inventor.",
     tools: ["photoshop", "autocad", "excel"],
     url: "https://www.intable.com.br/",
     color: "#f58634",
@@ -246,7 +246,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     company: "AECOM",
     title: "Drafter",
     description:
-      "Created and modified technical drawings using AutoCAD, adhering to engineering standards. Collaborated with engineers and geologists for visual representations.",
+      "I worked with engineers and geologists to turn their ideas into technical drawings in AutoCAD.",
     tools: ["photoshop", "autocad"],
     url: "https://aecom.com/",
     color: "#000000",

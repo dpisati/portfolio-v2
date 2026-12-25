@@ -7,32 +7,3 @@
     padding: 20px;
   }
 }
-
-.sidebarDetail {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  width: min(100%, 464px);
-  margin: 16px auto 0;
-
-  figure {
-    margin: 0;
-  }
-
-  figcaption {
-    margin-bottom: 8px;
-    font-size: 14px;
-    text-align: center;
-  }
-
-  // The sidebar occupies the left 256px of each 1600 × 900 capture.
-  img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 256 / 900;
-    object-fit: cover;
-    object-position: left;
-    border: 1px solid var(--neutral-alpha-medium);
-    border-radius: 10px;
-  }
-}

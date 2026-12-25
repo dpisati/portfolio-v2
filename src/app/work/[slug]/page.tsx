@@ -234,8 +234,9 @@ export default async function Project({
                         alt: `${ba.description} after`,
                         label: "After",
                       }}
-                      aspectRatio="16 / 9"
+                      sidebarDetail={ba.sidebarDetail}
                       frame
+                      frameTitle={fullExperience.company + " — " + ba.description}
                       initial={0.5}
                       hover
                     />

@@ -1,0 +1,63 @@
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  width: 100%;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  position: relative;
+}
+.intro {
+  padding-top: 3rem;
+  h1 { font-size: clamp(2.6rem, 4.4vw, 3.75rem); line-height: 1.06; letter-spacing: -.045em; }
+}
+.team { grid-template-columns: 2fr 3fr; }
+.contact { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  aspect-ratio: 1;
+  justify-self: center;
+  background: radial-gradient(closest-side, rgba(10,187,216,.22), transparent);
+  pointer-events: none;
+}
+.character { width: 100%; height: 100%; object-fit: contain; }
+.token {
+  position: absolute;
+  width: 15%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #324860, #0e1c2e);
+  color: #6ce3da;
+  border-radius: 28%;
+  box-shadow: inset 1px 1px 2px #ffffff66, 0 3px 0 #0b1423, 0 10px 20px #002a4933;
+  left: 7%;
+  top: 15%;
+  rotate: -12deg;
+  img, svg { width: 62%; height: 62%; }
+  &:nth-of-type(2) { left: 82%; top: 39%; rotate: 13deg; animation-delay: -2s; }
+  &:nth-of-type(3) { left: 22%; top: 0; rotate: 9deg; animation-delay: -3s; background: #ffd6be; }
+  &:nth-of-type(4) { left: 0; top: 63%; rotate: -7deg; animation-delay: -1s; background: #35373d;
+    img { filter: brightness(0) invert(1); }
+  }
+}
+.scene[data-scene=design] .token:nth-of-type(2) { top: 21%; left: 74%; }
+.scene[data-scene=contact] {
+  max-width: 14rem;
+  .character { mask-image: linear-gradient(black 85%, transparent); }
+  .token:first-of-type { left: 3%; top: 6%; }
+  .token:nth-of-type(2) { top: 29%; left: 85%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .token { animation: float 4.8s ease-in-out infinite; transition: scale .4s; }
+  .split:hover .token { scale: 1.08; }
+}
+@keyframes float { 50% { transform: translateY(-14%) rotate(6deg); } }
+@media (max-width: 760px) {
+  .split { grid-template-columns: minmax(0,1fr); }
+  .intro { padding-top: 1rem; text-align: center; }
+  .intro > :first-child { align-items: center; }
+  .scene { max-width: 17rem; }
+  .scene[data-scene=contact] { max-width: 11rem; }
+}

@@ -87,7 +87,7 @@ export const projects: Project[] = [
     role: "UX Designer & Frontend Developer",
     timeframe: "Dec 2023 – Sep 2026",
     summary:
-      "I helped lead the design and frontend development of ProWorkflow’s project management, time tracking, quoting and invoicing apps, from early Figma mockups to the React implementation.",
+      "I worked with the ProWorkflow team on the everyday details of planning projects, tracking time and sending invoices. We tried ideas in Figma, then I helped bring them to life in React.",
     coverImage: "/images/projects/proworkflow-main.png",
     accentColor: "#FF5733",
     url: "https://proworkflow.com/",
@@ -201,7 +201,7 @@ export const projects: Project[] = [
     role: "UI/UX Designer & Fullstack Developer",
     timeframe: "Mar 2023 – Dec 2023",
     summary:
-      "Revamped web applications built around interactive maps and multi-dashboards, crafting the design in Figma, building a shared component library on the frontend, and shipping the supporting RESTful API on the backend.",
+      "I helped people explore local risks by bringing maps and charts together. I worked on the layouts in Figma, the shared components and the API behind them.",
     coverImage: "/images/projects/ui-main.png",
     accentColor: "#336791",
     url: "https://www.urbanintelligence.co.nz/",
@@ -312,7 +312,7 @@ export const projects: Project[] = [
     role: "Software Developer",
     timeframe: "Oct 2021 – Mar 2023",
     summary:
-      "Built micro-frontend applications in a fast-paced Agile team, turning complex business data into interactive dashboards and charts used by more than 30,000 people worldwide.",
+      "I worked with the team on dashboards for people making sense of business data. I enjoyed figuring out which details belonged in a chart and which could wait for a closer look.",
     coverImage: "/images/projects/phocas-main.png",
     accentColor: "#07b8d6",
     url: "https://www.phocassoftware.com/",
@@ -377,7 +377,7 @@ export const projects: Project[] = [
     role: "Frontend Developer & UI/UX Designer",
     timeframe: "Mar 2021 – Sep 2021",
     summary:
-      "Designed and built Mixr, an AR experience creator — defining the design system and user flow in Figma, then shipping a frontend app powered by Firebase cloud functions.",
+      "I helped build Mixr, a tool for creating augmented reality experiences. I tried out the flow in Figma, then built the interface and connected it to Firebase.",
     coverImage: "/images/projects/mixr.png",
     accentColor: "#7D44A1",
     url: "https://tripod-digital.co.nz/",
@@ -436,7 +436,7 @@ export const projects: Project[] = [
     role: "Frontend Developer & UI/UX Designer",
     timeframe: "Mar 2021 – Sep 2021",
     summary:
-      "Shaped the design system and user flow in Figma and built the frontend for a vehicle search and comparison tool, with a focus on a seamless, user-friendly interface.",
+      "I worked on a simpler way to compare cars. I sketched the search journey in Figma and built the frontend so people could weigh up their options side by side.",
     coverImage: "/images/projects/motorly.png",
     accentColor: "#FF0042",
     url: "https://www.motorly.co.nz/",

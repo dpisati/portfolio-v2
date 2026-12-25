@@ -1,5 +1,7 @@
 "use client";
 
+import { DanielScene } from "@/components/DanielScene";
+import sceneStyles from "@/components/DanielScene.module.scss";
 import { mailchimp } from "@/resources";
 import {
   Background,
@@ -140,61 +142,68 @@ export function ContactForm({ ...flex }: ContactFormProps) {
           color: mailchimp.effects.lines.color,
         }}
       />
-      <Column maxWidth="xs" horizontal="center">
-        <Heading marginBottom="s" variant="display-strong-xs">
-          Contact Me
-        </Heading>
-        <Text wrap="balance" marginBottom="l" variant="body-default-l" onBackground="neutral-weak">
-          Got a question or just want to say hi? <br />
-          Drop a message below and let's chat!
-        </Text>
-      </Column>
-      <form
-        onSubmit={handleSubmit}
-        style={{ width: "100%", display: "flex", justifyContent: "center" }}
-      >
-        <Column fillWidth maxWidth={24} gap="12">
-          <Input
-            id="contact-name"
-            name="name"
-            placeholder="Name"
-            value={form.name}
-            required
-            onChange={(e) => update("name", e.target.value)}
-            errorMessage={errors.name}
-          />
-          <Input
-            id="contact-email"
-            name="email"
-            type="email"
-            placeholder="Email"
-            value={form.email}
-            required
-            onChange={(e) => update("email", e.target.value)}
-            errorMessage={errors.email}
-          />
-          <Textarea
-            id="contact-message"
-            name="message"
-            placeholder="Message"
-            value={form.message}
-            required
-            rows={5}
-            onChange={(e: any) => update("message", e.target.value)}
-            errorMessage={errors.message}
-          />
-          {serverMessage && (
-            <Text onBackground={status === "error" ? "danger-weak" : "success-weak"}>
-              {serverMessage}
-            </Text>
-          )}
-          <Row height="48" vertical="center">
-            <Button type="submit" size="m" fillWidth disabled={disabled}>
-              {status === "submitting" ? "Sending..." : "Send Message"}
-            </Button>
-          </Row>
+      <div className={sceneStyles.split + " " + sceneStyles.contact}>
+        <Column fillWidth horizontal="center">
+          <Heading marginBottom="s" variant="display-strong-xs">
+            Let’s chat
+          </Heading>
+          <Text
+            wrap="balance"
+            marginBottom="l"
+            variant="body-default-l"
+            onBackground="neutral-weak"
+          >
+            Have a question or an idea you’d like to share? I’d love to hear from you.
+          </Text>
+          <DanielScene scene="contact" />
         </Column>
-      </form>
+        <form
+          onSubmit={handleSubmit}
+          style={{ width: "100%", display: "flex", justifyContent: "center" }}
+        >
+          <Column fillWidth maxWidth={24} gap="12">
+            <Input
+              id="contact-name"
+              name="name"
+              placeholder="Name"
+              value={form.name}
+              required
+              onChange={(e) => update("name", e.target.value)}
+              errorMessage={errors.name}
+            />
+            <Input
+              id="contact-email"
+              name="email"
+              type="email"
+              placeholder="Email"
+              value={form.email}
+              required
+              onChange={(e) => update("email", e.target.value)}
+              errorMessage={errors.email}
+            />
+            <Textarea
+              id="contact-message"
+              name="message"
+              placeholder="Message"
+              value={form.message}
+              required
+              rows={5}
+              onChange={(e: any) => update("message", e.target.value)}
+              errorMessage={errors.message}
+            />
+            {serverMessage && (
+              <Text onBackground={status === "error" ? "danger-weak" : "success-weak"}>
+                {serverMessage}
+              </Text>
+            )}
+            <Row height="48" vertical="center">
+              <Button type="submit" size="m" fillWidth disabled={disabled}>
+                {status === "submitting" ? "Sending..." : "Send Message"}
+              </Button>
+            </Row>
+          </Column>
+        </form>
+      </div>
     </Column>
   );
 }

@@ -1,3 +1,4 @@
+import { SiCssmodules } from "react-icons/si";
 import { toolLookup } from "@/resources/tools";
 import { Row, Tag } from "@once-ui-system/core";
 
@@ -26,13 +27,27 @@ export function ToolTags({ tools, size = "m" }: ToolTagsProps) {
               padding: "4px 8px",
             }}
           >
-            {meta.icon.startsWith("/images/tools/") && (
+            {toolId === "css-modules" ? (
+              <SiCssmodules size={20} style={{ verticalAlign: "middle", marginRight: 6 }} />
+            ) : (
               <img
                 src={meta.icon}
                 alt=""
                 width={18}
                 height={18}
-                style={{ background: "#fff", padding: 2, borderRadius: 4, verticalAlign: "middle", marginRight: 6 }}
+                style={{
+                  objectFit: "contain",
+                  filter:
+                    toolId === "nextjs"
+                      ? "invert(1)"
+                      : toolId === "claude"
+                        ? "brightness(0.25)"
+                        : ["codex", "express", "github"].includes(toolId)
+                          ? "brightness(0) invert(1)"
+                          : undefined,
+                  verticalAlign: "middle",
+                  marginRight: 6,
+                }}
               />
             )}
             {meta.title}

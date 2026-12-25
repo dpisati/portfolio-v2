@@ -21,13 +21,23 @@ export const syncaida = {
   role: "UX Designer & Frontend Developer",
   timeframe: "Sep 2026 – Present",
   summary:
-    "Syncaida is the first place I’ve worked where AI writes all the code. I design the user experience and draw on my frontend background to guide multiple Claude and Codex agents from an idea to a working interface.",
+    "Joining an AI-first team at Syncaida changed how I work. I sketch the flow, guide several Claude and Codex agents as they write the code, then try each screen myself.",
   coverImage: "/images/projects/syncaida-now.webp",
   fullBleedCover: true,
   laptopPreview: true,
   accentColor: "#6BDECD",
   url: "https://syncaida.com/now",
-  technologies: ["claude", "codex", "react", "typescript", "tailwind", "graphql", "go", "python", "docker"],
+  technologies: [
+    "claude",
+    "codex",
+    "react",
+    "typescript",
+    "tailwind",
+    "graphql",
+    "go",
+    "python",
+    "docker",
+  ],
   designTools: [],
   company: {
     industry: "SaaS · Business Management Software",
@@ -71,7 +81,8 @@ export const syncaida = {
         "I brought my UX and frontend experience together. I mapped the flow, chose the components to reuse and gave each agent a specific part of the implementation. Then I reviewed the code and walked through the whole feature in the browser. In the inbox, for example, I wanted people to be able to read a message, create a task and move on without losing their place in the list.",
     },
     {
-      challenge: "Tables need to show different kinds of information without making people relearn the controls on each screen.",
+      challenge:
+        "Tables need to show different kinds of information without making people relearn the controls on each screen.",
       solution:
         "I kept search, filters and column controls in familiar positions while giving task status, stock levels and delivery dates different priorities in each table.",
     },
@@ -82,13 +93,15 @@ export const syncaida = {
     "The form and email builders put editing controls alongside the live design, so people can see the effect of a change as they make it.",
   ],
   comparisonNote:
-    "These comparisons show the August and December 2026 versions of Syncaida with fictional data. The original calendar’s browser tooltip is reproduced from the event title. The inbox shows a preview of the Outlook-style layout from my local development branch.",
-  beforeAfter: screens.map(({ id, description }) => ({
-    before: `${folder}/before-${id}.webp`,
-    after: `${folder}/current-${id}.webp`,
-    description,
-    ...(id === "nav" && { sidebarDetail: true }),
-  })),
+    "These comparisons show the August and December 2026 versions of Syncaida with fictional data. The inbox shows a preview of the Outlook-style layout from my local development branch.",
+  beforeAfter: screens
+    .filter(({ id }) => !["inventory", "month", "forms"].includes(id))
+    .map(({ id, description }) => ({
+      before: `${folder}/before-${id}.webp`,
+      after: `${folder}/current-${id}.webp`,
+      description,
+      ...(id === "nav" && { sidebarDetail: true }),
+    })),
   gallery: [
     {
       src: "/images/projects/syncaida/conversations.webp",
@@ -106,10 +119,12 @@ export const syncaida = {
       src: "/images/projects/syncaida/pricing.webp",
       alt: "Syncaida pricing calculator",
     },
-    ...screens.filter(({ id }) => id !== "nav").map(({ id, description }) => ({
-      src: `${folder}/current-${id}.webp`,
-      alt: `Syncaida — ${description}`,
-    })),
+    ...screens
+      .filter(({ id }) => id !== "nav")
+      .map(({ id, description }) => ({
+        src: `${folder}/current-${id}.webp`,
+        alt: `Syncaida — ${description}`,
+      })),
     { src: `${folder}/current-production.webp`, alt: "Production orders table" },
   ],
 } satisfies Project;

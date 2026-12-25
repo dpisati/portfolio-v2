@@ -1,3 +1,6 @@
+import { ToolTags } from "@/components/projects/ToolTags";
+import { DanielScene } from "@/components/DanielScene";
+import sceneStyles from "@/components/DanielScene.module.scss";
 import { CursorGlow } from "@/components/CursorGlow";
 import { ProjectPreviewCard } from "@/components";
 import { ContactForm } from "@/components/ContactForm";
@@ -13,8 +16,6 @@ import {
   routes,
 } from "@/resources";
 import {
-  Avatar,
-  Badge,
   Button,
   Column,
   Grid,
@@ -59,90 +60,30 @@ export default function Home() {
       />
       <Column fillWidth horizontal="center" gap="48" className="portfolio-intro">
         <CursorGlow />
-        <Column maxWidth="s" horizontal="center" align="center">
-          {home.featured.display && (
-            <RevealFx
-              fillWidth
-              horizontal="center"
-              paddingTop="32"
-              paddingBottom="64"
-              paddingLeft="24"
-            >
-              <Badge
-                background="brand-alpha-weak"
-                paddingX="12"
-                paddingY="4"
-                onBackground="neutral-strong"
-                textVariant="label-default-s"
-                arrow={false}
-                href={home.featured.href}
-              >
-                <Row paddingY="2">{home.featured.title}</Row>
-              </Badge>
-            </RevealFx>
-          )}
-          <RevealFx
-            translateY="4"
-            fillWidth
-            horizontal="center"
-            paddingBottom="32"
-            paddingTop="64"
-            s={{ paddingTop: "20" }}
-          >
-            <Heading wrap="balance" variant="display-strong-l">
+        <div className={sceneStyles.split + " " + sceneStyles.intro}>
+          <Column gap="24" horizontal="start">
+            <Text variant="heading-strong-m" onBackground="brand-medium">
+              Hi, I’m {person.firstName}.
+            </Text>
+            <Heading as="h1" variant="display-strong-l">
               {home.headline}
             </Heading>
-          </RevealFx>
-          {/* <RevealFx
-            translateY="8"
-            delay={0.2}
-            fillWidth
-            horizontal="center"
-            paddingTop="40"
-            paddingBottom="64"
-          >
-            <Text wrap="balance" onBackground="neutral-weak" variant="heading-default-xl">
-              {home.subline}
+            <Text onBackground="neutral-weak" variant="body-default-l">
+              {home.quickPitch}
             </Text>
-          </RevealFx> */}
-          {home.quickPitch && (
-            <RevealFx
-              translateY="8"
-              delay={0.3}
-              fillWidth
-              horizontal="center"
-              paddingTop="16"
-              paddingBottom="48"
-            >
-              <Text wrap="balance" onBackground="neutral-weak" variant="body-default-l">
-                {home.quickPitch}
-              </Text>
-            </RevealFx>
-          )}
-          <RevealFx paddingTop="24" delay={0.5} horizontal="center" paddingLeft="24">
             <Button
               id="about"
               data-border="rounded"
               href={about.path}
               variant="secondary"
               size="m"
-              weight="default"
               arrowIcon
             >
-              <Row gap="8" vertical="center" paddingRight="4">
-                {about.avatar.display && (
-                  <Avatar
-                    marginRight="8"
-                    style={{ marginLeft: "-0.75rem" }}
-                    src={person.avatar}
-                    size="m"
-                  />
-                )}
-                {about.title}
-              </Row>
+              A little about me
             </Button>
-          </RevealFx>
-        </Column>
+          </Column>
+          <DanielScene scene="hero" />
+        </div>
       </Column>
       {home.philosophy?.display && (
         <Column fillWidth gap="48" marginBottom="80">
@@ -329,13 +270,7 @@ export default function Home() {
                       <Icon name={category.icon} onBackground="brand-medium" />
                       <Text variant="heading-strong-m">{category.title}</Text>
                     </Row>
-                    <Column wrap gap="8">
-                      {category.items.map((item) => (
-                        <Tag key={item} size="l">
-                          {item}
-                        </Tag>
-                      ))}
-                    </Column>
+                    <ToolTags tools={category.items} />
                   </Column>
                 </RevealFx>
               ))}
@@ -354,21 +289,24 @@ export default function Home() {
                 {home.collaboration.title}
               </Heading>
             </RevealFx>
-            <Column fillWidth maxWidth="s" gap="40" paddingTop="48">
-              {home.collaboration.items.map((item, index) => (
-                <RevealFx key={item.title} translateY="12" delay={0.1 * (index + 1)} fillWidth>
-                  <Row fillWidth gap="32">
-                    <Icon name={item.icon} onBackground="brand-medium" size="m" />
-                    <Column gap="8">
-                      <Text variant="heading-strong-m">{item.title}</Text>
-                      <Text variant="body-default-s" onBackground="neutral-weak">
-                        {item.description}
-                      </Text>
-                    </Column>
-                  </Row>
-                </RevealFx>
-              ))}
-            </Column>
+            <div className={sceneStyles.split + " " + sceneStyles.team}>
+              <DanielScene scene="design" />
+              <Column fillWidth gap="40">
+                {home.collaboration.items.map((item, index) => (
+                  <RevealFx key={item.title} translateY="12" delay={0.1 * (index + 1)} fillWidth>
+                    <Row fillWidth gap="32">
+                      <Icon name={item.icon} onBackground="brand-medium" size="m" />
+                      <Column gap="8">
+                        <Text variant="heading-strong-m">{item.title}</Text>
+                        <Text variant="body-default-s" onBackground="neutral-weak">
+                          {item.description}
+                        </Text>
+                      </Column>
+                    </Row>
+                  </RevealFx>
+                ))}
+              </Column>
+            </div>
           </Column>
           <Row fillWidth paddingLeft="128" marginTop="80" horizontal="end">
             <Line maxWidth={48} />
