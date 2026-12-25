@@ -1,3 +1,4 @@
+import { checkContact } from "@/utils/contact";
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
@@ -6,23 +7,22 @@ const ipMessageCounts = new Map<string, { count: number; last: number }>();
 const MESSAGE_LIMIT = 2;
 const WINDOW_MS = 60 * 60 * 1000; // 1 hour window
 
-interface Body {
-  name?: string;
-  email?: string;
-  message?: string;
-}
-
-function validate(body: Body) {
-  if (!body.name || body.name.trim().length === 0) return "Name is required";
-  if (!body.email || !/^([^\s@]+)@([^\s@]+)\.[^\s@]+$/.test(body.email))
-    return "Valid email is required";
-  if (!body.message || body.message.trim().length < 10)
-    return "Message must be at least 10 characters";
-  return null;
-}
-
 export async function POST(req: Request) {
   try {
+    const input = await req.json().catch(() => null);
+    if (
+      !input ||
+      typeof input.name !== "string" ||
+      typeof input.email !== "string" ||
+      typeof input.message !== "string" ||
+      input.website
+    ) {
+      return NextResponse.json({ error: "Please check the form and try again." }, { status: 400 });
+    }
+    const { body, errors } = checkContact(input);
+    const error = Object.values(errors)[0];
+    if (error) return NextResponse.json({ error }, { status: 400 });
+
     // Get IP address from headers (works for Vercel/Next.js API routes)
     const ip =
       req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
@@ -48,12 +48,6 @@ export async function POST(req: Request) {
       }
     } else {
       ipMessageCounts.set(ip, { count: 1, last: now });
-    }
-
-    const body: Body = await req.json();
-    const error = validate(body);
-    if (error) {
-      return NextResponse.json({ error }, { status: 400 });
     }
 
     const {
@@ -91,10 +85,7 @@ export async function POST(req: Request) {
       to: CONTACT_TO,
       replyTo: body.email,
       subject: `Portfolio Contact: ${body.name}`,
-      text: body.message,
-      html: `<p><strong>Name:</strong> ${body.name}</p><p><strong>Email:</strong> ${
-        body.email
-      }</p><p>${body.message?.replace(/\n/g, "<br/>")}</p>`,
+      text: [body.name, body.email, "", body.message].join("\n"),
     };
 
     const autoReply = {
@@ -102,7 +93,6 @@ export async function POST(req: Request) {
       to: body.email,
       subject: "Thanks for reaching out!",
       text: `Hi ${body.name},\n\nThanks for getting in touch! I've received your message and will get back to you as soon as I can.\n\nBest,\nDaniel`,
-      html: `<p>Hi ${body.name},</p><p>Thanks for getting in touch! I've received your message and will get back to you as soon as I can.</p><p>Best,<br/>Daniel</p>`,
     };
 
     await Promise.all([transporter.sendMail(notification), transporter.sendMail(autoReply)]);

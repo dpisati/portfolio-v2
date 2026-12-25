@@ -15,15 +15,10 @@ import {
   Text,
   Textarea,
 } from "@once-ui-system/core";
+import { checkContact, limits, type Contact as FormState } from "@/utils/contact";
 import { useState } from "react";
 
 interface ContactFormProps extends React.ComponentProps<typeof Column> {}
-
-interface FormState {
-  name: string;
-  email: string;
-  message: string;
-}
 
 const initialState: FormState = { name: "", email: "", message: "" };
 
@@ -33,46 +28,35 @@ export function ContactForm({ ...flex }: ContactFormProps) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [serverMessage, setServerMessage] = useState<string>("");
 
-  const validate = (field?: keyof FormState): boolean => {
-    const nextErrors: Partial<FormState> = { ...errors };
+  function update(key: keyof FormState, value: string) {
+    const next = { ...form, [key]: value };
+    setForm(next);
+    if (errors[key]) setErrors({ ...errors, [key]: checkContact(next).errors[key] });
+    setServerMessage("");
+  }
 
-    const check = (key: keyof FormState, value: string) => {
-      if (key === "name") {
-        nextErrors.name = value.trim().length === 0 ? "Name is required" : undefined;
-      }
-      if (key === "email") {
-        if (!value) nextErrors.email = "Email is required";
-        else if (!/^([^\s@]+)@([^\s@]+)\.[^\s@]+$/.test(value)) nextErrors.email = "Invalid email";
-        else nextErrors.email = undefined;
-      }
-      if (key === "message") {
-        nextErrors.message =
-          value.trim().length < 10 ? "Message must be at least 10 characters" : undefined;
-      }
-    };
+  function checkField(key: keyof FormState) {
+    setErrors((previous) => ({ ...previous, [key]: checkContact(form).errors[key] }));
+  }
 
-    if (field) check(field, form[field]);
-    else (Object.keys(form) as (keyof FormState)[]).forEach((k) => check(k, form[k]));
-
-    setErrors(nextErrors);
-    return Object.values(nextErrors).every((v) => !v);
-  };
-
-  const update = (key: keyof FormState, value: string) => {
-    setForm((f) => ({ ...f, [key]: value }));
-    validate(key);
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (status === "submitting") return;
+    const { errors, body } = checkContact(form);
+    setErrors(errors);
+    const first = Object.keys(errors)[0];
+    if (first) {
+      document.getElementById("contact-" + first)?.focus();
+      return;
+    }
+    const website = new FormData(e.currentTarget).get("website");
     setStatus("submitting");
     setServerMessage("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...body, website }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to send");
@@ -158,14 +142,29 @@ export function ContactForm({ ...flex }: ContactFormProps) {
           <DanielScene scene="contact" />
         </Column>
         <form
+          className="contact-form"
+          noValidate
           onSubmit={handleSubmit}
           style={{ width: "100%", display: "flex", justifyContent: "center" }}
         >
           <Column fillWidth maxWidth={24} gap="12">
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="contact-trap"
+            />
             <Input
               id="contact-name"
               name="name"
-              placeholder="Name"
+              label="Name"
+              maxLength={limits.name}
+              disabled={disabled}
+              aria-invalid={Boolean(errors.name)}
+              onBlur={() => checkField("name")}
+              autoComplete="name"
               value={form.name}
               required
               onChange={(e) => update("name", e.target.value)}
@@ -175,7 +174,12 @@ export function ContactForm({ ...flex }: ContactFormProps) {
               id="contact-email"
               name="email"
               type="email"
-              placeholder="Email"
+              label="Email"
+              maxLength={limits.email}
+              disabled={disabled}
+              aria-invalid={Boolean(errors.email)}
+              onBlur={() => checkField("email")}
+              autoComplete="email"
               value={form.email}
               required
               onChange={(e) => update("email", e.target.value)}
@@ -184,7 +188,12 @@ export function ContactForm({ ...flex }: ContactFormProps) {
             <Textarea
               id="contact-message"
               name="message"
-              placeholder="Message"
+              label="Message"
+              maxLength={limits.message}
+              disabled={disabled}
+              aria-invalid={Boolean(errors.message)}
+              onBlur={() => checkField("message")}
+              description="20–3,000 characters, up to two links"
               value={form.message}
               required
               rows={5}
@@ -192,7 +201,10 @@ export function ContactForm({ ...flex }: ContactFormProps) {
               errorMessage={errors.message}
             />
             {serverMessage && (
-              <Text onBackground={status === "error" ? "danger-weak" : "success-weak"}>
+              <Text
+                role="status"
+                onBackground={status === "error" ? "danger-weak" : "success-weak"}
+              >
                 {serverMessage}
               </Text>
             )}

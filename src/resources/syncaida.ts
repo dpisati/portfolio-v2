@@ -8,9 +8,6 @@ const screens = [
   { id: "board", description: "Workboard table" },
   { id: "task", description: "Task details and rich text editing" },
   { id: "email", description: "Email inbox and Outlook-style reading pane" },
-  { id: "inventory", description: "Inventory table" },
-  { id: "month", description: "Monthly calendar and event preview" },
-  { id: "forms", description: "Form builder" },
   { id: "builder", description: "Email campaign builder" },
 ];
 
@@ -94,14 +91,14 @@ export const syncaida = {
   ],
   comparisonNote:
     "These comparisons show the August and December 2026 versions of Syncaida with fictional data. The inbox shows a preview of the Outlook-style layout from my local development branch.",
-  beforeAfter: screens
-    .filter(({ id }) => !["inventory", "month", "forms"].includes(id))
-    .map(({ id, description }) => ({
-      before: `${folder}/before-${id}.webp`,
-      after: `${folder}/current-${id}.webp`,
-      description,
-      ...(id === "nav" && { sidebarDetail: true }),
-    })),
+  beforeAfter: screens.map(({ id, description }) => ({
+    before: `${folder}/before-${id}.webp`,
+    after: `${folder}/current-${id}.webp`,
+    description,
+    ...(id === "nav" && { sidebarDetail: true }),
+  })),
+  galleryIntro:
+    "I also helped redesign Syncaida’s marketing site. I reworked the layout and built sections that show what the product does, from turning a conversation into a task to keeping an eye on a tank level. I paid particular attention to the controls, so visitors could try the demo and explore pricing at their own pace.",
   gallery: [
     {
       src: "/images/projects/syncaida/conversations.webp",
@@ -113,19 +110,14 @@ export const syncaida = {
     },
     {
       src: "/images/projects/syncaida/liquid.webp",
+      aspectRatio: "117 / 100",
       alt: "Connected equipment — Liquid level monitoring",
     },
     {
       src: "/images/projects/syncaida/pricing.webp",
+      aspectRatio: "117 / 100",
       alt: "Syncaida pricing calculator",
     },
-    ...screens
-      .filter(({ id }) => id !== "nav")
-      .map(({ id, description }) => ({
-        src: `${folder}/current-${id}.webp`,
-        alt: `Syncaida — ${description}`,
-      })),
-    { src: `${folder}/current-production.webp`, alt: "Production orders table" },
   ],
 } satisfies Project;
 

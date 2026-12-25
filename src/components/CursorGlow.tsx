@@ -2,12 +2,12 @@
 
 import { useEffect, useRef } from "react";
 
-export function CursorGlow() {
+export function CursorGlow({ page = false }: { page?: boolean } = {}) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const glow = ref.current;
-    const host = glow?.parentElement;
+    const host = page ? document.documentElement : glow?.parentElement;
     if (!glow || !host) return;
 
     const motion = window.matchMedia(
@@ -17,6 +17,7 @@ export function CursorGlow() {
     let x = 0;
     let y = 0;
     function reset() {
+      if (page) glow?.removeAttribute("data-visible");
       cancelAnimationFrame(frame);
       frame = 0;
     }
@@ -26,6 +27,12 @@ export function CursorGlow() {
       y = event.clientY;
       if (frame) return;
       frame = requestAnimationFrame(() => {
+        if (page) {
+          glow.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+          glow.dataset.visible = "true";
+          frame = 0;
+          return;
+        }
         const bounds = host.getBoundingClientRect();
         glow.style.setProperty("--glow-x", `${x - bounds.left}px`);
         glow.style.setProperty("--glow-y", `${y - bounds.top}px`);
@@ -41,7 +48,7 @@ export function CursorGlow() {
       host.removeEventListener("pointerleave", reset);
       motion.removeEventListener("change", reset);
     };
-  }, []);
+  }, [page]);
 
-  return <span ref={ref} className="cursor-glow" aria-hidden="true" />;
+  return <span ref={ref} className={page ? "page-glow" : "cursor-glow"} aria-hidden="true" />;
 }

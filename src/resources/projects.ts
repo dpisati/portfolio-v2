@@ -9,6 +9,7 @@ import { syncaida } from "./syncaida";
 // with the matching brand colour and label.
 
 export interface ProjectImage {
+  aspectRatio?: string;
   src: string;
   alt: string;
 }
@@ -71,6 +72,7 @@ export interface Project {
   /** Before and after comparisons. */
   beforeAfter?: BeforeAfter[];
   /** Gallery of designs, UI screens, mockups and other assets. */
+  galleryIntro?: string;
   gallery?: ProjectImage[];
   /** Challenges encountered and how they were solved. */
   challenges?: Challenge[];

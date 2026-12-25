@@ -1,9 +1,12 @@
+import type { IconType } from "react-icons";
+import { SiAffinity, SiCanva, SiCssmodules } from "react-icons/si";
+
 export interface ToolMeta {
   title: string;
   id: string; // slug/id referenced in legacy career history 'tools' arrays
   backgroundColor: string;
   textColor: string;
-  icon: string; // URL or local path
+  icon: string | IconType;
 }
 
 export const tools: ToolMeta[] = [
@@ -20,6 +23,20 @@ export const tools: ToolMeta[] = [
     backgroundColor: "#343434",
     textColor: "#FFFFFF",
     icon: "/images/tools/codex.svg",
+  },
+  {
+    title: "Affinity",
+    id: "affinity",
+    backgroundColor: "#B7F64F",
+    textColor: "#192114",
+    icon: SiAffinity,
+  },
+  {
+    title: "Canva",
+    id: "canva",
+    backgroundColor: "#12465A",
+    textColor: "#A3F4FF",
+    icon: SiCanva,
   },
   {
     title: "Figma",
@@ -152,7 +169,7 @@ export const tools: ToolMeta[] = [
     id: "css-modules",
     backgroundColor: "#254A91",
     textColor: "#FFFFFF",
-    icon: "/images/tools/css3-original.svg",
+    icon: SiCssmodules,
   },
   {
     title: "Firebase",

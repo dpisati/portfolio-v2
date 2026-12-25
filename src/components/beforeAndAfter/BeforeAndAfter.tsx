@@ -1,7 +1,15 @@
 "use client";
 
 import { useTheme } from "@once-ui-system/core";
-import { FiBell, FiCommand, FiGrid, FiSettings } from "react-icons/fi";
+import {
+  FiMousePointer,
+  FiPlay,
+  FiSquare,
+  FiBell,
+  FiCommand,
+  FiGrid,
+  FiSettings,
+} from "react-icons/fi";
 import classNames from "classnames";
 import * as React from "react";
 import styles from "./BeforeAndAfter.module.scss";
@@ -53,6 +61,39 @@ const captions: Record<string, string> = {
 const HOVER_MIN = 0;
 const HOVER_MAX = 1;
 
+function SidebarDemo() {
+  const [playing, setPlaying] = React.useState(false);
+  React.useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setPlaying(!reduced.matches);
+    sync();
+    reduced.addEventListener("change", sync);
+    return () => reduced.removeEventListener("change", sync);
+  }, []);
+  return (
+    <figure>
+      <figcaption>
+        <button
+          type="button"
+          aria-label={playing ? "Stop sidebar demo" : "Play sidebar demo"}
+          onClick={() => setPlaying(!playing)}
+        >
+          {playing ? <FiSquare size={12} /> : <FiPlay size={12} />} In action
+        </button>
+      </figcaption>
+      <img
+        loading="lazy"
+        alt="The collapsed menu widens briefly on a quick pass and opens when the pointer stays."
+        src={
+          playing
+            ? "/images/projects/syncaida/sidebar.gif"
+            : "/images/projects/syncaida/sidebar-rail.png"
+        }
+      />
+    </figure>
+  );
+}
+
 export function BeforeAndAfter({ sidebarDetail, ...props }: BeforeAndAfterProps) {
   if (!sidebarDetail) return <Slider {...props} />;
   return (
@@ -64,10 +105,21 @@ export function BeforeAndAfter({ sidebarDetail, ...props }: BeforeAndAfterProps)
             <img src={src} alt={alt} />
           </figure>
         ))}
+        <SidebarDemo />
       </div>
       <div className={styles.notes}>
         <h3>Finding your way around Syncaida</h3>
         <dl className={styles.notes}>
+          <div>
+            <dt>
+              <FiMousePointer /> A little room to pause
+            </dt>
+            <dd>
+              I wanted to make it easy to reach the menu without opening it by accident. A quick
+              pass widens the icon rail just a little. Rest your pointer there for 0.7 seconds and
+              the full menu opens over the page. Move away and it folds back.
+            </dd>
+          </div>
           <div>
             <dt>
               <FiBell /> Notifications at the top

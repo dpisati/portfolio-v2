@@ -72,9 +72,8 @@ const home: Home = {
   subline: <>UX design, frontend development and AI-assisted implementation.</>,
   quickPitch: (
     <>
-      I have a bachelor’s degree in Industrial Design, but it was a little tool I made for a furniture workshop that got me into coding.
-      I’ve spent over a decade in design and several years building interfaces in React.
-      These days, I work with Claude and Codex to try ideas faster and spend more time on how they feel to use.
+      I have a bachelor’s degree in Industrial Design and over five years of experience building web interfaces.
+      These days, I use Claude and Codex to try ideas faster and spend more time refining how each interaction feels.
     </>
   ),
   philosophy: {
@@ -114,7 +113,7 @@ const home: Home = {
     display: true,
     title: "What I work with",
     categories: [
-      { icon: "figma", title: "Design & prototyping", items: ["figma", "photoshop", "autocad"] },
+      { icon: "figma", title: "Design & prototyping", items: ["figma", "affinity", "canva", "photoshop", "autocad", "inventor", "microvellum"] },
       { icon: "nextjs", title: "Frontend", items: ["react", "nextjs", "typescript", "javascript", "tailwind", "css-modules"] },
       { icon: "grid", title: "Development & testing", items: ["claude", "codex", "graphql", "playwright", "docker"] },
     ],
@@ -137,16 +136,16 @@ const home: Home = {
         title: "Happy to lend a hand",
         description: (
           <>
-            Sometimes a teammate needs a diagram for a presentation or a hand with a prototype. I enjoy those small chances to work together.
+            I like to share early drafts and jump in when a teammate needs a hand, whether we’re testing a prototype or sketching an idea for a presentation.
           </>
         ),
       },
       {
         icon: "person",
-        title: "Listening to people",
+        title: "Making room for other perspectives",
         description: (
           <>
-            When someone gets stuck, I like to ask what they expected to happen. Their answer often points to a change I wouldn’t have thought of on my own.
+            When we see things differently, I try to understand what matters to the other person first. Sometimes that changes the question we’re trying to answer.
           </>
         ),
       },
@@ -169,12 +168,12 @@ const home: Home = {
     title: "From a sketch to a working screen",
     lead: (
       <>
-        I like to ask <span className="mindset-highlight">what happens next?</span>
+        I learn the most when <span className="mindset-highlight">someone tries the first prototype.</span>
       </>
     ),
     paragraphs: [
       <div key="single">
-        A form can look just right in Figma. Then someone opens it on a phone, misses a required field or loses their connection. I like to work through those moments with the team while we can still change the design.
+        A pause before tapping a button can tell me more than another hour in Figma. I like to ask what felt unclear, try a small change in React and see if it helps.
       </div>,
     ],
     concepts: ["Component composition", "States", "Variants", "Responsiveness", "Accessibility"],
@@ -259,10 +258,10 @@ const about: About = {
       { title: "Material UI", src: "/images/icons/mui.png" },
       { title: "React", src: "/images/icons/react.png" },
       { title: "JavaScript", src: "/images/icons/javascript.png" },
-      { title: "Typescript", src: "/images/icons/typescript.png" },
+      { title: "TypeScript", src: "/images/icons/typescript.png" },
       { title: "Node", src: "/images/icons/node.png" },
-      { title: "Git", src: "/images/icons/github.png" },
-      { title: "Graphql", src: "/images/icons/graphql.png" },
+      { title: "Git", src: "/images/icons/git.png" },
+      { title: "GraphQL", src: "/images/icons/graphql.png" },
 
       { title: "Figma", src: "/images/icons/figma.png" },
       { title: "Layout", src: "/images/icons/ui-ux.png" },

@@ -59,7 +59,7 @@ export default function Home() {
         }}
       />
       <Column fillWidth horizontal="center" gap="48" className="portfolio-intro">
-        <CursorGlow />
+        <CursorGlow page />
         <div className={sceneStyles.split + " " + sceneStyles.intro}>
           <Column gap="24" horizontal="start">
             <Text variant="heading-strong-m" onBackground="brand-medium">
@@ -112,9 +112,11 @@ export default function Home() {
                     radius="l"
                     border="neutral-alpha-weak"
                     background="surface"
+                    className="thinking-card"
                   >
+                    <CursorGlow />
                     <Row gap="8" vertical="center">
-                      <Icon name={item.icon} onBackground="brand-medium" />
+                      <Icon className="thinking-icon" name={item.icon} onBackground="brand-medium" />
                       <Text variant="heading-strong-m">{item.title}</Text>
                     </Row>
                     <Text variant="body-default-s" onBackground="neutral-weak">

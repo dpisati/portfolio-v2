@@ -126,14 +126,14 @@ export default async function ProjectCaseStudy({
       {/* Hero */}
       <Media
         priority
-        sizes="(max-width: 1024px) 100vw, 1024px"
+        sizes="(max-width: 1200px) 100vw, 1200px"
         aspectRatio="16 / 9"
         radius="l"
-        objectFit="contain"
+        objectFit={project.fullBleedCover ? "cover" : "contain"}
         alt={`${project.title} cover`}
         src={project.coverImage}
         className={project.fullBleedCover ? undefined : styles.hero}
-        style={{ background: project.accentColor }}
+        style={project.fullBleedCover ? undefined : { background: project.accentColor }}
       />
 
       {/* At a glance */}
@@ -320,6 +320,13 @@ export default async function ProjectCaseStudy({
           <Heading as="h2" variant="heading-strong-l" align="center">
             Gallery
           </Heading>
+          {project.galleryIntro && (
+            <Column maxWidth="s">
+              <Text variant="body-default-l" onBackground="neutral-weak" align="center" wrap="balance">
+                {project.galleryIntro}
+              </Text>
+            </Column>
+          )}
           <Grid columns="2" s={{ columns: 1 }} gap="16" fillWidth>
             {project.gallery.map((image, i) => (
               <EnlargeableMedia
@@ -327,7 +334,7 @@ export default async function ProjectCaseStudy({
                 radius="m"
                 objectFit="contain"
                 sizes="(max-width: 1024px) 100vw, 512px"
-                aspectRatio="16 / 9"
+                aspectRatio={image.aspectRatio ?? "16 / 9"}
                 alt={image.alt}
                 src={image.src}
                 // border="neutral-alpha-weak"

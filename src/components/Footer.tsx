@@ -1,9 +1,9 @@
 import { person, social } from "@/resources";
-import { IconButton, Row, SmartLink, Text } from "@once-ui-system/core";
+import { IconButton, Row, Text } from "@once-ui-system/core";
 import styles from "./Footer.module.scss";
 
 export const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const currentYear = Math.max(2027, new Date().getFullYear());
 
   return (
     <Row
@@ -30,10 +30,9 @@ export const Footer = () => {
         <Text variant="body-default-s" onBackground="neutral-strong">
           <Text onBackground="neutral-weak">© {currentYear} /</Text>
           <Text paddingX="4">{person.name}</Text>
-          <Text onBackground="neutral-weak">
-            {/* Usage of this template requires attribution. Please don't remove the link to Once UI unless you have a Pro license. */}
-            / Inspired by <SmartLink href="https://once-ui.com/">Once UI</SmartLink>
-          </Text>
+          <a href="/credits.html" style={{ color: "var(--neutral-on-background-weak)" }}>
+            Credits
+          </a>
         </Text>
         <Row gap="16">
           {social.map(

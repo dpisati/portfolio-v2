@@ -82,7 +82,7 @@ body {
     90deg,
     var(--neutral-on-background-strong) 0%,
     var(--brand-on-background-strong) 25%,
-    var(--accent-solid-strong) 50%,
+    var(--accent-on-background-strong) 50%,
     var(--brand-on-background-strong) 75%,
     var(--neutral-on-background-strong) 100%
   );
@@ -110,13 +110,22 @@ body {
 
 /* Emphasized phrase inside the lead statement. */
 .mindset-highlight {
-  background-image: linear-gradient(100deg, var(--accent-solid-strong), var(--brand-alpha-strong));
+  background-image: linear-gradient(105deg, #01605c, #045da3 55%, #524094);
   -webkit-background-clip: text;
   background-clip: text;
-  -webkit-text-fill-color: transparent;
   color: transparent;
-  font-weight: 600;
-  white-space: nowrap;
+  font-weight: 650;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+[data-theme="dark"] .mindset-highlight {
+  background-image: linear-gradient(105deg, #75f5dc, #82dfff 55%, #c9bbff);
+}
+@media (forced-colors: active) {
+  .mindset-highlight, .mindset-title {
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
 }
 
 .mindset-lead {
@@ -205,9 +214,24 @@ body {
   z-index: 1;
 }
 
-.portfolio-intro .cursor-glow {
-  z-index: -1;
-  mask-image: radial-gradient(ellipse, black 25%, transparent 73%);
+.page-glow {
+  pointer-events: none;
+  position: fixed;
+  z-index: 5;
+  left: -340px;
+  top: -340px;
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .page-glow {
+    background: radial-gradient(closest-side, rgb(30 175 223 / 13%), rgb(37 199 194 / 6%) 48%, transparent);
+    transition: opacity .25s;
+  }
+  .page-glow[data-visible] { opacity: 1; }
+  .project-preview .cursor-glow { background: none; }
 }
 
 @property --edge-angle {
@@ -266,4 +290,38 @@ body {
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     mask-composite: exclude;
   }
+}
+
+.contact-form .contact-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.contact-form :is(input:not(.contact-trap), textarea):focus {
+  outline: 2px solid var(--brand-on-background-medium);
+  outline-offset: -3px;
+  border-radius: 12px;
+  background: var(--brand-alpha-weak);
+}
+
+.thinking-card {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  background-image: radial-gradient(ellipse at 0 0, var(--brand-alpha-weak), transparent 72%);
+}
+.thinking-card .cursor-glow { z-index: -1; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .thinking-card {
+    transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+  }
+  .thinking-card .thinking-icon { transition: transform .35s cubic-bezier(.2,1.6,.45,1); }
+  .thinking-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--brand-alpha-strong);
+    box-shadow: 0 14px 34px -22px rgb(28 181 218 / 55%);
+  }
+  .thinking-card:hover .thinking-icon { transform: rotate(-9deg) scale(1.18); }
 }

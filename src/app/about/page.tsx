@@ -1,3 +1,4 @@
+import { FiGitBranch, FiSliders, FiCheckSquare } from "react-icons/fi";
 import SkillIcon from "@/components/SkillIcon";
 import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
@@ -20,6 +21,15 @@ import {
   Text,
 } from "@once-ui-system/core";
 import React from "react";
+
+const agentSkills = [
+  { title: "Claude", src: "/images/tools/claude.svg" },
+  { title: "Codex", src: "/images/tools/codex.svg" },
+  { title: "MCP", src: "/images/tools/mcp.svg" },
+  { title: "Agent harnesses", icon: FiSliders },
+  { title: "Multi-agent coordination", icon: FiGitBranch },
+  { title: "Code & UI review", icon: FiCheckSquare },
+];
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -319,6 +329,25 @@ export default function About() {
               >
                 {about.technical.title}
               </Heading>
+              <Column fillWidth gap="16" marginBottom="40">
+                <Heading as="h3" variant="heading-strong-m">Working with AI agents</Heading>
+                <Text variant="body-default-m" onBackground="neutral-weak">
+                  I use Claude and Codex to try out ideas in a working interface. I set up the instructions,
+                  tools and checks for each agent, connect them to project context through MCP
+                  (Model Context Protocol), and split up the work. Then I read the code and try the
+                  whole flow myself.
+                </Text>
+                <ul className={styles.agentSkills}>
+                  {agentSkills.map(({ title, src, icon: Symbol }) => (
+                    <li key={title}>
+                      {Symbol ? <Symbol size={38} aria-hidden /> :
+                        <span className={styles.mark} style={{ maskImage: "url(" + src + ")" }} aria-hidden />}
+                      <Text variant="body-default-m" wrap="balance" align="center">{title}</Text>
+                    </li>
+                  ))}
+                </ul>
+              </Column>
+              <Heading as="h3" variant="heading-strong-m" marginBottom="24">Design & development</Heading>
               <Row
                 as="div"
                 wrap

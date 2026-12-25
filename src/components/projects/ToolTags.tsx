@@ -1,4 +1,3 @@
-import { SiCssmodules } from "react-icons/si";
 import { toolLookup } from "@/resources/tools";
 import { Row, Tag } from "@once-ui-system/core";
 
@@ -27,8 +26,8 @@ export function ToolTags({ tools, size = "m" }: ToolTagsProps) {
               padding: "4px 8px",
             }}
           >
-            {toolId === "css-modules" ? (
-              <SiCssmodules size={20} style={{ verticalAlign: "middle", marginRight: 6 }} />
+            {typeof meta.icon !== "string" ? (
+              <meta.icon aria-hidden size={20} style={{ verticalAlign: "middle", marginRight: 6 }} />
             ) : (
               <img
                 src={meta.icon}
