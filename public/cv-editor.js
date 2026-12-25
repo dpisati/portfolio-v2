@@ -460,7 +460,7 @@ $("login").onsubmit = async (e) => {
   $("key").value = "";
   $("error").textContent = "";
   try {
-    if (!/^[0-9a-f]{64}$/.test(secret)) {
+    if (!secret) {
       $("error").textContent = "Check your access key and try again.";
       return;
     }
@@ -477,16 +477,46 @@ $("login").onsubmit = async (e) => {
       $("error").textContent = "Check your access key and try again.";
       return;
     }
+    if (response.status === 503) {
+      $("error").textContent = "Check the CV environment variables and redeploy.";
+      return;
+    }
     if (!response.ok) throw Error();
     const sealed = await response.json();
-    key = await crypto.subtle.importKey(
-      "raw",
-      Uint8Array.from(secret.match(/../g), (x) => parseInt(x, 16)),
-      "AES-GCM",
-      false,
-      ["encrypt", "decrypt"],
-    );
     const bytes = (value) => Uint8Array.from(atob(value), (c) => c.charCodeAt(0));
+    if (sealed.wrapped) {
+      const material = await crypto.subtle.importKey(
+        "raw",
+        encoder.encode(secret),
+        "PBKDF2",
+        false,
+        ["deriveKey"],
+      );
+      const wrappingKey = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", hash: "SHA-256", salt: bytes(sealed.salt), iterations: 600000 },
+        material,
+        { name: "AES-KW", length: 256 },
+        false,
+        ["unwrapKey"],
+      );
+      key = await crypto.subtle.unwrapKey(
+        "raw",
+        bytes(sealed.wrapped),
+        wrappingKey,
+        "AES-KW",
+        "AES-GCM",
+        false,
+        ["encrypt", "decrypt"],
+      );
+    } else {
+      key = await crypto.subtle.importKey(
+        "raw",
+        Uint8Array.from(secret.match(/../g), (x) => parseInt(x, 16)),
+        "AES-GCM",
+        false,
+        ["encrypt", "decrypt"],
+      );
+    }
     const plaintext = await crypto.subtle.decrypt(
       { name: "AES-GCM", iv: bytes(sealed.iv), additionalData: encoder.encode("portfolio-cv-v1") },
       key,
