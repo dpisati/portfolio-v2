@@ -105,68 +105,199 @@ function info(label, items, language = false, divider = true) {
     "</section>"
   );
 }
+let layout = "visual";
+const joinText = (values, separator = " · ") => values.filter(Boolean).map(escape).join(separator);
+function profileLink(row) {
+  const value = row.value.trim();
+  if (!value) return "";
+  const prefix = { github: "github.com/", linkedin: "www.linkedin.com/in/" }[row.icon];
+  const path = prefix && !value.includes("/") ? prefix + value : value.replace(/^https?:\/\//i, "");
+  const href =
+    row.icon === "mail"
+      ? "mailto:" + value
+      : row.icon === "phone"
+        ? "tel:" + value.replace(/[^+0-9]/g, "")
+        : ["github", "linkedin", "link"].includes(row.icon)
+          ? "https://" + path
+          : "";
+  return href
+    ? '<a href="' +
+        escape(href) +
+        '">' +
+        escape(prefix ? path.replace(/^www\./, "") : value) +
+        "</a>"
+    : escape(value);
+}
+function applicationJob(row) {
+  const type = row.tags
+    .split(",")
+    .map((t) => t.trim())
+    .find((t) => /^(full[ -]time|contract|part[ -]time|freelance|casual)$/i.test(t));
+  return (
+    '<section class="entry"><h3>' +
+    joinText([row.company, row.role], " — ") +
+    '</h3><p class="meta">' +
+    joinText([row.dates, row.location, type]) +
+    "</p>" +
+    (row.points ? list(row.points) : "") +
+    (row.tools ? '<p class="stack">' + escape(row.tools) + "</p>" : "") +
+    "</section>"
+  );
+}
+function application(v) {
+  const section = (heading, html) => (html ? title(heading) + html : "");
+  const recent = v.jobs.slice(0, 3);
+  const other = v.jobs.slice(3, 6);
+  const earlier = v.jobs.slice(6);
+  const contacts = v.contact.map(profileLink).filter(Boolean);
+  const profiles = v.social.map(profileLink).filter(Boolean);
+  const header =
+    "<h1>" +
+    escape(v.name) +
+    '</h1><p class="headline">' +
+    escape(v.title.replaceAll("\n", " ")) +
+    "</p><p>" +
+    contacts.join(" · ") +
+    "</p><p>" +
+    profiles.join(" · ") +
+    "</p>" +
+    (v.rights ? "<p>" + joinText([v.rightsTitle, v.rights], ": ") + "</p>" : "");
+  const summary = section(
+    v.summaryTitle,
+    v.summary ? '<p class="intro">' + escape(v.summary) + "</p>" : "",
+  );
+  const skills = section(
+    v.skillsTitle,
+    v.skills
+      .map(
+        (s) =>
+          '<p class="specialty"><strong>' +
+          escape(s.heading) +
+          "</strong> " +
+          joinText(lines(s.items), ", ") +
+          "</p>",
+      )
+      .join(""),
+  );
+  const first =
+    header + summary + skills + section(v.jobsTitle, recent.map(applicationJob).join(""));
+  const second =
+    section(v.jobsTitle, other.map(applicationJob).join("")) +
+    section(
+      "Earlier experience",
+      earlier
+        .map(
+          (j) =>
+            '<p class="prior"><strong>' +
+            escape(j.company) +
+            "</strong> — " +
+            joinText([j.role, j.dates]) +
+            "</p>",
+        )
+        .join(""),
+    ) +
+    section(
+      v.educationTitle,
+      v.schools
+        .map(
+          (s) =>
+            '<p class="prior"><strong>' +
+            escape(s.school) +
+            "</strong> — " +
+            joinText([s.degree, s.dates]) +
+            "</p>",
+        )
+        .join(""),
+    ) +
+    section(
+      v.languageTitle,
+      v.languages.length
+        ? "<p>" + v.languages.map((l) => joinText([l.label, l.value], " — ")).join(" · ") + "</p>"
+        : "",
+    );
+  return [first, second]
+    .filter(Boolean)
+    .map((html) => '<div class="sheet">' + html + "</div>")
+    .join("");
+}
+for (const option of ["visual", "application"]) {
+  $(option).onclick = () => {
+    layout = option;
+    render();
+  };
+}
+
 function render() {
   const v = versions[region];
+  $("paper").classList.toggle("application", layout === "application");
+  for (const option of ["visual", "application"])
+    $(option).setAttribute("aria-pressed", String(layout === option));
   $("paper").innerHTML =
-    '<aside class="rail"><div><h1>' +
-    escape(v.name) +
-    '</h1><p class="position">' +
-    escape(v.title) +
-    "</p></div>" +
-    (v.rights ? "<section>" + title(v.rightsTitle) + escape(v.rights) + "</section>" : "") +
-    info(v.contactTitle, v.contact, false, false) +
-    info(v.socialTitle, v.social) +
-    info(v.languageTitle, v.languages, true) +
-    (v.skills.length
-      ? '<section class="sub">' +
-        title(v.skillsTitle) +
-        v.skills
-          .map((s) => '<div class="skill">' + escape(s.heading) + list(s.items) + "</div>")
-          .join("") +
-        "</section>"
-      : "") +
-    '</aside><div class="timeline">' +
-    (v.summary
-      ? '<section class="stage">' +
-        title(v.summaryTitle) +
-        '<p class="summary">' +
-        escape(v.summary) +
-        "</p></section>"
-      : "") +
-    (v.jobs.length
-      ? '<section class="stage experience">' +
-        title(v.jobsTitle) +
-        v.jobs.map(job).join("") +
-        "</section>"
-      : "") +
-    (v.schools.length
-      ? '<section class="stage">' +
-        title(v.educationTitle) +
-        '<div class="schools">' +
-        v.schools
-          .map(
-            (s) =>
-              '<div class="school">' +
-              brand(s) +
-              escape(s.degree) +
-              "<small>" +
-              escape(s.dates) +
-              "</small></div>",
-          )
-          .join("") +
-        "</div></section>"
-      : "") +
-    "</div>";
+    layout === "application"
+      ? application(v)
+      : '<aside class="rail"><div><h1>' +
+        escape(v.name) +
+        '</h1><p class="position">' +
+        escape(v.title) +
+        "</p></div>" +
+        (v.rights ? "<section>" + title(v.rightsTitle) + escape(v.rights) + "</section>" : "") +
+        info(v.contactTitle, v.contact, false, false) +
+        info(v.socialTitle, v.social) +
+        info(v.languageTitle, v.languages, true) +
+        (v.skills.length
+          ? '<section class="sub">' +
+            title(v.skillsTitle) +
+            v.skills
+              .map((s) => '<div class="skill">' + escape(s.heading) + list(s.items) + "</div>")
+              .join("") +
+            "</section>"
+          : "") +
+        '</aside><div class="timeline">' +
+        (v.summary
+          ? '<section class="stage">' +
+            title(v.summaryTitle) +
+            '<p class="summary">' +
+            escape(v.summary) +
+            "</p></section>"
+          : "") +
+        (v.jobs.length
+          ? '<section class="stage experience">' +
+            title(v.jobsTitle) +
+            v.jobs.map(job).join("") +
+            "</section>"
+          : "") +
+        (v.schools.length
+          ? '<section class="stage">' +
+            title(v.educationTitle) +
+            '<div class="schools">' +
+            v.schools
+              .map(
+                (s) =>
+                  '<div class="school">' +
+                  brand(s) +
+                  escape(s.degree) +
+                  "<small>" +
+                  escape(s.dates) +
+                  "</small></div>",
+              )
+              .join("") +
+            "</div></section>"
+          : "") +
+        "</div>";
   for (const r of Object.keys(regions)) $(r).setAttribute("aria-pressed", String(region === r));
   statusLine();
 }
 function statusLine(message) {
   const paper = $("paper");
-  const tooLong = paper.scrollHeight > paper.clientHeight + 1;
+  const isApplication = layout === "application";
+  const tooLong = isApplication
+    ? window.innerWidth > 820 && [...paper.children].some((sheet) => sheet.offsetHeight > 1136)
+    : paper.scrollHeight > paper.clientHeight + 1;
   $("status").className = tooLong ? "warn" : "";
   $("status").textContent =
     (message || regions[region] + (dirty.has(region) ? " · Unsaved changes" : " · Private CV")) +
-    (tooLong ? " · Content exceeds one A4 page. Shorten a section before printing." : "");
+    (isApplication ? " · Single column · Earlier roles condensed" : "") +
+    (tooLong ? " · Check page breaks in print preview." : "");
 }
 function changed() {
   dirty.add(region);
@@ -396,7 +527,7 @@ $("download").onclick = () => {
         $("paper").outerHTML +
         "</body></html>",
       "text/html",
-      "CV-" + region.toUpperCase() + ".html",
+      "CV-" + region.toUpperCase() + "-" + layout + ".html",
     );
 };
 $("print").onclick = () => window.print();
