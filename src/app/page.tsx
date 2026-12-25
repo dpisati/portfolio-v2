@@ -78,7 +78,8 @@ export default function Home() {
               href={about.path}
               variant="secondary"
               size="m"
-              arrowIcon
+              className={sceneStyles.aboutLink}
+              suffixIcon="arrowRight"
             >
               A little about me
             </Button>

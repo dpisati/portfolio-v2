@@ -151,3 +151,9 @@
 @media (hover: none) {
   .scene[data-scene=hero] .token:focus .tooltip { opacity: 1; }
 }
+
+.aboutLink svg { width: .9rem; height: .9rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .aboutLink svg { transition: translate .22s ease; }
+  .aboutLink:is(:hover, :focus-visible) svg { translate: 3px; }
+}
