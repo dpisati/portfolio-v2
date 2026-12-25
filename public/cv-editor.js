@@ -192,6 +192,7 @@ function application(v) {
             escape(j.company) +
             "</strong> — " +
             joinText([j.role, j.dates]) +
+            (j.points ? "<br>" + escape(j.points) : "") +
             "</p>",
         )
         .join(""),
@@ -555,8 +556,9 @@ async function unseal(value, scope) {
 function updateDefaults(draft, region) {
   const latest = base[region];
   if (draft.revision === latest.revision) return;
-  if (draft.summary === base.previous[region]) draft.summary = latest.summary;
-  if (region === "au") {
+  const legacy = !draft.revision;
+  if (legacy && draft.summary === base.previous[region]) draft.summary = latest.summary;
+  if (legacy && region === "au") {
     const location = draft.contact.find((row) => row.icon === "pin");
     if (location?.value === base.previous.location) {
       location.value = latest.contact.find((row) => row.icon === "pin").value;
@@ -565,7 +567,12 @@ function updateDefaults(draft, region) {
   for (const job of draft.jobs) {
     const original = base.previous.jobs[job.company];
     const updated = latest.jobs.find((row) => row.company === job.company);
-    if (updated && job.points === original) job.points = updated.points;
+    if (
+      updated &&
+      ((legacy && job.points === original) || job.points === base.previous.revision2[job.company])
+    ) {
+      job.points = updated.points;
+    }
   }
   draft.revision = latest.revision;
 }
