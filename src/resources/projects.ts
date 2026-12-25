@@ -492,11 +492,11 @@ export const projects: Project[] = [
     slug: "pawwatch",
     personal: true,
     title: "PawWatch",
-    tagline: "A pet camera I built for my two Scottish Terriers.",
+    tagline: "An old phone, a second life and two Scottish Terriers.",
     timeframe: "Personal project",
     role: "UX design & full-stack development",
     summary:
-      "I wanted to check in on my two dogs while I was out. In my spare time, I turned an old phone into a camera that helps me see when they settled down and when they barked.",
+      "I had an old phone with a perfectly good camera and two dogs I missed when I was out. In my spare time, I built PawWatch so I could check in on them and see when they’d been barking.",
     coverImage: "/images/projects/pawwatch/pawcover.webp",
     accentColor: "#F3D397",
     fullBleedCover: true,
@@ -507,10 +507,10 @@ export const projects: Project[] = [
     company: {
       industry: "Personal project · Pet care",
       about:
-        "I have two Scottish Terriers. When I’m away from home, sometimes I just want to see what they’re up to. Other times I’m curious about what happened before I opened the camera. Did they settle down? When did they bark?",
+        "I wondered if an old phone tucked away in a drawer could double as a home security camera. My two Scottish Terriers gave me a good reason to try. I wanted to see how they were doing while I was out and know if they’d been barking before I checked in.",
     },
     overview:
-      "I leave a spare phone or another device with a camera at home. It hosts the live feed, and I join the same room from a second device. A small Node.js server helps the devices connect through WebRTC and keeps a timeline of likely barks.",
+      "I prop up the old phone at home, plug it in and leave PawWatch open. From another device, I join the same private room to see and hear what’s happening at home. A small Node.js server helps the devices connect through WebRTC and keeps a timeline of likely barks.",
     objectives: [
       "Let me get back to the last room without typing the code every time.",
       "Keep the video in view while I listen in or check the history.",
@@ -548,13 +548,13 @@ export const projects: Project[] = [
         src: "/images/projects/pawwatch/pawwatch.webp",
         alt: "Full-screen viewer with floating listening and camera controls",
         aspectRatio: "390 / 844",
-        caption: "On my own phone I can listen in, fit the whole picture or fill the screen without scrolling.",
+        caption: "I can listen in, open the activity log or start a quiet music loop on the phone at home. The controls float over the video.",
       },
       {
         src: "/images/projects/pawwatch/pawsettings.webp",
         alt: "Volume and bark classification thresholds with live meters",
         aspectRatio: "390 / 844",
-        caption: "The camera checks sounds locally. I can adjust how loud a sound needs to be and how closely it should resemble a bark.",
+        caption: "The phone at home checks sounds locally. I can see the microphone level and bark score from anywhere I can reach the room, and adjust both thresholds as I listen.",
       },
       {
         src: "/images/projects/pawwatch/pawhistory.webp",
