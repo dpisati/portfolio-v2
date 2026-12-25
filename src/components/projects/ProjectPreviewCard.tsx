@@ -1,3 +1,5 @@
+import Image from "next/image";
+import styles from "./ProjectPreviewCard.module.scss";
 import { ToolTags } from "@/components/projects/ToolTags";
 import type { Project } from "@/resources/projects";
 import { Card, Column, Heading, Media, Row, Text } from "@once-ui-system/core";
@@ -19,15 +21,30 @@ export function ProjectPreviewCard({ project, priority }: ProjectPreviewCardProp
       overflow="hidden"
       transition="macro-medium"
     >
-      <Media
-        priority={priority}
-        sizes="(max-width: 960px) 100vw, 560px"
-        aspectRatio="16 / 9"
-        objectFit="contain"
-        alt={`${project.title} cover`}
-        src={project.coverImage}
-        style={{ background: project.accentColor, padding: project.fullBleedCover ? 0 : "20px" }}
-      />
+      {project.laptopPreview ? (
+        <div className={styles.preview} style={{ background: project.accentColor }}>
+          <div className={styles.laptop}>
+            <Image
+              src={project.coverImage}
+              alt={`${project.title} cover`}
+              priority={priority}
+              width={1200}
+              height={675}
+              sizes="(max-width: 960px) 65vw, 360px"
+            />
+          </div>
+        </div>
+      ) : (
+        <Media
+          priority={priority}
+          sizes="(max-width: 960px) 100vw, 560px"
+          aspectRatio="16 / 9"
+          objectFit="contain"
+          alt={`${project.title} cover`}
+          src={project.coverImage}
+          style={{ background: project.accentColor, padding: project.fullBleedCover ? 0 : "20px" }}
+        />
+      )}
       <Column fillWidth gap="12" padding="24">
         <Row fillWidth gap="8" vertical="center" horizontal="between" wrap>
           <Heading as="h2" variant="heading-strong-l">

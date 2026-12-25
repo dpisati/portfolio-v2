@@ -10,15 +10,15 @@ export const tools: ToolMeta[] = [
   {
     title: "Claude",
     id: "claude",
-    backgroundColor: "#FFEBE1",
-    textColor: "#803317",
+    backgroundColor: "#D97757",
+    textColor: "#24130D",
     icon: "/images/tools/claude.svg",
   },
   {
     title: "Codex",
     id: "codex",
-    backgroundColor: "#E3EEFF",
-    textColor: "#132F59",
+    backgroundColor: "#343434",
+    textColor: "#FFFFFF",
     icon: "/images/tools/codex.svg",
   },
   {

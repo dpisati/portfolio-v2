@@ -72,8 +72,10 @@ const home: Home = {
   subline: <>UX design, frontend development and AI-assisted implementation.</>,
   quickPitch: (
     <>
-      I combine UX design and frontend development. I design the interface, supervise multiple
-      AI agents from OpenAI and Anthropic as they implement it, and review the result in the browser.
+      I have a bachelor’s degree in Industrial Design and over a decade of design experience.
+      I spent years building production interfaces in React before adding AI to my workflow.
+      Today I use Claude and Codex to speed up implementation while I make the design decisions
+      and review the code and the finished UI.
     </>
   ),
   philosophy: {
@@ -95,7 +97,7 @@ const home: Home = {
         title: "Supervise Claude and Codex",
         description: (
           <>
-            I give each agent a specific task, the components to reuse and a way to check its work.
+            I give agents from Anthropic and OpenAI specific tasks, components to reuse and tests to run.
             They handle repetitive coding while I coordinate changes across the interface.
           </>
         ),

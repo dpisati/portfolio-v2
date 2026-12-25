@@ -44,6 +44,7 @@ export interface Project {
   /** Hero / listing cover image. */
   coverImage: string;
   fullBleedCover?: boolean;
+  laptopPreview?: boolean;
   comparisonNote?: string;
   /** Accent colour used for the cover backdrop. */
   accentColor: string;
