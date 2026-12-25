@@ -1,93 +1,70 @@
-WIP POrtfolio update
+# Daniel Pisati · UX Designer & Frontend Developer
 
-## Getting started
+I’m a designer turned developer who loves the space where how something looks meets how it works. This is where I share the little decisions behind the interfaces I build, from a shared workboard to a pet camera I made for my two Scottish Terriers.
 
-**1. Clone the repository**
+**[Visit the portfolio](https://www.pisati.dev/)** · [About me](https://www.pisati.dev/about) · [Projects](https://www.pisati.dev/projects) · [Gallery](https://www.pisati.dev/gallery)
 
-```
-git clone https://github.com/once-ui-system/magic-portfolio.git
-```
+[![The portfolio homepage in dark mode, with a 3D illustration of Daniel and floating design and development tools](docs/images/home.webp)](https://www.pisati.dev/)
 
-**2. Install dependencies**
+## A quick tour
 
-```
-npm install
-```
+| [About](https://www.pisati.dev/about) | [Projects](https://www.pisati.dev/projects) | [Gallery](https://www.pisati.dev/gallery) |
+| --- | --- | --- |
+| [![Career timeline and skills](docs/images/about.webp)](https://www.pisati.dev/about) | [![Project cards for Syncaida and ProWorkflow](docs/images/projects.webp)](https://www.pisati.dev/projects) | [![A selection of marketing layouts](docs/images/gallery.webp)](https://www.pisati.dev/gallery) |
+| How I found my way from industrial design into frontend development. | What I worked on, who I worked with and how the designs changed. | A closer look at layouts, illustrations and visual details. |
 
-**3. Run dev server**
+## Two projects to explore
 
-```
+### [Syncaida · Making room for different workflows](https://www.pisati.dev/projects/syncaida)
+
+A table that works for one team can get in the way of another. I worked on letting people resize, pin and reorder columns, and see work across boards. In the case study, drag the divider to compare versions or choose **Before** and **After** to see each screen in full.
+
+### [PawWatch · A second life for an old phone](https://www.pisati.dev/projects/pawwatch)
+
+I wanted to know what my dogs were up to while I was out. I built a small app that turns a spare phone into a camera and lets me check in from another device.
+
+| 1 · Set up the camera | 2 · Watch remotely | 3 · Catch up later |
+| --- | --- | --- |
+| ![The camera host with a preview and room controls](public/images/projects/pawwatch/pawhost.webp) | ![A viewer with floating audio, picture-in-picture and camera controls](public/images/projects/pawwatch/pawwatch.webp) | ![Bark episodes grouped by day, with duration and peak volume](public/images/projects/pawwatch/pawhistory.webp) |
+| Leave the camera phone plugged in with PawWatch open. | Join the room from a second device to watch and listen. | Check when the dogs may have barked, even before you joined. |
+
+These screenshots use a simulated feed and sample events. [Explore the PawWatch source](https://github.com/dpisati/PawWatch).
+
+## How the portfolio works
+
+I built the site with **Next.js App Router, React, TypeScript and Once UI**. The project cards and case studies share the same content. Next.js generates a page for each project at build time. Interactive components handle the comparison sliders, image previews and animations.
+
+| To change… | Start here |
+| --- | --- |
+| Homepage copy, bio and gallery content | [content.tsx](src/resources/content.tsx) |
+| Work experience and education | [career-history.ts](src/resources/career-history.ts) and [content.tsx](src/resources/content.tsx) |
+| Project cards and case studies | [projects.ts](src/resources/projects.ts) and [syncaida.ts](src/resources/syncaida.ts) |
+| Tool names, colours and icons | [tools.ts](src/resources/tools.ts) |
+| Routes, theme and fonts | [once-ui.config.ts](src/resources/once-ui.config.ts) |
+| Character scenes and floating icons | [DanielScene.tsx](src/components/DanielScene.tsx) and [scene styles](src/components/DanielScene.module.scss) |
+
+To add a case study, put the images in [public/images/projects](public/images/projects), add a project with a unique slug to the project list, then open `/projects/your-slug`. Use image paths starting with `/images/` and include alt text and a short caption explaining what changed.
+
+## Run locally
+
+Use Node.js 20.9 or newer and npm.
+
+```sh
+git clone https://github.com/dpisati/portfolio-v2.git
+cd portfolio-v2
+npm ci
 npm run dev
 ```
 
-**4. Edit config**
+Open [localhost:3000](http://localhost:3000). The public pages work without credentials. To test email delivery, configure the variables used by the [contact route](src/app/api/contact/route.ts) in a local `.env.local` file. Keep credentials out of Git.
 
-```
-src/resources/once-ui.config.js
-```
+To preview a production build, stop the development server and run the following commands.
 
-**5. Edit content**
-
-```
-src/resources/content.js
+```sh
+npm run build
+npm start
 ```
 
-**6. Create blog posts / projects**
+## Credits and licence
 
-```
-Add a new .mdx file to src/app/blog/posts or src/app/work/projects
-```
-
-Magic Portfolio was built with [Once UI](https://once-ui.com) for [Next.js](https://nextjs.org). It requires Node.js v18.17+.
-
-## Documentation
-
-Docs available at: [docs.once-ui.com](https://docs.once-ui.com/docs/magic-portfolio/quick-start)
-
-## Features
-
-### Once UI
-
-- All tokens, components & features of [Once UI](https://once-ui.com)
-
-### SEO
-
-- Automatic open-graph and X image generation with next/og
-- Automatic schema and metadata generation based on the content file
-
-### Design
-
-- Responsive layout optimized for all screen sizes
-- Timeless design without heavy animations and motion
-- Endless customization options through [data attributes](https://once-ui.com/docs/theming)
-
-### Content
-
-- Render sections conditionally based on the content file
-- Enable or disable pages for blog, work, gallery and about / CV
-- Generate and display social links automatically
-- Set up password protection for URLs
-
-### Localization
-
-- A localized, earlier version of Magic Portfolio is available with the next-intl library
-- To use localization, switch to the 'i18n' branch
-
-## Creators
-
-Lorant One: [Threads](https://www.threads.net/@lorant.one) / [LinkedIn](https://www.linkedin.com/in/lorant-one/)
-
-## Get involved
-
-- Join the Design Engineers Club on [Discord](https://discord.com/invite/5EyAQ4eNdS) and share your project with us!
-- Deployed your docs? Share it on the [Once UI Hub](https://once-ui.com/hub) too! We feature our favorite apps on our landing page.
-
-## License
-
-Distributed under the CC BY-NC 4.0 License.
-
-- Attribution is required.
-- Commercial usage is not allowed.
-- You can extend the license to [Dopler CC](https://dopler.app/license) by purchasing a [Once UI Pro](https://once-ui.com/pricing) license.
-
-See `LICENSE.txt` for more information.
+This portfolio started with [Magic Portfolio](https://github.com/once-ui-system/magic-portfolio) by [Lorant One](https://www.linkedin.com/in/lorant-one/) and [Once UI](https://once-ui.com). See the [CC BY-NC 4.0 licence](LICENSE) for attribution and non-commercial use terms.
