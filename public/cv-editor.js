@@ -556,6 +556,26 @@ async function unseal(value, scope) {
 function updateDefaults(draft, region) {
   const latest = base[region];
   if (draft.revision === latest.revision) return;
+  if ((draft.revision ?? 1) < 4) updateProfileDefaults(draft, region);
+
+  const previous = base.previous;
+  const oldPoints = [
+    previous.jobs,
+    previous.revision2,
+    previous.revision3.points,
+    previous.revision4,
+  ].slice((draft.revision ?? 1) - 1);
+  for (const job of draft.jobs) {
+    const updated = latest.jobs.find((row) => row.company === job.company);
+    if (updated && oldPoints.some((entries) => entries[job.company] === job.points)) {
+      job.points = updated.points;
+    }
+  }
+  draft.revision = latest.revision;
+}
+
+function updateProfileDefaults(draft, region) {
+  const latest = base[region];
   const legacy = !draft.revision;
   const previous = base.previous.revision3;
   if (
@@ -575,19 +595,6 @@ function updateDefaults(draft, region) {
       location.value = latest.contact.find((row) => row.icon === "pin").value;
     }
   }
-  for (const job of draft.jobs) {
-    const original = base.previous.jobs[job.company];
-    const updated = latest.jobs.find((row) => row.company === job.company);
-    if (
-      updated &&
-      ((legacy && job.points === original) ||
-        (draft.revision !== 3 && job.points === base.previous.revision2[job.company]) ||
-        job.points === previous.points[job.company])
-    ) {
-      job.points = updated.points;
-    }
-  }
-  draft.revision = latest.revision;
 }
 const storage = (r) => "private-cv-v1-" + r;
 async function save(r) {
