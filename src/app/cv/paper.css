@@ -1,0 +1,297 @@
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+#paper {
+  font: 6.7pt / 1.35 "Helvetica Neue", Arial, sans-serif;
+  color: #444653;
+  display: grid;
+  grid-template-columns: 26.77% minmax(0, 1fr);
+  width: 210mm;
+  height: 296.7mm;
+  background: #fff;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  overflow-wrap: anywhere;
+}
+#paper :is(h1, h2, h3, p, ul) {
+  margin: 0;
+}
+#paper :is(h1, h2, h3, strong) {
+  color: #2e2e48;
+}
+#paper h1 {
+  font-size: 18pt;
+  letter-spacing: -.8pt;
+  line-height: 1.12;
+}
+#paper h2 {
+  font-size: 9pt;
+  line-height: 1.25;
+}
+#paper h3 {
+  font-size: 7.7pt;
+}
+#paper ul {
+  padding-left: 1.35em;
+}
+#paper .rail {
+  background: #f6f8fc;
+  padding: 7mm 5mm 7mm 6.2mm;
+  font-size: 8pt;
+  color: #445273;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2mm;
+}
+#paper .position {
+  font-weight: 600;
+  color: #7057db;
+  font-size: 10.6pt;
+  line-height: 1.46;
+  margin-top: 2mm;
+  white-space: pre-line;
+}
+#paper .rail h2 {
+  font-weight: 500;
+  font-size: 10pt;
+  margin-bottom: 3mm;
+}
+#paper .sub {
+  border-top: 1px solid #e0e5ee;
+  padding-top: 4mm;
+}
+#paper .info {
+  display: flex;
+  align-items: center;
+  gap: 2.7mm;
+}
+#paper .info + .info {
+  margin-top: 3.2mm;
+}
+#paper .icon {
+  width: 5.7mm;
+  height: 5.7mm;
+  flex: none;
+  border-radius: 50%;
+  background: #e2e7ef;
+  display: grid;
+  place-items: center;
+  font: bold 7pt Arial;
+}
+#paper .icon svg {
+  width: 55%;
+  height: 55%;
+}
+#paper .github,
+#paper .linkedin {
+  background: #1b2025;
+  color: white;
+}
+#paper .linkedin {
+  background: #0077aa;
+}
+#paper small {
+  display: block;
+  color: #505566;
+  font-size: 7pt;
+}
+#paper .skill {
+  margin-top: 3mm;
+}
+#paper .skill ul {
+  display: grid;
+  gap: 1.75mm;
+  margin-top: 2mm;
+}
+#paper .timeline {
+  display: flex;
+  flex-direction: column;
+  padding: 5mm 4mm 4mm 5.3mm;
+  gap: 4.5mm;
+}
+#paper .stage {
+  border-left: 1px solid #dfe4ef;
+  padding-left: 4.7mm;
+  position: relative;
+}
+#paper .stage:before,
+#paper .job:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.9mm;
+  transform: translate(-55%, -50%);
+  width: 1.6mm;
+  height: 1.6mm;
+  border-radius: 50%;
+  background: #5831aa;
+  box-shadow: 0 0 0 2mm white, 0 .5mm 3mm 2mm #25204017;
+}
+#paper .summary {
+  font-size: 7.15pt;
+  line-height: 1.48;
+  white-space: pre-line;
+  margin-top: 1.5mm;
+}
+#paper .experience {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 2.3mm;
+}
+#paper .job {
+  display: grid;
+  grid-template-columns: 27.5% 1fr;
+  gap: 2%;
+  position: relative;
+  break-inside: avoid;
+}
+#paper .job:before {
+  left: -4.7mm;
+  width: .85mm;
+  height: .85mm;
+  box-shadow: none;
+}
+#paper .date {
+  color: #606274;
+  margin-bottom: 1.5mm;
+}
+#paper .brand {
+  display: flex;
+  gap: 2.3mm;
+  align-items: flex-start;
+}
+#paper img {
+  width: 7mm;
+  height: 7mm;
+  object-fit: contain;
+  flex: none;
+  background: white;
+  border-radius: 1.5mm;
+  box-shadow: 0 .5mm 2mm #20203b14;
+}
+#paper .place {
+  font-size: 6.15pt;
+  margin-top: .6mm;
+}
+#paper .place svg {
+  height: 1em;
+  width: 1em;
+  vertical-align: -.14em;
+  margin-right: .25em;
+}
+#paper .role {
+  margin-top: 1.2mm;
+  font-size: 6.45pt;
+}
+#paper .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.3mm;
+  margin-bottom: 1.1mm;
+}
+#paper .tags span {
+  border: .45pt solid #bbc1ce;
+  color: #474a62;
+  background: #f6f7fa;
+  border-radius: 9mm;
+  font-size: 5.85pt;
+  padding: 0 1.6mm;
+  font-weight: 500;
+}
+#paper .tags .green {
+  color: #127336;
+  border-color: #80ce95;
+  background: #effbf3;
+}
+#paper .tags .purple {
+  color: #6727bd;
+  border-color: #bc99f3;
+  background: #f8f2ff;
+}
+#paper .tags .blue {
+  color: #263da6;
+  border-color: #96aaff;
+  background: #eef2ff;
+}
+#paper .tools {
+  margin-top: 1.15mm;
+  font-size: 6.25pt;
+  color: #555967;
+}
+#paper .schools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5mm;
+  margin-top: 2mm;
+}
+#paper .school {
+  background: #f6f8fc;
+  padding: 2mm 2.7mm;
+  font-size: 6.2pt;
+  color: #30324e;
+}
+#paper .school img {
+  width: 4.8mm;
+  height: 4.8mm;
+  border-radius: .7mm;
+  box-shadow: none;
+}
+#paper .school .brand {
+  margin-bottom: 1.6mm;
+}
+#paper .school .place,
+#paper .school small {
+  font-size: 5.5pt;
+}
+@media screen and (max-width: 820px) {
+  #paper {
+    width: 100%;
+    height: auto;
+    display: block;
+    font-size: 14px;
+  }
+  #paper .rail {
+    font-size: 14px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 20px;
+  }
+  #paper .timeline {
+    padding: 24px;
+  }
+  #paper .job,
+  #paper .schools {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #paper .experience {
+    gap: 26px;
+  }
+  #paper :is(.place, .tools, .role, .school, .tags span, small, .school small, .school .place) {
+    font-size: 12px;
+  }
+  #paper :is(.summary, h3) {
+    font-size: 15px;
+  }
+  #paper h2,
+  #paper .rail h2 {
+    font-size: 19px;
+  }
+  #paper .stage:before {
+    top: 3mm;
+  }
+  #paper .tags span {
+    padding: 2px 8px;
+  }
+}
