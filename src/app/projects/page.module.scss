@@ -9,3 +9,11 @@
     row-gap: var(--static-space-64);
   }
 }
+
+@media (min-width: calc(#{breakpoints.$s} + 1px)) {
+  .grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--static-space-32)) / 2);
+  }
+}

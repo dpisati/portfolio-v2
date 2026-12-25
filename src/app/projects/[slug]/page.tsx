@@ -150,10 +150,10 @@ export default async function ProjectCaseStudy({
           {project.url && (
             <Column gap="8">
               <Text variant="label-strong-s" onBackground="neutral-strong">
-                Live
+                {project.personal ? "Source" : "Live"}
               </Text>
               <SmartLink href={project.url} suffixIcon="arrowUpRightFromSquare">
-                <Text variant="body-default-m">Visit website</Text>
+                <Text variant="body-default-m">{project.personal ? "View on GitHub" : "Visit website"}</Text>
               </SmartLink>
             </Column>
           )}
@@ -177,7 +177,7 @@ export default async function ProjectCaseStudy({
       <Line maxWidth="s" background="neutral-alpha-weak" />
 
       {/* Company overview */}
-      <Section title="About the company">
+      <Section title={project.personal ? "Why I started" : "About the company"}>
         <Column gap="16">
           <Row gap="8" wrap>
             <Tag size="m" variant="neutral">
@@ -196,7 +196,7 @@ export default async function ProjectCaseStudy({
       </Section>
 
       {/* Overview & objectives */}
-      <Section title="What we wanted to make easier">
+      <Section title={project.personal ? "How it works" : "What we wanted to make easier"}>
         <Text variant="body-default-m" onBackground="neutral-weak">
           {project.overview}
         </Text>
@@ -204,7 +204,7 @@ export default async function ProjectCaseStudy({
       </Section>
 
       {/* Contributions */}
-      <Section title="My part in the project">
+      <Section title={project.personal ? "What I built" : "My part in the project"}>
         <BulletList items={project.contributions} />
       </Section>
 
@@ -277,7 +277,7 @@ export default async function ProjectCaseStudy({
 
       {/* Outcomes */}
       {project.outcomes && project.outcomes.length > 0 && (
-        <Section title="What changed">
+        <Section title={project.personal ? "Why I keep tinkering" : "What changed"}>
           <BulletList items={project.outcomes} />
         </Section>
       )}
@@ -326,19 +326,28 @@ export default async function ProjectCaseStudy({
               </Text>
             </Column>
           )}
-          <Grid columns="2" s={{ columns: 1 }} gap="16" fillWidth>
-            {project.gallery.map((image, i) => (
-              <EnlargeableMedia
-                key={i}
-                radius="m"
-                objectFit="contain"
-                sizes="(max-width: 1024px) 100vw, 512px"
-                aspectRatio={image.aspectRatio ?? "16 / 9"}
-                alt={image.alt}
-                src={image.src}
-                // border="neutral-alpha-weak"
-              />
-            ))}
+          <Grid columns="2" s={{ columns: 1 }} gap="16" fillWidth
+            style={project.personal ? { maxWidth: "44rem", rowGap: "2.5rem" } : undefined}>
+            {project.gallery.map((image) => {
+              const media = (
+                <EnlargeableMedia
+                  key={image.src}
+                  radius="m"
+                  objectFit="contain"
+                  sizes="(max-width: 1024px) 100vw, 512px"
+                  aspectRatio={image.aspectRatio ?? "16 / 9"}
+                  alt={image.alt}
+                  src={image.src}
+                />
+              );
+              if (!image.caption) return media;
+              return (
+                <Column key={image.src} gap="16" fillWidth style={{ maxWidth: "21rem", justifySelf: "center" }}>
+                  {media}
+                  <Text variant="body-default-s" onBackground="neutral-weak">{image.caption}</Text>
+                </Column>
+              );
+            })}
           </Grid>
         </Column>
       )}

@@ -9,6 +9,7 @@ import { syncaida } from "./syncaida";
 // with the matching brand colour and label.
 
 export interface ProjectImage {
+  caption?: string;
   aspectRatio?: string;
   src: string;
   alt: string;
@@ -32,6 +33,7 @@ export interface Challenge {
 }
 
 export interface Project {
+  personal?: boolean;
   slug: string;
   /** Display title, usually the company / product name. */
   title: string;
@@ -484,6 +486,82 @@ export const projects: Project[] = [
       "People can search for a car and then look at their options side by side.",
       "Shared layouts keep the details in familiar places.",
       "The search and comparison views draw from the same vehicle data.",
+    ],
+  },
+  {
+    slug: "pawwatch",
+    personal: true,
+    title: "PawWatch",
+    tagline: "A pet camera I built for my two Scottish Terriers.",
+    timeframe: "Personal project",
+    role: "UX design & full-stack development",
+    summary:
+      "I wanted to check in on my two dogs while I was out. In my spare time, I turned an old phone into a camera that helps me see when they settled down and when they barked.",
+    coverImage: "/images/projects/pawwatch/pawcover.webp",
+    accentColor: "#F3D397",
+    fullBleedCover: true,
+    laptopPreview: true,
+    url: "https://github.com/dpisati/PawWatch",
+    technologies: ["react", "javascript", "tailwind", "node", "express", "docker"],
+    designTools: [],
+    company: {
+      industry: "Personal project · Pet care",
+      about:
+        "I have two Scottish Terriers. When I’m away from home, sometimes I just want to see what they’re up to. Other times I’m curious about what happened before I opened the camera. Did they settle down? When did they bark?",
+    },
+    overview:
+      "I leave a spare phone or another device with a camera at home. It hosts the live feed, and I join the same room from a second device. A small Node.js server helps the devices connect through WebRTC and keeps a timeline of likely barks.",
+    objectives: [
+      "Let me get back to the last room without typing the code every time.",
+      "Keep the video in view while I listen in or check the history.",
+      "Show earlier activity, even if I’ve only just joined.",
+    ],
+    contributions: [
+      "I designed the camera setup and the full-screen viewer, then built both sides of the connection.",
+      "I added automatic reconnection and adjustable bark detection so I could try different settings at home.",
+      "I made the app installable so I can open it from my home screen.",
+    ],
+    outcomes: [
+      "This is the part of software development I enjoy in my spare time. A small frustration at home gives me something to build, try with my dogs and keep improving.",
+    ],
+    galleryIntro: "Here’s how I use PawWatch, from setting up the phone at home to checking in while I’m out. These screens use a simulated feed and sample events.",
+    gallery: [
+      {
+        src: "/images/projects/pawwatch/welmob.webp",
+        alt: "PawWatch sign-in with two illustrated Scottish Terriers",
+        aspectRatio: "390 / 844",
+        caption: "I gave my two Scotties a spot on the welcome screen. The blue and red collars are a little nod to them.",
+      },
+      {
+        src: "/images/projects/pawwatch/pawroom.webp",
+        alt: "Watch and Set up camera tabs on the room screen",
+        aspectRatio: "390 / 844",
+        caption: "I choose which device stays home. PawWatch remembers my last room so I can get back in with a tap.",
+      },
+      {
+        src: "/images/projects/pawwatch/pawhost.webp",
+        alt: "Camera host preview with microphone, camera and viewer controls",
+        aspectRatio: "390 / 844",
+        caption: "On the phone at home I check the framing, leave it plugged in and mark when I’m heading out.",
+      },
+      {
+        src: "/images/projects/pawwatch/pawwatch.webp",
+        alt: "Full-screen viewer with floating listening and camera controls",
+        aspectRatio: "390 / 844",
+        caption: "On my own phone I can listen in, fit the whole picture or fill the screen without scrolling.",
+      },
+      {
+        src: "/images/projects/pawwatch/pawsettings.webp",
+        alt: "Volume and bark classification thresholds with live meters",
+        aspectRatio: "390 / 844",
+        caption: "The camera checks sounds locally. I can adjust how loud a sound needs to be and how closely it should resemble a bark.",
+      },
+      {
+        src: "/images/projects/pawwatch/pawhistory.webp",
+        alt: "Bark history grouped by day with episode times, duration and peak level",
+        aspectRatio: "390 / 844",
+        caption: "If I missed something, I can look back by day or just at the time I was away. Each episode shows its estimated duration and peak microphone level.",
+      },
     ],
   },
 ];

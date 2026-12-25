@@ -37,7 +37,7 @@ export default function Projects() {
           {projectsPage.title}
         </Heading>
         <Text variant="body-default-l" onBackground="neutral-weak" align="center" wrap="balance">
-          These are a few things I’ve helped build with different teams. Pick a project to see where we started, what we tried and how the design changed along the way.
+          Here’s a mix of work I’ve shared with different teams and a little something I built at home for my dogs. Pick a project to see how it came together.
         </Text>
       </Column>
       <Grid fillWidth columns="2" s={{ columns: 1 }} marginBottom="40" className={styles.grid}>
