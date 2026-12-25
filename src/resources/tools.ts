@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { SiAffinity, SiCanva, SiCssmodules } from "react-icons/si";
+import { SiCanva, SiCssmodules } from "react-icons/si";
 
 export interface ToolMeta {
   title: string;
@@ -29,7 +29,7 @@ export const tools: ToolMeta[] = [
     id: "affinity",
     backgroundColor: "#B7F64F",
     textColor: "#192114",
-    icon: SiAffinity,
+    icon: "/images/tools/affinity.png",
   },
   {
     title: "Canva",

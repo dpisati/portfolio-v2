@@ -41,11 +41,9 @@ export function ToolTags({ tools, size = "m" }: ToolTagsProps) {
                   filter:
                     toolId === "nextjs"
                       ? "invert(1)"
-                      : toolId === "claude"
-                        ? "brightness(0.25)"
-                        : ["codex", "express", "github"].includes(toolId)
-                          ? "brightness(0) invert(1)"
-                          : undefined,
+                      : ["claude", "codex", "express", "github"].includes(toolId)
+                        ? "brightness(0) invert(1)"
+                        : undefined,
                   verticalAlign: "middle",
                   marginRight: 6,
                 }}

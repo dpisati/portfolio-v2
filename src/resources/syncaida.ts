@@ -5,7 +5,7 @@ const folder = "/images/projects/before-after/syncaida";
 // captured from feature/email-epic. All screens use sample data.
 const screens = [
   { id: "nav", description: "Sidebar navigation" },
-  { id: "board", description: "Workboard table" },
+  { id: "workboard-table", description: "Workboard table" },
   { id: "task", description: "Task details and rich text editing" },
   { id: "email", description: "Email inbox and Outlook-style reading pane" },
   { id: "builder", description: "Email campaign builder" },

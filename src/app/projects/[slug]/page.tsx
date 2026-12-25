@@ -303,7 +303,6 @@ export default async function ProjectCaseStudy({
                   frame
                   frameTitle={`${project.title} — ${ba.description}`}
                   sidebarDetail={ba.sidebarDetail}
-                  initial={0.5}
                   hover
                   before={{ src: ba.before, alt: `${ba.description} before`, label: "Before" }}
                   after={{ src: ba.after, alt: `${ba.description} after`, label: "After" }}

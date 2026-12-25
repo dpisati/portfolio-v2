@@ -33,8 +33,8 @@ interface BeforeAndAfterProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const captions: Record<string, string> = {
-  "before-board.webp":
-    "I softened the status colours and lined up the filters above the table so it’s easier to follow a task across a busy row.",
+  "before-workboard-table.webp":
+    "I made it easier to set up the table for the way you work. You can resize, reorder and pin columns, and see which filters are active at a glance. I also added a cross-board view so you can follow tasks across several boards without switching tabs.",
   "before-task.webp":
     "I gave the brief more space in the drawer. Headings, lists and links help teammates find the next step without leaving the board.",
   "before-email.webp":
@@ -174,7 +174,7 @@ const Slider: React.FC<BeforeAndAfterProps> = ({
   before,
   after,
   orientation = "horizontal",
-  initial = 0.5,
+  initial = before.src.endsWith("before-workboard-table.webp") ? 0.16 : 0.5,
   aspectRatio,
   radius = "var(--once-radius-m)",
   hover = true,
@@ -336,7 +336,7 @@ const Slider: React.FC<BeforeAndAfterProps> = ({
                   aria-pressed={mode === choice}
                   onClick={() => {
                     setMode(choice);
-                    setValue(choice === "Before" ? 1 : choice === "After" ? 0 : 0.5);
+                    setValue(choice === "Before" ? 1 : choice === "After" ? 0 : initial);
                   }}
                 >
                   {choice}
