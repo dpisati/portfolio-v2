@@ -1,6 +1,7 @@
 import { BeforeAndAfter, CustomMDX, ScrollToHash } from "@/components";
 import { Projects } from "@/components/work/Projects";
 import { about, baseURL, person, work, workExperience } from "@/resources";
+import { ToolTags } from "@/components/projects/ToolTags";
 import { careerHistory } from "@/resources/work-experience";
 import { formatDate } from "@/utils/formatDate";
 import { getPosts } from "@/utils/utils";
@@ -210,13 +211,7 @@ export default async function Project({
               <Heading as="h3" variant="heading-strong-xs">
                 Tools
               </Heading>
-              <Row wrap gap="16">
-                {fullExperience.tools.map((tool, i) => (
-                  <Text key={i} variant="label-default-s">
-                    {tool}
-                  </Text>
-                ))}
-              </Row>
+              <ToolTags tools={fullExperience.tools} />
             </>
           )}
           {fullExperience.beforeAfter && fullExperience.beforeAfter.length > 0 && (

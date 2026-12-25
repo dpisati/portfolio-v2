@@ -26,6 +26,15 @@ export function ToolTags({ tools, size = "m" }: ToolTagsProps) {
               padding: "4px 8px",
             }}
           >
+            {meta.icon.startsWith("/images/tools/") && (
+              <img
+                src={meta.icon}
+                alt=""
+                width={18}
+                height={18}
+                style={{ background: "#fff", padding: 2, borderRadius: 4, verticalAlign: "middle", marginRight: 6 }}
+              />
+            )}
             {meta.title}
           </Tag>
         );

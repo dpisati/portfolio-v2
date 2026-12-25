@@ -132,7 +132,7 @@ export default async function ProjectCaseStudy({
         objectFit="contain"
         alt={`${project.title} cover`}
         src={project.coverImage}
-        className={styles.hero}
+        className={project.fullBleedCover ? undefined : styles.hero}
         style={{ background: project.accentColor }}
       />
 
@@ -288,6 +288,11 @@ export default async function ProjectCaseStudy({
           <Heading as="h2" variant="heading-strong-l" align="center">
             Before &amp; After
           </Heading>
+          {project.comparisonNote && (
+            <Text variant="body-default-m" align="center" onBackground="neutral-weak">
+              {project.comparisonNote}
+            </Text>
+          )}
           <Column fillWidth gap="64">
             {project.beforeAfter.map((ba, i) => (
               <Column key={i} gap="12">

@@ -43,6 +43,8 @@ export interface Project {
   summary: string;
   /** Hero / listing cover image. */
   coverImage: string;
+  fullBleedCover?: boolean;
+  comparisonNote?: string;
   /** Accent colour used for the cover backdrop. */
   accentColor: string;
   /** Link to the live product / company site. */
@@ -87,7 +89,7 @@ export const projects: Project[] = [
     coverImage: "/images/projects/proworkflow-main.png",
     accentColor: "#FF5733",
     url: "https://proworkflow.com/",
-    technologies: ["react", "typescript", "graphql", "material-ui", "tailwind", "playwright"],
+    technologies: ["claude", "react", "typescript", "graphql", "material-ui", "tailwind", "playwright"],
     designTools: ["figma"],
     company: {
       industry: "SaaS · Project Management Software",

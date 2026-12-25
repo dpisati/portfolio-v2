@@ -4,7 +4,7 @@ import styles from "@/components/about/about.module.scss";
 import { EnlargeableMedia } from "@/components/media/EnlargeableMedia";
 import { about, baseURL, person, social } from "@/resources";
 import { getProject } from "@/resources/projects";
-import { toolLookup } from "@/resources/tools";
+import { ToolTags } from "@/components/projects/ToolTags";
 import {
   Avatar,
   Button,
@@ -253,25 +253,7 @@ export default function About() {
                     </Column>
                     {experience.tools && experience.tools.length > 0 && (
                       <Row wrap gap="8" paddingTop="16" paddingLeft="4">
-                        {experience.tools.map((toolId) => {
-                          const meta = toolLookup[toolId];
-                          if (!meta) return null;
-                          return (
-                            <Tag
-                              key={`${experience.company}-tool-${toolId}`}
-                              size="l"
-                              style={{
-                                background: meta.backgroundColor,
-                                color: meta.textColor,
-                                display: "flex",
-                                alignItems: "center",
-                                gap: "0.25rem",
-                              }}
-                            >
-                              {meta.title}
-                            </Tag>
-                          );
-                        })}
+                        <ToolTags tools={experience.tools} size="l" />
                       </Row>
                     )}
                     {experience.images && experience.images.length > 0 && (

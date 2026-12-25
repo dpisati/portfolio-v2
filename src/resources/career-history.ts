@@ -33,7 +33,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     title: "UX Designer and Frontend Developer",
     description:
       "I joined the team to help lead the design and frontend efforts for their next generation of project management tools. It’s been a fun challenge—I get to jump between Figma mockups to validate ideas with the team, and then hop into the codebase to make sure those designs come to life exactly as intended.",
-    tools: ["react", "typescript", "graphql", "material-ui", "tailwind", "playwright", "figma"],
+    tools: ["claude", "react", "typescript", "graphql", "material-ui", "tailwind", "playwright", "figma"],
     url: "https://proworkflow.com/",
     color: "#FF5733",
     mainImg: "/assets/images/proworkflow-main.png",

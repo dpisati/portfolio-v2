@@ -8,6 +8,20 @@ export interface ToolMeta {
 
 export const tools: ToolMeta[] = [
   {
+    title: "Claude",
+    id: "claude",
+    backgroundColor: "#FFEBE1",
+    textColor: "#803317",
+    icon: "/images/tools/claude.svg",
+  },
+  {
+    title: "Codex",
+    id: "codex",
+    backgroundColor: "#E3EEFF",
+    textColor: "#132F59",
+    icon: "/images/tools/codex.svg",
+  },
+  {
     title: "Figma",
     id: "figma",
     backgroundColor: "#9d56f7",
@@ -40,14 +54,14 @@ export const tools: ToolMeta[] = [
     id: "react",
     backgroundColor: "#5ed3f3",
     textColor: "#000000",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+    icon: "/images/tools/react.svg",
   },
   {
-    title: "Typescript",
+    title: "TypeScript",
     id: "typescript",
     backgroundColor: "#007ACC",
     textColor: "#FFFFFF",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
+    icon: "/images/tools/typescript.svg",
   },
   {
     title: "Redux",
@@ -155,11 +169,11 @@ export const tools: ToolMeta[] = [
     icon: "/assets/icons/ui-ux.png",
   },
   {
-    title: "Tailwind",
+    title: "Tailwind CSS",
     id: "tailwind",
     backgroundColor: "#06B6D4",
     textColor: "#FFFFFF",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+    icon: "/images/tools/tailwindcss.svg",
   },
   {
     title: "GraphQL",

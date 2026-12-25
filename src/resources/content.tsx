@@ -55,7 +55,7 @@ const home: Home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Front-end Developer and UX Designer</>,
+  headline: <>UX Designer and Frontend Developer</>,
   featured: {
     display: false,
     title: (
@@ -69,18 +69,11 @@ const home: Home = {
     ),
     href: "/work/building-once-ui-a-customizable-design-system",
   },
-  subline: (
-    <>
-      I love crafting intuitive user experiences <br /> and sweating the details alongside the teams
-      I work with.
-    </>
-  ),
+  subline: <>UX design, frontend development and AI-assisted implementation.</>,
   quickPitch: (
     <>
-      I'm an easy-going, collaborative product creator with a background in design and a love for
-      modern front-end engineering. Beyond implementing layouts, I try to stay curious about the
-      product decisions, business goals, and UX practices that help a team deliver real value to
-      customers.
+      I combine UX design and frontend development. I design the interface, supervise multiple
+      AI agents from OpenAI and Anthropic as they implement it, and review the result in the browser.
     </>
   ),
   philosophy: {
@@ -89,34 +82,31 @@ const home: Home = {
     items: [
       {
         icon: "figma",
-        title: "Design-to-code synergy",
+        title: "Design the interaction",
         description: (
           <>
-            Having a foot in both the creative and development worlds helps smooth out engineering
-            handoffs. I try to design with code constraints in mind and build with real care for
-            pixel-perfection, interaction design, and fluid transitions.
+            I start with what someone needs to do and decide what should stay visible, which
+            controls belong together and how the layout should adapt on smaller screens.
           </>
         ),
       },
       {
         icon: "rocket",
-        title: "AI & tooling integration",
+        title: "Supervise Claude and Codex",
         description: (
           <>
-            I like exploring new technology paradigms, leaning on AI tools to take care of
-            repetitive, boilerplate work so I can spend more energy on the things that matter most:
-            complex UX flows, performance, and features that make a difference for users.
+            I give each agent a specific task, the components to reuse and a way to check its work.
+            They handle repetitive coding while I coordinate changes across the interface.
           </>
         ),
       },
       {
         icon: "globe",
-        title: "Staying flexible",
+        title: "Review the working UI",
         description: (
           <>
-            Startups and modern product teams move fast. I try to adapt to shifting priorities and
-            changing routes without losing momentum, keeping the big picture in view so I can help
-            out where the team needs it most.
+            I read the code and try the flow myself. I check keyboard navigation, long labels,
+            loading states and error messages, then guide revisions until the details feel right.
           </>
         ),
       },

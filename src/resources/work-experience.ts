@@ -29,7 +29,7 @@ export const careerHistory: CareerHistoryEntry[] = [
     title: "UX Designer and Frontend Developer",
     description:
       "I joined Proworkflow to lead the design and actively contribute to the frontend development of their new Project Management, Time Tracker, Quote, and Invoice web and mobile apps. My role involved creating mockups from scratch to validate designs with decision-makers, as well as working hands-on with the frontend team to implement the designs, ensuring a pixel-perfect implementation.",
-    tools: ["react", "typescript", "graphql", "material-ui", "tailwind", "playwright", "figma"],
+    tools: ["claude", "react", "typescript", "graphql", "material-ui", "tailwind", "playwright", "figma"],
     url: "https://proworkflow.com/",
     color: "#FF5733",
     mainImg: "/images/projects/proworkflow-main.png",

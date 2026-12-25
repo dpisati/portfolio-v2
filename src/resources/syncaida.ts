@@ -1,79 +1,90 @@
 import type { Project } from "./projects";
 
 const folder = "/images/projects/before-after/syncaida";
+// August baseline and December develop, except the Outlook-style inbox
+// captured from feature/email-epic. All screens use sample data.
 const screens = [
-  { id: "roles", description: "Role editor and workspace permissions" },
-  { id: "week", description: "Weekly schedule" },
-  { id: "calendar", description: "Monthly calendar and source filters" },
+  { id: "board", description: "Workboard table" },
+  { id: "email", description: "Email inbox and Outlook-style reading pane" },
+  { id: "inventory", description: "Inventory table" },
+  { id: "production", description: "Production orders table" },
+  { id: "week", description: "Weekly calendar" },
+  { id: "forms", description: "Form builder" },
+  { id: "builder", description: "Email campaign builder" },
 ];
 
-// Captured with sample data on 31 Aug and 25 Dec 2026 builds.
 export const syncaida = {
   slug: "syncaida",
   title: "Syncaida",
-  tagline: "Making permissions and schedules easier to read",
-  role: "Frontend Developer & UX Designer",
+  tagline: "UX design and frontend development with an AI-first workflow",
+  role: "UX Designer & Frontend Developer",
   timeframe: "Sep 2026 – Present",
   summary:
-    "I design and build interfaces for Syncaida. My work includes a permission grid for workspace admins and a calendar where teams can review and reschedule work without leaving the week view.",
-  coverImage: `${folder}/current-hover.webp`,
-  accentColor: "#185DF5",
-  url: "https://syncaida.com/",
-  technologies: ["react", "typescript", "tailwind"],
+    "I design Syncaida’s layouts, components and interactions. I supervise Claude and Codex as they write the frontend code, then review every screen and interaction before it ships.",
+  coverImage: "/images/projects/syncaida-now.webp",
+  fullBleedCover: true,
+  accentColor: "#101F33",
+  url: "https://syncaida.com/now",
+  technologies: ["claude", "codex", "react", "typescript", "tailwind"],
   designTools: [],
   company: {
     industry: "SaaS · Business Management Software",
     about:
-      "Syncaida brings projects, customer relationships, scheduling and business operations into one workspace. Each organisation controls which tools its team can access.",
+      "Syncaida brings email, scheduling, projects, inventory and production into one workspace. A team can turn a customer email into a task, schedule the work and track the resulting order.",
   },
   overview:
-    "Two everyday questions shaped my work on Syncaida. Can a project manager edit tasks without being able to delete them? Can a team member check a booking and move it without losing sight of the rest of the week? I worked on the React components behind both flows. The comparisons below use the same sample data in the August and December 2026 versions of the app.",
+    "At Syncaida, I use an AI-first workflow. Anthropic’s Claude and OpenAI’s Codex write all the frontend code for my work. I own the UX and the implementation, from deciding which actions belong on a screen to reviewing how the finished interface behaves.",
   objectives: [
-    "Help admins compare access across modules before saving a role.",
-    "Keep the surrounding schedule visible while people inspect or move an event.",
+    "Keep the information people need in view as they move between tasks, messages and orders.",
+    "Give similar actions a consistent place across tables, calendars and visual editors.",
   ],
   contributions: [
-    "Replaced a long list of individual permissions with a grid. Each row is a module, and each column shows one action: view, create, edit or delete.",
-    "Added bulk controls so admins can grant a set of permissions and then adjust individual exceptions.",
-    "Built calendar hover cards and worked on drag and resize interactions, including how to handle events that cannot be moved.",
+    "I design the layout, hierarchy and UI elements for each workflow, including how controls behave when content changes or space is tight.",
+    "I manage the AI harness, the instructions, tools and checks that guide each agent. I divide the implementation into tasks and coordinate changes to shared components.",
+    "I review every UI change in the running app, check the generated code and direct revisions until the interaction matches the design.",
   ],
   process: [
     {
-      title: "Check the existing rules",
+      title: "Start with the task",
       description:
-        "I wrote tests for permission combinations before changing the editor. They gave me a way to check that the new controls saved the same access rules.",
+        "In the inbox, opening a message used to cover the list. I wanted people to read a message and move straight to the next one, so I designed an Outlook-style reading pane alongside the list.",
     },
     {
-      title: "Build with shared components",
+      title: "Direct the implementation",
       description:
-        "I used the same checkbox component for individual permissions and group controls, then tested how the grid responded when only some permissions were selected.",
+        "I specify the layout and interaction rules. Claude and Codex handle repetitive, time-consuming implementation work such as connecting controls, updating related components and writing tests.",
+    },
+    {
+      title: "Review the result in context",
+      description:
+        "I check details that are easy to miss in a code review. Can I still see the selected message? Do long product names crowd out stock levels? Can I change a form field and see the result immediately?",
     },
   ],
   challenges: [
     {
-      challenge: "Some modules support only a subset of the actions in the grid.",
+      challenge: "Tables need to show different kinds of information without making people relearn the controls on each screen.",
       solution:
-        "I built each row from the available permissions. Bulk changes apply only to valid actions, so the editor cannot grant an unsupported permission.",
-    },
-    {
-      challenge: "A calendar can mix meetings and tasks with different editing rules.",
-      solution:
-        "I made the event preview show its source and timing, and limited drag and resize actions to items the user can change.",
+        "I kept search, filters and column controls in familiar positions while giving task status, stock levels and delivery dates different priorities in each table.",
     },
   ],
   outcomes: [
-    "Admins can compare access across modules in one table and review a role before saving it.",
-    "Team members can check an event’s source, date and duration directly on the weekly schedule.",
+    "The new inbox keeps the message list visible while a reader opens an email, creates a task or schedules a meeting.",
+    "The form and email builders put editing controls alongside the live design, so people can see the effect of a change as they make it.",
   ],
+  comparisonNote:
+    "These comparisons show the August and December 2026 versions of Syncaida with fictional data. The inbox shows a preview of the Outlook-style layout from my local development branch.",
   beforeAfter: screens.map(({ id, description }) => ({
     before: `${folder}/before-${id}.webp`,
     after: `${folder}/current-${id}.webp`,
     description,
   })),
-  gallery: screens.map(({ id, description }) => ({
-    src: `${folder}/current-${id}.webp`,
-    alt: `Syncaida — ${description}`,
-  })),
+  gallery: [
+    ...screens.map(({ id, description }) => ({
+      src: `${folder}/current-${id}.webp`,
+      alt: `Syncaida — ${description}`,
+    })),
+    { src: `${folder}/current-hover.webp`, alt: "Calendar event preview" },
+  ],
 } satisfies Project;
 
 export const syncaidaExperience = {

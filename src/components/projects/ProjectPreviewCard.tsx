@@ -26,7 +26,7 @@ export function ProjectPreviewCard({ project, priority }: ProjectPreviewCardProp
         objectFit="contain"
         alt={`${project.title} cover`}
         src={project.coverImage}
-        style={{ background: project.accentColor, padding: "20px" }}
+        style={{ background: project.accentColor, padding: project.fullBleedCover ? 0 : "20px" }}
       />
       <Column fillWidth gap="12" padding="24">
         <Row fillWidth gap="8" vertical="center" horizontal="between" wrap>
