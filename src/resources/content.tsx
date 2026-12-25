@@ -120,32 +120,32 @@ const home: Home = {
   },
   collaboration: {
     display: true,
-    title: "How I work with teams",
+    title: "Good ideas grow together",
     items: [
       {
         icon: "book",
-        title: "Learning from each other",
+        title: "I like to hear the other side",
         description: (
           <>
-            A quick sketch often starts my favourite conversations. Someone sees a detail I missed, and we have a better idea to try together.
+            When a teammate sees things differently, I like to ask what led them there. Often, they’ve noticed something I missed, and it changes how I see the problem.
           </>
         ),
       },
       {
         icon: "document",
-        title: "Happy to lend a hand",
+        title: "A first draft is an invitation",
         description: (
           <>
-            I like to share early drafts and jump in when a teammate needs a hand, whether we’re testing a prototype or sketching an idea for a presentation.
+            I share work early and ask what feels right and what feels awkward. I’m happy to rethink my first idea, especially when we can sketch a better one together.
           </>
         ),
       },
       {
         icon: "person",
-        title: "Making room for other perspectives",
+        title: "Sharing what we know",
         description: (
           <>
-            When we see things differently, I try to understand what matters to the other person first. Sometimes that changes the question we’re trying to answer.
+            If I’ve figured something out, I’m always happy to walk someone through it. I love when we sit down to solve one thing and both come away having learned something.
           </>
         ),
       },
