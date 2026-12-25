@@ -157,3 +157,45 @@
   .aboutLink svg { transition: translate .22s ease; }
   .aboutLink:is(:hover, :focus-visible) svg { translate: 3px; }
 }
+
+.scrollCue {
+  position: absolute;
+  top: calc(100% + 1.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--brand-on-background-medium);
+  background: var(--brand-alpha-weak);
+  border: 1px solid var(--brand-alpha-medium);
+  border-radius: 50%;
+
+  &:is(:hover, :focus-visible) {
+    color: var(--brand-on-background-strong);
+    background: var(--brand-alpha-medium);
+    box-shadow: 0 0 24px #45d7ea30;
+  }
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background .2s, box-shadow .2s;
+    svg { animation: pointDown 2.2s ease-in-out infinite; }
+  }
+  @media (max-width: 760px) { top: 100%; }
+}
+@keyframes pointDown {
+  0%, 60%, 100% { transform: translateY(-2px); }
+  30% { transform: translateY(3px); }
+}
+
+@media (max-width: 768px) and (max-height: 820px), (min-width: 769px) and (max-height: 740px) {
+  .heroActions {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .scrollCue { position: static; transform: none; }
+}
+
+.intro > :first-child { position: static; }

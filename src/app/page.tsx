@@ -72,23 +72,33 @@ export default function Home() {
             <Text onBackground="neutral-weak" variant="body-default-l">
               {home.quickPitch}
             </Text>
-            <Button
-              id="about"
-              data-border="rounded"
-              href={about.path}
-              variant="secondary"
-              size="m"
-              className={sceneStyles.aboutLink}
-              suffixIcon="arrowRight"
-            >
-              A little about me
-            </Button>
+            <div className={sceneStyles.heroActions}>
+              <Button
+                id="about"
+                data-border="rounded"
+                href={about.path}
+                variant="secondary"
+                size="m"
+                className={sceneStyles.aboutLink}
+                suffixIcon="arrowRight"
+              >
+                A little about me
+              </Button>
+              {home.philosophy?.display && (
+                <a href="#how-i-think" className={sceneStyles.scrollCue} aria-label="Scroll to How I think">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 4v15m-6-6 6 6 6-6" />
+                  </svg>
+                </a>
+              )}
+            </div>
           </Column>
           <DanielScene scene="hero" />
         </div>
       </Column>
       {home.philosophy?.display && (
-        <Column fillWidth gap="48" marginBottom="80">
+        <Column id="how-i-think" fillWidth gap="48" marginBottom="80">
           <Row fillWidth paddingRight="128">
             <Line maxWidth={48} />
           </Row>
