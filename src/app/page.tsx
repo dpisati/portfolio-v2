@@ -1,3 +1,4 @@
+import { ScrollCue } from "@/components/ScrollCue";
 import { ToolSketch } from "@/components/ToolSketch";
 import { ToolTags } from "@/components/projects/ToolTags";
 import { DanielScene } from "@/components/DanielScene";
@@ -85,12 +86,7 @@ export default function Home() {
                 A little about me
               </Button>
               {home.philosophy?.display && (
-                <a href="#how-i-think" className={sceneStyles.scrollCue} aria-label="Scroll to How I think">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 4v15m-6-6 6 6 6-6" />
-                  </svg>
-                </a>
+                <ScrollCue />
               )}
             </div>
           </Column>
@@ -98,7 +94,7 @@ export default function Home() {
         </div>
       </Column>
       {home.philosophy?.display && (
-        <Column id="how-i-think" fillWidth gap="48" marginBottom="80">
+        <Column id="how-i-think" tabIndex={-1} fillWidth gap="48" marginBottom="80">
           <Row fillWidth paddingRight="128">
             <Line maxWidth={48} />
           </Row>
