@@ -510,7 +510,7 @@ export const projects: Project[] = [
         "I wondered if an old phone tucked away in a drawer could double as a home security camera. My two Scottish Terriers gave me a good reason to try. I wanted to see how they were doing while I was out and know if they’d been barking before I checked in.",
     },
     overview:
-      "I prop up the old phone at home, plug it in and leave PawWatch open. From another device, I join the same private room to see and hear what’s happening at home. A small Node.js server helps the devices connect through WebRTC and keeps a timeline of likely barks.",
+      "I prop up the old phone at home, plug it in and leave PawWatch open. From another device, I join the same private room to see and hear what’s happening at home. If I join later, I can still see what happened while I was away.",
     objectives: [
       "Let me get back to the last room without typing the code every time.",
       "Keep the video in view while I listen in or check the history.",
@@ -520,6 +520,24 @@ export const projects: Project[] = [
       "I designed the camera setup and the full-screen viewer, then built both sides of the connection.",
       "I added automatic reconnection and adjustable bark detection so I could try different settings at home.",
       "I made the app installable so I can open it from my home screen.",
+    ],
+    process: [
+      {
+        title: "Connecting two phones",
+        description: "I built the interface in React and JavaScript, with Tailwind CSS for the layout. The camera phone asks for access to its camera and microphone. A Node.js server running Express uses Socket.IO to help the two browsers find each other, then WebRTC carries live video and audio between them.",
+      },
+      {
+        title: "Listening for barks",
+        description: "I wanted to know whether my dogs were barking, not just whether the room was noisy. An AudioWorklet collects short samples on the camera phone. A Web Worker runs Google’s YAMNet model through MediaPipe to score likely barks and yips. I can fine-tune both the microphone threshold and the minimum score from the viewer.",
+      },
+      {
+        title: "Catching up later",
+        description: "I group nearby detections into episodes. The server saves the time, duration and peak level for each one. That lets me look back at the afternoon without keeping a recording of my living room.",
+      },
+      {
+        title: "Seeing a little more at dusk",
+        description: "I use the Canvas API to sample the light in each frame and brighten the shadows before sending the video. A lamp in one corner has less influence on the rest of the picture. The camera still needs some light to work with.",
+      },
     ],
     outcomes: [
       "This is the part of software development I enjoy in my spare time. A small frustration at home gives me something to build, try with my dogs and keep improving.",
@@ -549,6 +567,12 @@ export const projects: Project[] = [
         alt: "Full-screen viewer with floating listening and camera controls",
         aspectRatio: "390 / 844",
         caption: "I can listen in, open the activity log or start a quiet music loop on the phone at home. The controls float over the video.",
+      },
+      {
+        src: "/images/projects/pawwatch/pawnight.webp",
+        alt: "Simulated camera feed with the moon button active and shadow detail enhanced in grayscale",
+        aspectRatio: "390 / 844",
+        caption: "As the room gets darker, I can tap the moon to bring out details in the shadows. Tapping again brings back the original colour feed.",
       },
       {
         src: "/images/projects/pawwatch/pawsettings.webp",

@@ -210,7 +210,7 @@ export default async function ProjectCaseStudy({
 
       {/* Process */}
       {project.process && project.process.length > 0 && (
-        <Section title="How we worked">
+        <Section title={project.personal ? "How I built it" : "How we worked"}>
           <Column gap="24">
             {project.process.map((step, i) => (
               <Row key={i} gap="16" vertical="start">
