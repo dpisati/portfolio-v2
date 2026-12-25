@@ -4,6 +4,7 @@ const folder = "/images/projects/before-after/syncaida";
 // August baseline and December develop, except the Outlook-style inbox
 // captured from feature/email-epic. All screens use sample data.
 const screens = [
+  { id: "nav", description: "Sidebar navigation" },
   { id: "board", description: "Workboard table" },
   { id: "email", description: "Email inbox and Outlook-style reading pane" },
   { id: "inventory", description: "Inventory table" },
@@ -40,6 +41,7 @@ export const syncaida = {
     "Give similar actions a consistent place across tables, calendars and visual editors.",
   ],
   contributions: [
+    "I redesigned the sidebar to put search beside the everyday tools, bring settings into view and let people organise modules around their work.",
     "I design the layout, hierarchy and UI elements for each workflow, including how controls behave when content changes or space is tight.",
     "I manage the AI harness, the instructions, tools and checks that guide each agent. I divide the implementation into tasks and coordinate changes to shared components.",
     "I review every UI change in the running app, check the generated code and direct revisions until the interaction matches the design.",
@@ -78,9 +80,26 @@ export const syncaida = {
     before: `${folder}/before-${id}.webp`,
     after: `${folder}/current-${id}.webp`,
     description,
+    ...(id === "nav" && { sidebarDetail: true }),
   })),
   gallery: [
-    ...screens.map(({ id, description }) => ({
+    {
+      src: "/images/projects/syncaida/conversations.webp",
+      alt: "Syncaida Now — Turn conversations into the next step",
+    },
+    {
+      src: "/images/projects/syncaida/tools.webp",
+      alt: "Your tools. Working together. Syncaida integrations",
+    },
+    {
+      src: "/images/projects/syncaida/liquid.webp",
+      alt: "Connected equipment — Liquid level monitoring",
+    },
+    {
+      src: "/images/projects/syncaida/pricing.webp",
+      alt: "Syncaida pricing calculator",
+    },
+    ...screens.filter(({ id }) => id !== "nav").map(({ id, description }) => ({
       src: `${folder}/current-${id}.webp`,
       alt: `Syncaida — ${description}`,
     })),

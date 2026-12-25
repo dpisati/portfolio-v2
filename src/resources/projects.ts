@@ -14,6 +14,7 @@ export interface ProjectImage {
 }
 
 export interface BeforeAfter {
+  sidebarDetail?: boolean;
   before: string;
   after: string;
   description: string;

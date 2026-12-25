@@ -308,6 +308,16 @@ export default async function ProjectCaseStudy({
                   before={{ src: ba.before, alt: `${ba.description} before`, label: "Before" }}
                   after={{ src: ba.after, alt: `${ba.description} after`, label: "After" }}
                 />
+                {ba.sidebarDetail && (
+                  <div className={styles.sidebarDetail}>
+                    {[["Before", ba.before], ["After", ba.after]].map(([label, src]) => (
+                      <figure key={label}>
+                        <figcaption>{label}</figcaption>
+                        <img src={src} alt={`Sidebar navigation ${label.toLowerCase()}`} />
+                      </figure>
+                    ))}
+                  </div>
+                )}
               </Column>
             ))}
           </Column>

@@ -236,7 +236,7 @@ export default async function Project({
                       }}
                       aspectRatio="16 / 9"
                       frame
-                      initial={50}
+                      initial={0.5}
                       hover
                     />
                   </Column>
