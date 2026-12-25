@@ -557,7 +557,18 @@ function updateDefaults(draft, region) {
   const latest = base[region];
   if (draft.revision === latest.revision) return;
   const legacy = !draft.revision;
-  if (legacy && draft.summary === base.previous[region]) draft.summary = latest.summary;
+  const previous = base.previous.revision3;
+  if (
+    (legacy && draft.summary === base.previous[region]) ||
+    draft.summary === previous.summaries[region]
+  ) {
+    draft.summary = latest.summary;
+  }
+  for (const skill of draft.skills) {
+    const before = previous.skills.find((s) => s.heading === skill.heading);
+    const updated = latest.skills.find((s) => s.heading === skill.heading);
+    if (before && updated && skill.items === before.items) skill.items = updated.items;
+  }
   if (legacy && region === "au") {
     const location = draft.contact.find((row) => row.icon === "pin");
     if (location?.value === base.previous.location) {
@@ -569,7 +580,9 @@ function updateDefaults(draft, region) {
     const updated = latest.jobs.find((row) => row.company === job.company);
     if (
       updated &&
-      ((legacy && job.points === original) || job.points === base.previous.revision2[job.company])
+      ((legacy && job.points === original) ||
+        (draft.revision !== 3 && job.points === base.previous.revision2[job.company]) ||
+        job.points === previous.points[job.company])
     ) {
       job.points = updated.points;
     }
