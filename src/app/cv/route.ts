@@ -63,31 +63,52 @@ async function wrapDocumentKey(secret: string, documentKey: string) {
   };
 }
 
+// Limit repeated failures per Vercel client within each running instance.
+const failures = new Map<string, { attempts: number; until: number }>();
+const retryWindow = 60_000;
+
 export async function POST(request: Request) {
-  const access = process.env.CV_ACCESS_KEY?.trim();
-  const encryption = process.env.CV_ENCRYPTION_KEY?.trim();
-  const configured = access !== undefined || encryption !== undefined;
-  const verifier = Buffer.from(sealed.verifier, "hex");
-  const documentKey = encryption ?? access;
+  const password = process.env.CV_ACCESS_KEY?.trim();
+  const documentKey = process.env.CV_ENCRYPTION_KEY?.trim().toLowerCase();
   if (
-    configured &&
-    (!access ||
-      access.length < 20 ||
-      !documentKey ||
-      !/^[a-f0-9]{64}$/.test(documentKey) ||
-      !timingSafeEqual(loginHash(documentKey), verifier))
+    !password ||
+    !documentKey ||
+    password.toLowerCase() === documentKey ||
+    !/^[a-f0-9]{64}$/.test(documentKey) ||
+    !timingSafeEqual(loginHash(documentKey), Buffer.from(sealed.verifier, "hex"))
   ) {
     return new Response(null, { status: 503, headers });
+  }
+
+  const client = process.env.VERCEL ? request.headers.get("x-vercel-forwarded-for") : null;
+  const now = Date.now();
+  const last = client ? failures.get(client) : undefined;
+  const active = last && last.until > now ? last : undefined;
+  if (active && active.attempts >= 8) {
+    return new Response(null, {
+      status: 429,
+      headers: { ...headers, "Retry-After": String(Math.ceil((active.until - now) / 1000)) },
+    });
   }
   const match = /^Bearer ([0-9a-f]{64})$/.exec(request.headers.get("authorization") ?? "");
   const tokenHash = createHash("sha256")
     .update(match?.[1] ?? "")
     .digest();
-  if (!match || !timingSafeEqual(tokenHash, access ? loginHash(access) : verifier)) {
+  if (!match || !timingSafeEqual(tokenHash, loginHash(password))) {
+    if (client && match) {
+      if (failures.size >= 4096) {
+        for (const [ip, entry] of failures) if (entry.until <= now) failures.delete(ip);
+      }
+      if (active || failures.size < 4096)
+        failures.set(client, {
+          attempts: (active?.attempts ?? 0) + 1,
+          until: active?.until ?? now + retryWindow,
+        });
+    }
     return new Response(null, { status: 401, headers });
   }
+  if (client) failures.delete(client);
   const { iv, body, tag } = sealed;
-  const envelope =
-    access && encryption && access !== encryption ? await wrapDocumentKey(access, encryption) : {};
+  const envelope = await wrapDocumentKey(password, documentKey);
   return Response.json({ iv, body, tag, ...envelope }, { headers });
 }

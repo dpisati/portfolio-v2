@@ -37,12 +37,12 @@ nav a{margin-right:12px}nav div{display:flex;gap:3px}
 }
 @media print{body{background:white;min-height:0}nav,#status,#editor,#gate{display:none!important}#layout{display:block;padding:0}#paper{box-shadow:none}}
 </style>
-<script src="/cv-editor.js" defer></script></head>
+<script src="/cv-editor.js?v=password-1" defer></script></head>
 <body>
-<div id="gate"><form id="login">
+<div id="gate"><form id="login" method="post">
 <a href="/">← Daniel Pisati</a>
 <h1>Private CV</h1><p>Sign in to view, edit or print your CV.</p>
-<label>Access key<input id="key" type="password" required autocomplete="current-password" spellcheck="false"></label>
+<label>Password<input id="key" name="password" type="password" required autocomplete="current-password" spellcheck="false"></label>
 <button class="primary">Sign in →</button><output id="error" role="alert"></output>
 <noscript>Enable JavaScript to unlock this document.</noscript></form></div>
 <main id="desk" hidden>
