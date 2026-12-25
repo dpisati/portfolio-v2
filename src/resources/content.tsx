@@ -112,9 +112,9 @@ const home: Home = {
   toolkit: {
     display: true,
     title: "What I work with",
-    description: "Take a small detail like a filter on a busy table. Here’s how I’d take it from a rough idea to something a teammate can try.",
+    description: "A filter on a busy table looks simple. Here’s how I take it from a sketch to a tested React component.",
     categories: [
-      { title: "Design & prototyping", description: "I sketch a few ways to show active filters and ask a teammate which one feels easiest to clear.", items: ["figma", "affinity", "canva", "photoshop", "autocad", "inventor", "microvellum"] },
+      { title: "Design & prototyping", description: "I compare layouts in Figma and choose one that makes it easy to see which filters are active and clear them individually.", items: ["figma", "affinity", "canva", "photoshop", "autocad", "inventor", "microvellum"] },
       { title: "Frontend", description: "I build a reusable filter in React and try it with long labels, a small screen and just a keyboard.", items: ["react", "nextjs", "typescript", "javascript", "tailwind", "css-modules"] },
       { title: "Development & testing", description: "I ask Claude and Codex to help with repetitive code, then review the changes and use Playwright to check the flow.", items: ["claude", "codex", "graphql", "playwright", "docker"] },
     ],
@@ -125,19 +125,19 @@ const home: Home = {
     items: [
       {
         icon: "book",
-        title: "I like to hear the other side",
+        title: "Understanding another perspective",
         description: (
           <>
-            When a teammate sees things differently, I like to ask what led them there. Often, they’ve noticed something I missed, and it changes how I see the problem.
+            When a teammate suggests a different approach, I want to understand why. Talking through a real example often helps us see where each idea works best.
           </>
         ),
       },
       {
         icon: "document",
-        title: "A first draft is an invitation",
+        title: "A clear point of view",
         description: (
           <>
-            I share work early and ask what feels right and what feels awkward. I’m happy to rethink my first idea, especially when we can sketch a better one together.
+            I come to the team with a recommendation and explain the trade-offs. If someone sees a better way, I’m happy to change course and carry the idea through to release.
           </>
         ),
       },
@@ -169,12 +169,12 @@ const home: Home = {
     title: "From a sketch to a working screen",
     lead: (
       <>
-        I learn the most when <span className="mindset-highlight">someone tries the first prototype.</span>
+        I’m comfortable taking a feature <span className="mindset-highlight">from a rough brief to release.</span>
       </>
     ),
     paragraphs: [
       <div key="single">
-        A pause before tapping a button can tell me more than another hour in Figma. I like to ask what felt unclear, try a small change in React and see if it helps.
+        Years of working in both design and frontend development have taught me when to sketch a flow in Figma and when to go straight to React. I make those calls independently and see the work through to testing and delivery.
       </div>,
     ],
     concepts: ["Component composition", "States", "Variants", "Responsiveness", "Accessibility"],
