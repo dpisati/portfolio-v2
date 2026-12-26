@@ -3,6 +3,7 @@ import { ToolSketch } from "@/components/ToolSketch";
 import { ToolTags } from "@/components/projects/ToolTags";
 import { DanielScene } from "@/components/DanielScene";
 import sceneStyles from "@/components/DanielScene.module.scss";
+import styles from "./Home.module.scss";
 import { CursorGlow } from "@/components/CursorGlow";
 import { ProjectPreviewCard } from "@/components";
 import { ContactForm } from "@/components/ContactForm";
@@ -98,13 +99,13 @@ export default function Home() {
           <Row fillWidth paddingRight="128">
             <Line maxWidth={48} />
           </Row>
-          <Column fillWidth horizontal="center" gap="48" paddingTop="48">
+          <Column className={styles.section} fillWidth horizontal="center" gap="48" paddingTop="48">
             <RevealFx fillWidth horizontal="center">
               <Heading as="h2" variant="display-strong-xs" wrap="balance">
                 {home.philosophy.title}
               </Heading>
             </RevealFx>
-            <Row fillWidth gap="20" wrap paddingTop="48" s={{ direction: "column" }}>
+            <Row className={styles.body} fillWidth gap="20" wrap paddingTop="48" s={{ direction: "column" }}>
               {home.philosophy.items.map((item, index) => (
                 <RevealFx
                   key={item.title}
@@ -144,7 +145,7 @@ export default function Home() {
         <div data-accent="cyan" style={{ display: "contents" }}>
           {/* Scope this section's accent tokens to cyan (global accent is red). */}
           <Column fillWidth gap="48" marginBottom="80">
-            <Column fillWidth gap="56" paddingTop="0">
+            <Column className={styles.section} fillWidth gap="56" paddingTop="0">
               <RevealFx fillWidth>
                 <Column gap="16" maxWidth="s">
                   <Text
@@ -211,8 +212,8 @@ export default function Home() {
         </div>
       )}
       {home.selectedWork?.display && (
-        <Column fillWidth gap="48" marginBottom="80">
-          <Column fillWidth horizontal="center" gap="24">
+        <Column className={styles.section} fillWidth gap="48" marginBottom="80">
+          <Column className={styles.heading} fillWidth horizontal="center" gap="24">
             <RevealFx fillWidth horizontal="center">
               <Heading as="h2" variant="display-strong-xs" wrap="balance" align="center">
                 {home.selectedWork.title}
@@ -230,7 +231,7 @@ export default function Home() {
               </Text>
             </RevealFx>
           </Column>
-          <Grid fillWidth columns="2" s={{ columns: 1 }} gap="32" paddingTop="24">
+          <Grid className={styles.body} fillWidth columns="2" s={{ columns: 1 }} gap="32" paddingTop="24">
             {featuredProjects.map((project, index) => (
               <RevealFx key={project.slug} translateY="16" delay={0.1 * (index + 1)} fillWidth>
                 <ProjectPreviewCard project={project} />
@@ -260,7 +261,7 @@ export default function Home() {
       )}
       {home.collaboration?.display && (
         <Column fillWidth gap="48" marginBottom="80">
-          <Column fillWidth horizontal="center" gap="48">
+          <Column className={styles.section} fillWidth horizontal="center" gap="48">
             <RevealFx fillWidth horizontal="center">
               <Heading as="h2" variant="display-strong-xs" wrap="balance">
                 {home.collaboration.title}
@@ -290,13 +291,13 @@ export default function Home() {
 
       {home.toolkit?.display && (
         <Column fillWidth gap="48" marginBottom="0">
-          <Column fillWidth horizontal="center" gap="48">
+          <Column className={styles.section} fillWidth horizontal="center" gap="48">
             <RevealFx fillWidth horizontal="center">
               <Heading as="h2" variant="display-strong-xs" wrap="balance">
                 {home.toolkit.title}
               </Heading>
             </RevealFx>
-            <Text align="center" variant="body-default-m" onBackground="neutral-weak" style={{maxWidth: "38rem", marginTop: "-1.5rem"}}>
+            <Text align="center" variant="body-default-m" onBackground="neutral-weak" className={styles.toolkitDescription}>
               {home.toolkit.description}
             </Text>
             <Row fillWidth gap="20" wrap s={{ direction: "column" }}>

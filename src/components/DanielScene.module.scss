@@ -112,8 +112,8 @@
     &:active { scale: 1.1; }
   }
 }
-@keyframes hoverTool { 50% { transform: translateY(-7%) rotate(3deg); } }
-@keyframes float { 50% { transform: translateY(-14%) rotate(6deg); } }
+@keyframes hoverTool { 50% { transform: translateY(var(--tool-lift, -7%)) rotate(3deg); } }
+@keyframes float { 50% { transform: translateY(var(--icon-lift, -14%)) rotate(6deg); } }
 @media (max-width: 768px) {
   .split { grid-template-columns: minmax(0,1fr); }
   .scene[data-scene=hero] .token:nth-of-type(4) {
@@ -122,7 +122,12 @@
   }
   .intro { row-gap: 3.5rem; padding-top: 1rem; text-align: center; }
   .intro > :first-child { align-items: center; }
-  .scene { max-width: 17rem; }
+  .scene {
+    max-width: 17rem;
+    --tool-lift: -16%;
+    --icon-lift: -23%;
+  }
+  .scene[data-scene=design] { margin-block: .5rem; }
   .scene[data-scene=contact] { max-width: 11rem; }
 }
 
@@ -182,7 +187,7 @@
     transition: background .2s, box-shadow .2s;
     svg { animation: pointDown 2.2s ease-in-out infinite; }
   }
-  @media (max-width: 760px) { top: 100%; }
+  @media (max-width: 768px) { display: none; }
 }
 @keyframes pointDown {
   0%, 60%, 100% { transform: translateY(-2px); }

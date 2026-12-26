@@ -1,0 +1,11 @@
+.toolkitDescription {
+  max-width: 38rem;
+  margin-top: -1.5rem;
+}
+
+@media (max-width: 768px) {
+  .section.section { row-gap: 1.5rem; }
+  .section > .heading { row-gap: .875rem; }
+  .section > .body { padding-top: 0; }
+  .section > .toolkitDescription { margin-top: -.5rem; }
+}
