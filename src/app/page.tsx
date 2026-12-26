@@ -1,3 +1,4 @@
+import { MobileCardFocus } from "@/components/projects/MobileCardFocus";
 import type { Metadata } from "next";
 import { ThinkingPath, ThinkingSketch } from "./ThinkingPath";
 import { RevealSequence } from "./EntryReveal";
@@ -64,8 +65,9 @@ export default function Home() {
   const featuredProjects = getProjects().slice(0, home.selectedWork?.count ?? 2);
 
   return (
-    <Column maxWidth="m" gap="128" paddingY="0" horizontal="center">
+    <Column className={styles.homeStack} maxWidth="m" gap="128" paddingY="0" horizontal="center">
       <RevealSequence />
+      <MobileCardFocus />
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -310,10 +312,10 @@ export default function Home() {
             <Text align="center" variant="body-default-l" onBackground="neutral-medium" data-reveal="" className={styles.toolkitDescription}>
               {home.toolkit.description}
             </Text>
-            <Row fillWidth gap="20" wrap s={{ direction: "column" }}>
+            <Row className={styles.toolGrid} fillWidth gap="20" wrap s={{ direction: "column" }}>
               {home.toolkit.categories.map((category, index) => (
                 <Flex data-reveal="" fillWidth
-                  key={category.title}
+                  key={category.title} data-mobile-card=""
                   flex={1}
                   style={{ minWidth: "min(100%, 265px)" }}
                 >

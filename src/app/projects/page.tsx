@@ -1,3 +1,4 @@
+import { MobileCardFocus } from "@/components/projects/MobileCardFocus";
 import { ProjectPreviewCard } from "@/components";
 import { about, baseURL, person, projects as projectsPage } from "@/resources";
 import { getProjects } from "@/resources/projects";
@@ -19,6 +20,7 @@ export default function Projects() {
 
   return (
     <Column maxWidth="l" paddingTop="24" horizontal="center">
+      <MobileCardFocus />
       <Schema
         as="webPage"
         baseURL={baseURL}

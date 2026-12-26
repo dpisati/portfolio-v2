@@ -123,14 +123,22 @@ a:focus-visible .card .overlay { @include showAction; }
       }
     }
   }
-  .card .touchLink { display: none; }
+
 }
 
 @media (max-width: 768px) and (hover: none) and (prefers-reduced-motion: no-preference) {
-  .overlay[data-preview] {
+  .card[data-active-card] {
+    border-color: var(--brand-alpha-strong);
+    box-shadow: 0 12px 32px -18px rgb(28 181 218 / 55%);
+  }
+  .card[data-active-card] .overlay[data-preview="true"] {
     animation: previewAction 2.4s ease-in-out;
     > span { translate: none; }
   }
+}
+
+@media (hover: none) and (prefers-reduced-motion: reduce), (hover: none) and (min-width: 769px) {
+  .overlay { @include showAction; background: transparent; }
 }
 
 @keyframes previewAction {

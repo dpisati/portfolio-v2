@@ -1,3 +1,4 @@
+import { MobileCardFocus } from "@/components/projects/MobileCardFocus";
 import { SkillTip } from "@/components/about/SkillTip";
 import { FiGitBranch, FiSliders, FiCheckSquare } from "react-icons/fi";
 import Image from "next/image";
@@ -120,6 +121,7 @@ export default function About() {
   return (
     <Column maxWidth="m">
       <RevealSequence />
+      <MobileCardFocus />
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -285,7 +287,7 @@ export default function About() {
                         <span>{experience.timeframe.match(/\d{4}/)?.[0]}</span>
                       </span>
                       <p className={styles.milestone}>{experience.milestone}</p>
-                      <Column fillWidth className={styles.experience}>
+                      <Column fillWidth className={styles.experience} data-mobile-card={projectHref ? "" : undefined}>
                         <div className={styles.employer}>
                           <Text data-reveal="" id={experience.company} variant="heading-strong-l">
                             {experience.company}

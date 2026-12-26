@@ -56,7 +56,7 @@ function pulseCard(svg: SVGSVGElement, card: HTMLElement, index: number) {
   ], { duration: 520, easing: "ease-out" });
 
   const bounds = card.parentElement!.parentElement!.getBoundingClientRect();
-  const canvas = svg.getBoundingClientRect();
+  const canvas = svg.parentElement!.getBoundingClientRect();
   const left = bounds.left - canvas.left;
   const top = bounds.top - canvas.top;
   const {width: w, height: h} = bounds;
@@ -245,6 +245,55 @@ function animateInk(svg: SVGSVGElement, paths: string[], route: string) {
   };
 }
 
+function previewSteps(svg: SVGSVGElement) {
+  const mobile = matchMedia("(max-width: 900px) and (hover: none) and (prefers-reduced-motion: no-preference)");
+  const cards = svg.parentElement!.querySelectorAll<HTMLElement>(".thinking-card");
+  let index = 0;
+  let timer: ReturnType<typeof setTimeout>;
+  let nextTime = 0;
+  let animations: Animation[] = [];
+  const observer = new IntersectionObserver(([entry]) => {
+    clearTimeout(timer);
+    if (!mobile.matches || entry.intersectionRatio < .4) return;
+    timer = setTimeout(() => {
+      const card = cards[index];
+      const plane = card.parentElement!;
+      const icon = card.querySelector(".thinking-icon")!;
+      const timing = { duration: 900, easing: "ease-in-out" };
+      animations = [
+        pulseCard(svg, card, index),
+        plane.animate([
+          { transform: "none" },
+          { transform: "perspective(760px) translateY(-4px) rotateX(5deg) rotateY(-4deg)" },
+          { transform: "none" },
+        ], timing),
+        icon.animate([{ transform: "none" }, { transform: "rotate(-5deg) scale(1.1)" }, { transform: "none" }], timing),
+      ];
+      observer.disconnect();
+      nextTime = performance.now() + 1250;
+      index++;
+      if (cards[index]) observer.observe(cards[index]);
+    }, Math.max(450, nextTime - performance.now()));
+  }, { threshold: .4, rootMargin: "0px 0px -88px" });
+
+  function stop() {
+    observer.disconnect();
+    clearTimeout(timer);
+    animations.forEach(animation => animation.cancel());
+    svg.parentElement?.querySelectorAll("[data-sparks]").forEach(layer => layer.replaceChildren());
+  }
+  function sync() {
+    stop();
+    if (mobile.matches && cards[index]) observer.observe(cards[index]);
+  }
+  sync();
+  mobile.addEventListener("change", sync);
+  return () => {
+    stop();
+    mobile.removeEventListener("change", sync);
+  };
+}
+
 export function ThinkingPath() {
   const ref = useRef<SVGSVGElement>(null);
   const [{ paths, route }, setGeometry] = useState<{ paths: string[]; route: string }>({ paths: [], route: "" });
@@ -259,7 +308,9 @@ export function ThinkingPath() {
   }, []);
 
   useEffect(() => {
-    if (ref.current && paths.length) return animateInk(ref.current, paths, route);
+    if (!ref.current) return;
+    if (paths.length) return animateInk(ref.current, paths, route);
+    if ("IntersectionObserver" in window) return previewSteps(ref.current);
   }, [paths, route]);
 
   return (

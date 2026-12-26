@@ -1,4 +1,3 @@
-import { CaseStudyHint } from "./CaseStudyHint";
 import { CursorGlow } from "@/components/CursorGlow";
 import Image from "next/image";
 import styles from "./ProjectPreviewCard.module.scss";
@@ -45,6 +44,7 @@ export function ProjectPreviewCard({ project, priority, featured }: ProjectPrevi
   );
   return (
     <Card
+      data-mobile-card=""
       href={`/projects/${project.slug}`}
       fillWidth
       direction="column"
@@ -58,7 +58,9 @@ export function ProjectPreviewCard({ project, priority, featured }: ProjectPrevi
       <CursorGlow />
       <div className={styles.cover}>
         {cover}
-        <CaseStudyHint featured={featured} />
+        <div data-case-hint="" className={styles.overlay}>
+          <span>Read case study <span aria-hidden="true">→</span></span>
+        </div>
       </div>
       <Column fillWidth gap="12" padding="24" className={featured ? styles.featuredBody : undefined}>
         <Row fillWidth gap="8" vertical="center" horizontal="between" wrap>
@@ -87,14 +89,6 @@ export function ProjectPreviewCard({ project, priority, featured }: ProjectPrevi
             <ToolTags tools={[...project.technologies, ...project.designTools]} size="s" />
           </Row>
         )}
-        <Row paddingTop="4" gap="8" vertical="center" className={styles.touchLink}>
-          <Text variant="label-strong-s" onBackground="brand-medium">
-            Read case study
-          </Text>
-          <Text variant="label-strong-s" onBackground="brand-medium">
-            →
-          </Text>
-        </Row>
       </Column>
     </Card>
   );

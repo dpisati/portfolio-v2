@@ -521,19 +521,12 @@ export const projects: Project[] = [
       "Shared layouts keep the details in familiar places.",
       "The search and comparison views draw from the same vehicle data.",
     ],
-    galleryIntro: "These images from Motorly’s 2022 website show the mobile sign-in screen and how the team introduced car scanning.",
+    galleryIntro: "Motorly’s 2022 website featured this preview of the mobile sign-in screen.",
     gallery: [
       {
         src: "/images/projects/motorly-login.webp",
         alt: "Motorly mobile sign-in screen on a phone",
         caption: "Mobile sign-in preview",
-        sourceUrl: "https://web.archive.org/web/20220122151916/https://www.motorly.co.nz/",
-        sourceLabel: "Motorly archive",
-      },
-      {
-        src: "/images/projects/motorly-scan.webp",
-        alt: "Motorly illustration of a person scanning a red car with a phone",
-        caption: "Car scanning illustration",
         sourceUrl: "https://web.archive.org/web/20220122151916/https://www.motorly.co.nz/",
         sourceLabel: "Motorly archive",
       },

@@ -87,6 +87,21 @@
 }
 
 @media (max-width: 768px) {
+  .homeStack.homeStack { row-gap: 4rem; }
+  .homeStack > :is(:global(#selected-work), :global(#how-i-think)) { margin-top: 4rem; }
+  .homeStack div:has(> div > :global(hr.section-divider)) {
+    margin-bottom: 0;
+    row-gap: 4rem;
+  }
+  .homeStack div:has(> :global(hr.section-divider)) {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .toolGrid.toolGrid { row-gap: 2rem; }
+  .toolGrid > [data-active-card] > div {
+    border-color: var(--brand-alpha-strong);
+    box-shadow: 0 12px 32px -18px rgb(28 181 218 / 55%);
+  }
   .profile.profile { row-gap: 2rem; }
   .profile span[data-paragraph] { display: block; margin-top: 1rem; }
   .section.section { row-gap: 2rem; }
@@ -157,12 +172,6 @@
     min-height: calc(100svh - 2 * 7.75rem);
   }
 }
-:global(body):has(.contactFrame) footer {
-  @media (max-width: 768px) {
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-}
-
 @media (min-width: 360px) and (max-width: 768px) {
   :global(body):has(.contactFrame) footer > div:first-child {
     flex-direction: row;
@@ -214,7 +223,9 @@
   }
 }
 @media (max-width: 900px) {
-  .thinkingPath, .launchArrow { display: none; }
+  .launchArrow { display: none; }
+  // Keep the gradient definitions available for the mobile sparks.
+  .thinkingPath { width: 0; height: 0; overflow: hidden; }
   .thinkingLoop {
     grid-template-columns: minmax(0, 1fr);
     max-width: 24rem;
