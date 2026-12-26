@@ -62,12 +62,66 @@
 
 @media (max-width: 768px) {
   .identity.identity { row-gap: .75rem; }
-  .bio.bio { line-height: 1.65; margin-bottom: 3rem; }
-  .bio span[data-paragraph] { display: block; margin-top: 1.25rem; }
-  .employer.employer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: .5rem;
-    margin-bottom: .75rem;
+  .bio.bio { line-height: 1.65; margin-bottom: 3rem; gap: 1.25rem; }
+
+}
+
+.bio > p { margin: 0; }
+
+.experience {
+  position: relative;
+  isolation: isolate;
+  text-align: left;
+}
+
+.employer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .375rem;
+  overflow-wrap: anywhere;
+}
+
+.caseLink {
+  flex: none;
+  color: var(--brand-on-background-medium);
+  text-decoration: none;
+
+  // Expand the native link to the whole entry, below the gallery controls.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -.85rem;
+    border: 1px solid transparent;
+    border-radius: 1rem;
+    z-index: 1;
+  }
+  > span {
+    display: inline-flex;
+    gap: .45rem;
+    align-items: center;
+    padding: .55rem .8rem;
+    font-size: .85rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border-radius: .65rem;
+    border: 1px solid var(--brand-alpha-medium);
+    background: var(--brand-alpha-weak);
+    white-space: nowrap;
+  }
+  &:hover, &:focus-visible {
+    &::after {
+      background: var(--neutral-alpha-weak);
+      border-color: var(--neutral-alpha-medium);
+    }
+    > span { background: var(--brand-alpha-medium); }
+  }
+  &:focus-visible::after { outline: 2px solid currentColor; }
+  @media (prefers-reduced-motion: no-preference) {
+    &::after, > span { transition: background-color .18s, border-color .18s; }
+  }
+  @media (max-width: 400px) {
+    > span { padding-inline: .5rem; font-size: .8rem; }
   }
 }

@@ -1,5 +1,6 @@
 import { FiGitBranch, FiSliders, FiCheckSquare } from "react-icons/fi";
 import Image from "next/image";
+import Link from "next/link";
 import SkillIcon from "@/components/SkillIcon";
 import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
@@ -18,7 +19,6 @@ import {
   Meta,
   Row,
   Schema,
-  SmartLink,
   Tag,
   Text,
 } from "@once-ui-system/core";
@@ -265,72 +265,74 @@ export default function About() {
 
           {about.intro.display && (
             <Column data-reveal="" className={styles.bio} textVariant="body-default-l" fillWidth gap="m" marginBottom="xl">
-              <span>{about.intro.description}</span>
+              {about.intro.description}
             </Column>
           )}
 
           {about.work.display && (
             <>
-              <Heading data-reveal="" as="h2" id={about.work.title} variant="display-strong-s" marginBottom="m">
+              <Heading data-reveal="" as="h2" id={about.work.title} variant="display-strong-s" marginBottom="32">
                 {about.work.title}
               </Heading>
               <Column fillWidth gap="40" marginBottom="48">
-                {about.work.experiences.map((experience, index) => (
-                  <Column
-                    key={`${experience.company}-${experience.role}-${index}`}
-                    fillWidth
-                    marginTop={index === 0 ? undefined : "48"}
-                  >
-                    <Column data-reveal="" fillWidth>
-                      <Row className={styles.employer} fillWidth horizontal="between" vertical="end">
-                        <Text id={experience.company} variant="heading-strong-l">
+                {about.work.experiences.map((experience, index) => {
+                  const projectHref = experience.slug && getProject(experience.slug)
+                    ? `/projects/${experience.slug}` : undefined;
+                  return (
+                    <Column
+                      key={`${experience.company}-${experience.role}-${index}`}
+                      fillWidth
+                      className={styles.experience}
+                      marginTop={index === 0 ? undefined : "48"}
+                    >
+                      <div className={styles.employer}>
+                        <Text data-reveal="" id={experience.company} variant="heading-strong-l">
                           {experience.company}
                         </Text>
-                        <Text variant="heading-default-xs" onBackground="neutral-weak">
+                        {projectHref && (
+                          <Link className={styles.caseLink} href={projectHref}
+                            aria-label={`View case study for ${experience.company}`}>
+                            <span data-reveal="">View case study <span aria-hidden="true">→</span></span>
+                          </Link>
+                        )}
+                      </div>
+                      <Column data-reveal="" fillWidth gap="4" marginBottom="16">
+                        <Text variant="body-default-s" onBackground="brand-weak">
+                          {experience.role}
+                        </Text>
+                        <Text variant="body-default-s" onBackground="neutral-weak">
                           {experience.timeframe}
                         </Text>
-                      </Row>
-                      <Text variant="body-default-s" onBackground="brand-weak" marginBottom="m">
-                        {experience.role}
-                      </Text>
-                      {experience.slug && getProject(experience.slug) && (
-                        <SmartLink
-                          href={`/projects/${experience.slug}`}
-                          suffixIcon="arrowRight"
-                          style={{ width: "fit-content", marginBottom: "var(--static-space-16)" }}
-                        >
-                          <Text variant="label-strong-s">View case study</Text>
-                        </SmartLink>
+                      </Column>
+                      <Column data-reveal="" as="div" gap="16">
+                        {experience.achievements.map(
+                          (achievement: React.ReactNode, index: number) => (
+                            <Text
+                              as="div"
+                              variant="body-default-m"
+                              key={`${experience.company}-${index}`}
+                            >
+                              {achievement}
+                            </Text>
+                          ),
+                        )}
+                      </Column>
+                      {experience.slug && (
+                        <ProjectScreens
+                          company={experience.company}
+                          images={screensFor(experience.slug)}
+                          caption={screenCaptions[experience.slug]}
+                          projectHref={projectHref}
+                        />
+                      )}
+                      {experience.tools && experience.tools.length > 0 && (
+                        <Row data-reveal="" wrap gap="8" paddingTop="16" paddingLeft="4">
+                          <ToolTags tools={experience.tools} size="l" />
+                        </Row>
                       )}
                     </Column>
-                    <Column data-reveal="" as="div" gap="16">
-                      {experience.achievements.map(
-                        (achievement: React.ReactNode, index: number) => (
-                          <Text
-                            as="div"
-                            variant="body-default-m"
-                            key={`${experience.company}-${index}`}
-                          >
-                            {achievement}
-                          </Text>
-                        ),
-                      )}
-                    </Column>
-                    {experience.slug && (
-                      <ProjectScreens
-                        company={experience.company}
-                        images={screensFor(experience.slug)}
-                        caption={screenCaptions[experience.slug]}
-                        projectHref={getProject(experience.slug) ? `/projects/${experience.slug}` : undefined}
-                      />
-                    )}
-                    {experience.tools && experience.tools.length > 0 && (
-                      <Row data-reveal="" wrap gap="8" paddingTop="16" paddingLeft="4">
-                        <ToolTags tools={experience.tools} size="l" />
-                      </Row>
-                    )}
-                  </Column>
-                ))}
+                  );
+                })}
               </Column>
             </>
           )}

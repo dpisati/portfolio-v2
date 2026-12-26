@@ -46,3 +46,82 @@
       linear-gradient(#657081, #444c59 40%, #151921 78%, #434955);
   }
 }
+
+.featuredBody {
+  flex: 1;
+  container-type: inline-size;
+}
+
+.featuredTools {
+  margin-top: auto;
+
+  @container (max-width: 22rem) {
+    // Override the tag’s inline flex display on compact cards.
+    > div > :nth-child(3) { display: none !important; }
+  }
+}
+
+.featuredCover {
+  position: relative;
+  width: 100%;
+  flex: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(5 12 24 / 46%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    background: var(--page-background);
+    color: var(--neutral-on-background-strong);
+    padding: .875rem 1.25rem;
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border-radius: 2rem;
+    box-shadow: 0 6px 22px #0003;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity .2s ease;
+    > span {
+      translate: 0 5px;
+      transition: translate .2s ease, background-color .16s ease, color .16s ease;
+      > span { transition: translate .16s ease; }
+    }
+  }
+}
+
+@mixin showAction {
+  opacity: 1;
+  > span { translate: none; }
+}
+
+a:focus-visible .featured .overlay { @include showAction; }
+
+@media (hover: hover) and (pointer: fine) {
+  .featured:hover .overlay {
+    @include showAction;
+    > span {
+      pointer-events: auto;
+      cursor: pointer;
+      &:hover {
+        background: #80e8e3;
+        color: #082529;
+        @media (prefers-reduced-motion: no-preference) {
+          > span { translate: 3px 0; }
+        }
+      }
+    }
+  }
+  .featured .touchLink { display: none; }
+}

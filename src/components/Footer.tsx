@@ -3,6 +3,7 @@ import { IconButton, Row, Text } from "@once-ui-system/core";
 import styles from "./Footer.module.scss";
 
 export const Footer = () => {
+  const linkedIn = social.find((item) => item.icon === "linkedin")?.link;
   const currentYear = Math.max(2027, new Date().getFullYear());
 
   return (
@@ -28,10 +29,10 @@ export const Footer = () => {
         }}
       >
         <Text variant="body-default-s" onBackground="neutral-strong">
-          <Text onBackground="neutral-weak">© {currentYear} /</Text>
-          <Text paddingX="4">{person.name}</Text>
-          <a href="/credits.html" style={{ color: "var(--neutral-on-background-weak)" }}>
-            Credits
+          <a href="/credits.html" title="Credits" className={styles.credit}>© {currentYear}</a>
+          {" / "}
+          <a href={linkedIn} target="_blank" rel="noopener noreferrer" className={styles.name}>
+            {person.name}
           </a>
         </Text>
         <Row gap="16">

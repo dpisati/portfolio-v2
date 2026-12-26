@@ -97,6 +97,7 @@ export interface Home extends BasePageConfig {
   quickPitch?: React.ReactNode;
   /** Core working principles, shown as a row of feature cards */
   philosophy?: {
+    description: React.ReactNode;
     display: boolean;
     title: string;
     items: Array<{
@@ -118,7 +119,7 @@ export interface Home extends BasePageConfig {
   };
   /** How the person works with teams */
   collaboration?: {
-    closing: string;
+    closing: React.ReactNode;
     display: boolean;
     title: string;
     items: Array<{

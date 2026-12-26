@@ -1,6 +1,7 @@
 import Image from "next/image";
 import contactAvatar from "../../public/images/daniel-contact.webp";
-import { FiMail, FiMessageCircle, FiHeart, FiUsers, FiMessageSquare } from "react-icons/fi";
+import { FiMail, FiMessageCircle, FiUsers } from "react-icons/fi";
+import { PiChatsCircleBold, PiPencilSimpleBold, PiLightbulbBold } from "react-icons/pi";
 import styles from "./DanielScene.module.scss";
 
 export function DanielScene({ scene }: { scene: "hero" | "design" | "contact" }) {
@@ -36,16 +37,16 @@ export function DanielScene({ scene }: { scene: "hero" | "design" | "contact" })
       ) : scene === "design" ? (
         <>
           <span className={styles.token}>
-            <FiMessageCircle />
+            <PiChatsCircleBold />
           </span>
           <span className={styles.token}>
-            <FiHeart />
+            <PiPencilSimpleBold />
           </span>
           <span className={styles.token}>
             <FiUsers />
           </span>
           <span className={styles.token}>
-            <FiMessageSquare />
+            <PiLightbulbBold />
           </span>
         </>
       ) : (

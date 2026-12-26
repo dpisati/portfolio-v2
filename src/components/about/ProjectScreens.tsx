@@ -51,15 +51,13 @@ export function ProjectScreens({ company, images, caption, projectHref }: Props)
           if (event.key === "ArrowLeft") move(-1);
         }}>
         <div className={s.panel}>
-          <div className={s.bar}>
-            <div className={s.title}>
-              <strong>{company}</strong>
-              {projectHref && (
-                <Link href={projectHref} onClick={() => dialog.current?.close()}>
-                  View project details <span aria-hidden="true">→</span>
-                </Link>
-              )}
-            </div>
+          <div className={s.bar + " " + s.title}>
+            <strong>{company}</strong>
+            {projectHref && (
+              <Link href={projectHref} onClick={() => dialog.current?.close()}>
+                View project details <span aria-hidden="true">→</span>
+              </Link>
+            )}
             <button type="button" aria-label="Close gallery" onClick={() => dialog.current?.close()}>
               <FiX />
             </button>

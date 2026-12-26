@@ -40,35 +40,23 @@ const protectedRoutes: ProtectedRoutesConfig = {
 // Import and set font for each variant
 import { Geist, Geist_Mono } from "next/font/google";
 
-const heading = Geist({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const body = Geist({
-  variable: "--font-body",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const label = Geist({
-  variable: "--font-label",
+const sans = Geist({
+  variable: "--portfolio-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
 const code = Geist_Mono({
   preload: false,
-  variable: "--font-code",
+  variable: "--portfolio-mono",
   subsets: ["latin"],
   display: "swap",
 });
 
 const fonts: FontsConfig = {
-  heading: heading,
-  body: body,
-  label: label,
+  heading: sans,
+  body: sans,
+  label: sans,
   code: code,
 };
 

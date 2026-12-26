@@ -1,8 +1,46 @@
 .section { scroll-margin-top: 6rem; }
 
+.mindsetBody {
+  display: grid;
+  gap: 1.5rem 4rem;
+  align-items: start;
+
+  > :nth-child(2), > :nth-child(3) { text-wrap: pretty; }
+
+  @media (min-width: 48rem) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+
+    .mindsetConcepts {
+      grid-area: 2 / 1;
+    }
+  }
+
+  margin-top: clamp(.375rem, .65vw, .5rem);
+  margin-bottom: clamp(.875rem, 2vw, 1.5rem);
+}
+
+.teamSection {
+  scroll-margin-top: 5.25rem;
+  row-gap: 1.25rem;
+
+  @media (min-width: 769px) {
+    > div [data-scene="design"] {
+      margin-block: 0;
+      max-width: clamp(18rem, 48svh, 24rem);
+    }
+  }
+}
+
+.teamItems {
+  // Keep the first item anchored beside the centred illustration as the gaps grow.
+  @media (min-width: 769px) {
+    margin-bottom: -1rem;
+  }
+}
+
 .teamClosing {
-  max-width: 46rem;
-  margin: 0;
+  max-width: 58rem;
+  margin: 3.5rem 0 0;
   padding: .5rem 0 .5rem clamp(1rem, 3vw, 1.5rem);
   border-inline-start: 3px solid var(--brand-solid-medium);
   color: var(--neutral-on-background-strong);
@@ -12,8 +50,39 @@
   text-wrap: pretty;
 }
 
+.toolRows {
+  display: grid;
+  gap: .5rem;
+  margin-top: auto;
+  container-type: inline-size;
+
+  @container (max-width: 19rem) {
+    [data-tool] { padding-inline: .3rem; gap: .3rem; }
+  }
+  @container (max-width: 16.5rem) {
+    [data-tool="canva"] { display: none; }
+    [data-tool] { font-size: .8125rem; }
+  }
+}
+
+.toolTitle {
+  width: 100%;
+  margin: 0;
+  &[data-stage="0"] { color: #6936ae; }
+  &[data-stage="1"] { color: #00658e; }
+  &[data-stage="2"] { color: #006950; }
+
+  :global([data-theme="dark"]) & {
+    &[data-stage="0"] { color: #c4a4ff; }
+    &[data-stage="1"] { color: #68d5ff; }
+    &[data-stage="2"] { color: #60e5c0; }
+  }
+}
+
 .toolkitDescription {
-  max-width: 38rem;
+  margin-bottom: -.75rem;
+  max-width: 42rem;
+  text-wrap: balance;
   margin-top: -1.5rem;
 }
 
@@ -21,9 +90,10 @@
   .profile.profile { row-gap: 2rem; }
   .profile span[data-paragraph] { display: block; margin-top: 1rem; }
   .section.section { row-gap: 2rem; }
+  .teamClosing { margin-top: 2rem; }
   .section > .heading { row-gap: 1.125rem; }
   .section > .body { padding-top: 0; }
-  .section > .toolkitDescription { margin-top: -.75rem; }
+  .section > .toolkitDescription { margin-top: -.75rem; margin-bottom: -.25rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -62,19 +132,123 @@
   to { translate: 0 0; }
 }
 
-.heading .highlights {
+.section .highlights {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.5;
-  max-width: 56rem;
+  max-width: 62rem;
   span { padding: 0 1rem; }
   span + span { border-left: 1px solid var(--neutral-alpha-medium); }
   @media (max-width: 680px) {
     grid-template-columns: 1fr;
     gap: .5rem;
-    font-size: .93rem;
+    font-size: 1rem;
     span { padding: 0; }
     span + span { border: 0; }
+  }
+}
+
+// Balance the space below the panel (including the footer) with the space above it.
+:global(.portfolio-content):has(.contactFrame) { padding-bottom: 0; }
+.contactFrame {
+  min-height: calc(100svh - 2 * 84px);
+  @media (max-width: 768px) {
+    min-height: calc(100svh - 2 * 7.75rem);
+  }
+}
+:global(body):has(.contactFrame) footer {
+  @media (max-width: 768px) {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@media (min-width: 360px) and (max-width: 768px) {
+  :global(body):has(.contactFrame) footer > div:first-child {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    gap: .25rem;
+    > div { gap: .5rem; }
+    > span { font-size: .8125rem; }
+  }
+}
+
+.thinkingIntro {
+  max-width: 100%;
+  text-align: center;
+  text-wrap: balance;
+  margin-bottom: -2.5rem;
+  @media (max-width: 900px) { margin-bottom: -.375rem; }
+}
+
+.thinkingLoop {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  --arc-height: clamp(9rem, 12vw, 11rem);
+  padding-block: var(--arc-height);
+}
+.thinkingStep { position: relative; min-width: 0; }
+.thinkingPath {
+  overflow: visible;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: var(--brand-on-background-strong);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.traveller {
+  display: none;
+  color: var(--neutral-on-background-strong);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .traveller {
+    display: block;
+  }
+}
+@media (max-width: 900px) {
+  .thinkingLoop {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 24rem;
+    margin-inline: auto;
+    gap: 40px;
+    padding: 0;
+  }
+}
+
+.launchArrow {
+  -webkit-tap-highlight-color: transparent;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+  &:focus-visible { outline: 2px solid var(--brand-on-background-medium); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { display: none; }
+}
+
+.thinkingStep :global(.thinking-card) {
+  padding: 1.5rem;
+  gap: .875rem;
+
+  @media (max-width: 360px), (min-width: 901px) and (max-width: 1099px) {
+    padding: 1rem;
+    gap: .625rem;
+    :global(.thinking-icon) + * { font-size: 1rem; }
+  }
+
+  > :last-child {
+    max-width: 29ch;
+    @media (max-width: 360px), (min-width: 901px) and (max-width: 1099px) { font-size: .8125rem; }
+    @media (min-width: 480px) and (max-width: 900px) { font-size: 1rem; }
   }
 }

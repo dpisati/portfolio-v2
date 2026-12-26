@@ -4,7 +4,13 @@ export interface Contact {
   message: string;
 }
 
-export const limits = { name: 80, email: 254, message: 3000 };
+export const limits = { minMessage: 20, name: 80, email: 254, message: 3000 };
+
+const linkPattern = /(?:https?:\/\/|www\.)\S+/gi;
+
+export function messageText(message: string) {
+  return message.replace(linkPattern, "").trim();
+}
 
 export function checkContact(input: Contact) {
   const name = input.name.trim();
@@ -18,7 +24,7 @@ export function checkContact(input: Contact) {
     name.length > limits.name ||
     /[<>@\r\n]|https?:|www\./i.test(name)
   ) {
-    errors.name = "Use your name only.";
+    errors.name = "Use your name, without links.";
   }
   if (
     email.length > limits.email ||
@@ -27,14 +33,15 @@ export function checkContact(input: Contact) {
       email,
     )
   ) {
-    errors.email = "Enter a valid email address.";
+    errors.email = "Try alex@example.com.";
   }
-  const links = message.match(/(?:https?:\/\/|www\.)\S+/gi) ?? [];
-  const words = message.replace(/(?:https?:\/\/|www\.)\S+/gi, "").trim();
+  const links = message.match(linkPattern) ?? [];
+  const words = messageText(message);
   if (message.length > limits.message) errors.message = "Use up to 3,000 characters.";
   else if (links.length > 2) errors.message = "Use up to two links.";
-  else if (words.length < 20 || !/\p{L}/u.test(words) || /^(..{0,5})\1{3,}$/u.test(words)) {
-    errors.message = "Add 20 characters without links.";
+  else if (words.length < limits.minMessage) errors.message = "Add more text. Links don’t count.";
+  else if (!/\p{L}/u.test(words) || /^(..{0,5})\1{3,}$/u.test(words)) {
+    errors.message = "Tell me a little more in your own words.";
   }
   return { errors, body: { name, email, message } };
 }

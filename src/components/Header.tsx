@@ -82,7 +82,7 @@ export const Header = () => {
         position="fixed"
         height="80"
         zIndex={9}
-        style={{ backdropFilter: "none" }}
+        style={{ backdropFilter: "none", opacity: 0.5 }}
       />
       <Fade
         hide
@@ -93,7 +93,7 @@ export const Header = () => {
         to="top"
         height="80"
         zIndex={9}
-        style={{ backdropFilter: "none" }}
+        style={{ backdropFilter: "none", opacity: 0.5 }}
       />
       <Row
         fitHeight

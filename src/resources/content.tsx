@@ -66,19 +66,24 @@ const home: Home = {
   philosophy: {
     display: true,
     title: "How I think",
+    description: (
+      <>
+        For me, <span className="mindset-highlight">design is a cycle</span>. I revisit how people use a feature, keep what still works and rethink what gets in their way. When a new tool makes a different interaction possible, I explore how we could rethink the existing interface. Could people edit a task right on the board instead of opening a separate screen?
+      </>
+    ),
     items: [
       {
         icon: "figma",
         title: "Design the interaction",
         description: (
           <>
-            What’s someone trying to do here? I sketch the steps, then look for places where a clearer label or a simpler layout might help.
+            What’s someone trying to do? I sketch the flow and look for places where a clearer label or layout could make the next step obvious.
           </>
         ),
       },
       {
         icon: "rocket",
-        title: "Build reusable components",
+        title: "Build for reuse",
         description: (
           <>
             I look for patterns across screens. If a date picker works well on a project board, I want people to recognise it when they’re scheduling a meeting.
@@ -90,7 +95,7 @@ const home: Home = {
         title: "Review the working UI",
         description: (
           <>
-            I review the code and try the flow myself. Can I get through it with a keyboard? What happens if a name is long or a page takes a while to load?
+            I test the flow in the app as I build it. Can I get through it with a keyboard? What happens if a name is long or a page takes a while to load?
           </>
         ),
       },
@@ -99,17 +104,24 @@ const home: Home = {
   toolkit: {
     display: true,
     title: "What I work with",
-    description: "I often start with a question. Can someone find one task in a long list and keep it in view while they work?",
+    description: "I use these tools to explore ideas with my team, build interfaces and test how they work across devices.",
     categories: [
-      { title: "Design & prototyping", description: "At ProWorkflow, I used clickable Figma prototypes so the team could compare layouts for the project list before we built it.", items: ["figma", "affinity", "canva", "photoshop", "autocad", "inventor", "microvellum"] },
-      { title: "Frontend", description: "In Syncaida’s React tables, I made it possible to pin the task name so it stays visible as you scroll across dates and details.", items: ["react", "nextjs", "typescript", "javascript", "tailwind", "css-modules"] },
-      { title: "Development & testing", description: "I review the code Claude and Codex write and try it in the browser. I use Playwright to check that shared controls work across screens.", items: ["claude", "codex", "graphql", "playwright", "docker"] },
+      { title: "Design & prototyping", description: "At ProWorkflow, I used Figma to compare layouts, refine interfaces and test interactions with the team before we started coding.", items: ["figma", "affinity", "canva", "photoshop", "autocad"] },
+      { title: "Frontend", description: "At Syncaida, I build reusable components in React and TypeScript so familiar interactions work consistently across the product.", items: ["react", "typescript", "nextjs", "tailwind"] },
+      { title: "Development & testing", description: "With Claude and Codex, I spend less time prototyping in Figma and can test ideas sooner, directly in the app.", items: ["claude", "codex", "graphql", "docker"] },
     ],
   },
   collaboration: {
     display: true,
     title: "Good ideas grow together",
-    closing: "I like to share a rough sketch and ask, “What am I missing?” I bring the feedback together and look at how it fits the bigger picture. When someone spots something I’ve missed, I adjust the design with everyone who uses it in mind.",
+    closing: (
+      <>
+        I like to share a rough sketch and ask, “What am I missing?”
+        I bring the feedback together and look at <span className="mindset-highlight">how it fits the bigger picture.</span>{" "}
+        When someone spots something
+        I’ve missed, I adjust the design with <span className="mindset-highlight">everyone who uses it</span> in mind.
+      </>
+    ),
     items: [
       {
         icon: "book",
@@ -145,9 +157,9 @@ const home: Home = {
     title: "Selected work",
     description: (
       <>
-        <span data-reveal="">AI-assisted UX and frontend delivery at Syncaida</span>
-        <span data-reveal="">Classic to Nexus redesign at ProWorkflow</span>
-        <span data-reveal="">Dashboards for Phocas’ 30,000+ users</span>
+        <span data-reveal=""><strong className="mindset-highlight">AI-assisted</strong> UX and frontend delivery at Syncaida</span>
+        <span data-reveal="">Classic to Nexus <strong className="mindset-highlight">redesign</strong> at ProWorkflow</span>
+        <span data-reveal="">Dashboards for Phocas’ <strong className="mindset-highlight">30,000+ users</strong></span>
       </>
     ),
     cta: "View all projects",
@@ -163,16 +175,14 @@ const home: Home = {
       </>
     ),
     paragraphs: [
-      <div key="single">
-        Years of working in both design and frontend development have taught me when to sketch a flow in Figma and when to go straight to React.{" "}
-        <span className="mindset-delivery">I make those calls independently and see the work through to testing and delivery.</span>
-      </div>,
+      "On a busy workboard, I use design principles such as colour, spacing, typography and contrast to create a clear visual hierarchy. People can spot overdue tasks without reading every row.",
+      "A pixel-perfect layout is only part of the job. When I build an interface, I fine-tune the microinteractions, like highlighting the exact spot where a task will land as you drag it across the board.",
     ],
-    concepts: ["Component composition", "States", "Variants", "Responsiveness", "Accessibility"],
+    concepts: ["Visual hierarchy", "Responsiveness", "Typography", "Reusable components", "Interaction design", "State management"],
     closing: (
       <>
-        I enjoy collaborating across design and development to create user experiences that are both
-        thoughtful and practical.
+        I’m both a designer and a developer.<span className="mindset-detail"> As I work out how to
+        build an interface, I’m also thinking about how it will feel to use.</span>
       </>
     ),
   },
@@ -199,9 +209,17 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        I’m a designer-turned-developer who loves the space where “how it looks” meets “how it works.”
-        <span data-paragraph>I started out designing furniture. My first bit of code helped get order details from the showroom to the factory.
-        I still love that feeling of making an everyday task a little easier for someone.</span>
+        <p>I’m a designer-turned-developer who loves the space where “how it looks” meets “how it works.”</p>
+        <p>
+          After graduating in Industrial Design, I spent ten years working as a designer.
+          While designing furniture, I wrote my first bit of JavaScript to help get order details
+          from the showroom to the factory. That’s how I discovered another way to do what I love most
+          — solve problems.
+        </p>
+        <p>
+          That little script led me into frontend development. These days, I combine UX design and
+          React to make everyday tasks easier for the people using the software I build.
+        </p>
       </>
     ),
   },

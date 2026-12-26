@@ -1,3 +1,11 @@
+/* Keep Once UI’s font tokens independent of production stylesheet order. */
+html:root {
+  --font-heading: var(--portfolio-sans, system-ui);
+  --font-body: var(--portfolio-sans, system-ui);
+  --font-label: var(--portfolio-sans, system-ui);
+  --font-code: var(--portfolio-mono, monospace);
+}
+
 /* :root {
   /*
   /* Example setup for custom colors */
@@ -128,10 +136,6 @@ body {
   }
 }
 
-@media (max-width: 768px) {
-  .mindset-delivery { display: block; }
-}
-
 .mindset-lead {
   letter-spacing: -0.01em;
 }
@@ -148,18 +152,33 @@ body {
 
 /* Closing statement in a card with a soft glow and gradient hairline border. */
 .mindset-closing {
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2.5rem);
   position: relative;
   isolation: isolate;
   overflow: visible;
   background: var(--surface-background, transparent);
 }
 
+.mindset-closing > :last-child {
+  margin: 0;
+  max-width: 54rem;
+  position: relative;
+  top: -.065em;
+}
+
+@media (max-width: 52rem) {
+  .mindset-closing .mindset-detail { display: none; }
+  .mindset-closing > :last-child { max-width: 23ch; }
+}
+
 /* Paint both rings from one gradient and blur only the wider ring. */
 .mindset-closing > .cursor-glow {
+  --edge-mint: #42cdbb;
+  --edge-cyan: #26b4dd;
   --edge-paint: conic-gradient(from var(--edge-angle),
-    var(--brand-solid-strong), var(--brand-alpha-weak) 18%,
-    var(--accent-solid-strong) 46%, var(--brand-alpha-weak) 72%,
-    var(--brand-solid-strong));
+    var(--edge-mint), rgb(66 205 187 / 22%) 22%,
+    var(--edge-cyan) 50%, rgb(38 180 221 / 22%) 76%,
+    var(--edge-mint));
   background: none;
   opacity: 1;
   z-index: 0;
@@ -188,14 +207,6 @@ body {
 }
 
 .edge-halo::before { padding: 5px; }
-
-/* Short accent bar above the closing statement. */
-.mindset-bar {
-  width: 48px;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--brand-solid-strong), var(--accent-solid-strong));
-}
 
 @media (prefers-reduced-motion: reduce) {
   .mindset-title {
@@ -261,20 +272,9 @@ body {
   to { --edge-angle: 480deg; }
 }
 
-@keyframes accent-sweep {
-  0%, 100% { transform: scaleX(1); background-position: 0% 50%; }
-  50% { transform: scaleX(1.7); background-position: 100% 50%; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .mindset-closing > .cursor-glow {
     animation: edge-sweep 10s linear infinite;
-  }
-
-  .mindset-bar {
-    transform-origin: left;
-    background: linear-gradient(90deg, var(--brand-solid-strong), var(--accent-solid-strong), #42cdbb, var(--brand-solid-strong)) 0 50% / 230% 100%;
-    animation: accent-sweep 4.5s ease-in-out infinite;
   }
 }
 
@@ -291,7 +291,7 @@ body {
 
   .mindset-closing:hover > .cursor-glow {
     --edge-highlight: radial-gradient(180px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-      var(--accent-solid-strong), transparent);
+      var(--edge-mint), transparent);
   }
 
   .project-preview:hover {
@@ -325,6 +325,7 @@ body {
 }
 
 .thinking-card {
+  background-color: var(--page-background);
   position: relative;
   isolation: isolate;
   height: 100%;
@@ -361,8 +362,8 @@ body {
 }
 .contact-feedback[data-error="true"] { color: #ab263b; }
 [data-theme="dark"] .contact-feedback[data-error="true"] { color: #ffaca1; }
-.contact-feedback[role="status"], #contact-message-hint { min-height: 3em; }
-@media (min-width: 420px) {
+#contact-message-hint { min-height: 3em; }
+@media (min-width: 365px) {
   #contact-message-hint { min-height: 1.5em; }
 }
 

@@ -99,6 +99,7 @@
   .token { animation: float 4.8s ease-in-out infinite; transition: scale .4s; }
   .scene[data-scene=hero] .token {
     animation-name: hoverTool;
+    @media (min-width: 960px) { --tool-lift: -11%; }
     animation-duration: 5.8s;
     transition: scale .26s cubic-bezier(.2,1.6,.45,1), rotate .3s, box-shadow .3s;
     @media (hover: hover) {
@@ -189,9 +190,10 @@ a.cvRequest {
 }
 .contact a.cvRequest:any-link {
   color: #082737;
-  gap: .65rem;
-  min-height: 44px;
-  padding: .65rem 1.25rem;
+  gap: .45rem;
+  min-height: 38px;
+  padding: .45rem 1rem;
+  font-size: .9rem;
   &:focus-visible {
     outline: 3px solid var(--neutral-on-background-strong);
     outline-offset: 3px;

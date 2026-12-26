@@ -16,24 +16,53 @@ import {
   Text,
   Textarea,
 } from "@once-ui-system/core";
-import { checkContact, limits, type Contact as FormState } from "@/utils/contact";
-import { useState } from "react";
+import { checkContact, limits, messageText, type Contact as FormState } from "@/utils/contact";
+import { useEffect, useRef, useState } from "react";
+import feedback from "./ContactFeedback.module.scss";
 
 interface ContactFormProps extends React.ComponentProps<typeof Column> {}
 
 const initialState: FormState = { name: "", email: "", message: "" };
 
+const outcomes = {
+  success: { title: "Message sent", detail: "Thanks for getting in touch! I’ll reply to the email address you shared." },
+  invalid: { title: "Let’s check the details", detail: "Please review your name, email and message, then try again." },
+  limited: { title: "Message limit reached", detail: "Your draft is still here. Try again in an hour or email me directly." },
+  offline: { title: "Connection interrupted", detail: "I couldn’t confirm the send. Your draft is still here. Check your connection before retrying." },
+  unconfirmed: { title: "Send not confirmed", detail: "Your draft is still here. Check your inbox for a confirmation before trying again." },
+} as const;
+
+type Status = "idle" | "submitting" | keyof typeof outcomes;
+
 export function ContactForm({ ...flex }: ContactFormProps) {
   const [form, setForm] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<Partial<FormState>>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [serverMessage, setServerMessage] = useState<string>("");
+  const [status, setStatus] = useState<Status>("idle");
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const sending = useRef(false);
+  const resultTitle = useRef<HTMLHeadingElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const restoreFocus = useRef(false);
+  const result = status === "idle" || status === "submitting" ? null : outcomes[status];
+
+  useEffect(() => {
+    if (result) resultTitle.current?.focus();
+    if (status === "idle" && restoreFocus.current) {
+      restoreFocus.current = false;
+      formRef.current?.querySelector<HTMLInputElement>("#contact-name")?.focus();
+    }
+  }, [result, status]);
+
+  function returnToForm() {
+    restoreFocus.current = true;
+    setStatus("idle");
+  }
 
   function update(key: keyof FormState, value: string) {
     const next = { ...form, [key]: value };
     setForm(next);
     if (errors[key]) setErrors({ ...errors, [key]: checkContact(next).errors[key] });
-    setServerMessage("");
   }
 
   function checkField(key: keyof FormState) {
@@ -42,7 +71,7 @@ export function ContactForm({ ...flex }: ContactFormProps) {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (status === "submitting") return;
+    if (sending.current || status === "success") return;
     const { errors, body } = checkContact(form);
     setErrors(errors);
     const first = Object.keys(errors)[0];
@@ -51,33 +80,39 @@ export function ContactForm({ ...flex }: ContactFormProps) {
       return;
     }
     const website = new FormData(e.currentTarget).get("website");
+    sending.current = true;
     setStatus("submitting");
-    setServerMessage("");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 30000);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...body, website }),
+        signal: controller.signal,
       });
-      if (!res.ok) {
-        setStatus("error");
-        setServerMessage(
-          res.status === 429
-            ? "Message limit reached. Please try later."
-            : "Couldn’t send. Please try again.",
-        );
-        return;
+      const response = await res.json().catch(() => null);
+      if (res.ok && response?.ok === true) {
+        setForm(initialState);
+        setStatus("success");
+      } else if (res.status === 429) {
+        setStatus("limited");
+      } else if (res.status === 400) {
+        setStatus("invalid");
+      } else {
+        setStatus("unconfirmed");
       }
-      setStatus("success");
-      setServerMessage("Thanks! Your message is on its way.");
-      setForm(initialState);
     } catch {
-      setStatus("error");
-      setServerMessage("Couldn’t connect. Please try again.");
+      setStatus("offline");
+    } finally {
+      window.clearTimeout(timeout);
+      sending.current = false;
     }
   };
 
   const disabled = status === "submitting";
+  const count = messageText(form.message).length;
+  const enough = count >= limits.minMessage;
 
   return (
     <Column
@@ -85,7 +120,7 @@ export function ContactForm({ ...flex }: ContactFormProps) {
       fillWidth
       padding="xl"
       radius="l"
-      marginBottom="80"
+      className={feedback.card}
       horizontal="center"
       align="center"
       background="surface"
@@ -141,111 +176,152 @@ export function ContactForm({ ...flex }: ContactFormProps) {
           </Heading>
           <Text
             data-reveal="" wrap="balance"
-            marginBottom="l"
             variant="body-default-l"
             onBackground="neutral-weak"
           >
             Have a question or an idea you’d like to share? I’d love to hear from you.
           </Text>
-          <Column data-reveal="" horizontal="center" gap="12" marginBottom="16">
-            <SmartLink href={`mailto:${person.email}`}>{person.email}</SmartLink>
+          <DanielScene scene="contact" />
+          <Column data-reveal="" horizontal="center" marginTop="16">
             <a className={sceneStyles.cvRequest} href={`mailto:${person.email}?subject=CV%20request`}>
               Request my CV <span aria-hidden="true">→</span>
             </a>
           </Column>
-          <DanielScene scene="contact" />
         </Column>
         <form
+          method="post"
+          ref={formRef}
+          id="contact"
           data-reveal="" className="contact-form"
           noValidate
           onSubmit={handleSubmit}
-          style={{ width: "100%", display: "flex", justifyContent: "center" }}
+          style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: ".5rem" }}
         >
-          <Column fillWidth maxWidth={24} gap="4">
-            <input
-              type="text"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              className="contact-trap"
-            />
-            <Input
-              id="contact-name"
-              name="name"
-              label="Name"
-              maxLength={limits.name}
-              disabled={disabled}
-              aria-invalid={Boolean(errors.name)}
-              onBlur={() => checkField("name")}
-              autoComplete="name"
-              value={form.name}
-              required
-              onChange={(e) => update("name", e.target.value)}
-              aria-describedby="contact-name-hint"
-            />
-            <span
-              className="contact-feedback"
-              id="contact-name-hint"
-              data-error={!!errors.name}
-              aria-live="polite"
-            >
-              {errors.name}
+          <div className={feedback.stack}>
+            <span className={feedback.live} role="status" aria-atomic="true">
+              {disabled ? "Sending your message…" : result?.detail}
             </span>
-            <Input
-              id="contact-email"
-              name="email"
-              type="email"
-              label="Email"
-              maxLength={limits.email}
-              disabled={disabled}
-              aria-invalid={Boolean(errors.email)}
-              onBlur={() => checkField("email")}
-              autoComplete="email"
-              value={form.email}
-              required
-              onChange={(e) => update("email", e.target.value)}
-              aria-describedby="contact-email-hint"
-            />
-            <span
-              className="contact-feedback"
-              id="contact-email-hint"
-              data-error={!!errors.email}
-              aria-live="polite"
-            >
-              {errors.email}
-            </span>
-            <Textarea
-              id="contact-message"
-              name="message"
-              label="Message"
-              maxLength={limits.message}
-              disabled={disabled}
-              aria-invalid={Boolean(errors.message)}
-              onBlur={() => checkField("message")}
-              value={form.message}
-              required
-              rows={5}
-              onChange={(e: any) => update("message", e.target.value)}
-              aria-describedby="contact-message-hint"
-            />
-            <span
-              className="contact-feedback"
-              id="contact-message-hint"
-              data-error={!!errors.message}
-              aria-live="polite"
-            >
-              {errors.message || "20–3,000 characters · 2 links max"}
-            </span>
-            <Row height="48" vertical="center">
-              <Button type="submit" size="m" fillWidth disabled={disabled}>
-                {status === "submitting" ? "Sending..." : "Send Message"}
-              </Button>
-            </Row>
-            <span className="contact-feedback" role="status" data-error={status === "error"}>
-              {serverMessage}
-            </span>
-          </Column>
+            <div className={feedback.fields} inert={!!result} aria-busy={disabled}>
+              <Column fillWidth gap="4">
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="contact-trap"
+                />
+                <Input
+                  id="contact-name"
+                  name="name"
+                  label="Name"
+                  maxLength={limits.name}
+                  disabled={!ready || disabled}
+                  aria-invalid={Boolean(errors.name)}
+                  onBlur={() => checkField("name")}
+                  autoComplete="name"
+                  value={form.name}
+                  required
+                  onChange={(e) => update("name", e.target.value)}
+                  aria-describedby="contact-name-hint"
+                />
+                <span
+                  className="contact-feedback"
+                  id="contact-name-hint"
+                  data-error={!!errors.name}
+                  aria-live="polite"
+                >
+                  {errors.name}
+                </span>
+                <Input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  label="Email"
+                  maxLength={limits.email}
+                  disabled={!ready || disabled}
+                  aria-invalid={Boolean(errors.email)}
+                  onBlur={() => checkField("email")}
+                  autoComplete="email"
+                  value={form.email}
+                  required
+                  onChange={(e) => update("email", e.target.value)}
+                  aria-describedby="contact-email-hint"
+                />
+                <span
+                  className="contact-feedback"
+                  id="contact-email-hint"
+                  data-error={!!errors.email}
+                  aria-live="polite"
+                >
+                  {errors.email}
+                </span>
+                <Textarea
+                  id="contact-message"
+                  name="message"
+                  label="Message"
+                  maxLength={limits.message}
+                  disabled={!ready || disabled}
+                  aria-invalid={Boolean(errors.message)}
+                  onBlur={() => checkField("message")}
+                  value={form.message}
+                  required
+                  rows={5}
+                  onChange={(e: any) => update("message", e.target.value)}
+                  aria-describedby="contact-message-hint contact-count"
+                />
+                <div className={feedback.messageMeta}>
+                  <span
+                    className="contact-feedback"
+                    id="contact-message-hint"
+                    data-error={!!errors.message}
+                    aria-live="polite"
+                  >
+                    {errors.message || (enough ? "Minimum met · 2 links max" : (
+                      <>20 <span className={feedback.fullHint}>characters minimum</span>
+                        <span className={feedback.shortHint}>chars min</span> · 2 links max</>
+                    ))}
+                  </span>
+                  <span id="contact-count" className={feedback.count}>
+                    {enough ? form.message.length : count}/{enough ? "3,000" : limits.minMessage}
+                  </span>
+                </div>
+                <Row height="48" vertical="center" marginTop="12">
+                  <Button type="submit" size="m" fillWidth disabled={!ready || disabled}>
+                    {disabled ? <span className={feedback.sending}>Sending…</span> : "Send Message"}
+                  </Button>
+                </Row>
+              </Column>
+            </div>
+            {result && (
+              <div className={feedback.result + (status === "success" ? "" : " " + feedback.problem)}>
+                <div className={feedback.badge} aria-hidden="true">
+                  {status === "success" && (
+                    <span className={feedback.confetti}>
+                      {Array.from({ length: 24 }, (_, index) => <i key={index} />)}
+                    </span>
+                  )}
+                  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="3"
+                    strokeLinecap="round" strokeLinejoin="round">
+                    <path pathLength="1" strokeDasharray="1"
+                      d={status === "success" ? "M5 16l7 7L27 8" : "M16 6v12M16 25v.1"} />
+                  </svg>
+                </div>
+                <h3 tabIndex={-1} ref={resultTitle}>{result.title}</h3>
+                <p>{result.detail}</p>
+                <div className={feedback.actions}>
+                  <Button type="button" variant={status === "success" ? "primary" : "secondary"}
+                    onClick={returnToForm}>
+                    {status === "success" ? "Send another message" : "Edit draft"}
+                  </Button>
+                  {(status === "offline" || status === "unconfirmed") && (
+                    <Button type="submit">Try again</Button>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+          <SmartLink href={`mailto:${person.email}`}>{person.email}</SmartLink>
         </form>
       </div>
     </Column>

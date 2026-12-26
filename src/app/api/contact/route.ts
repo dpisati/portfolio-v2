@@ -1,10 +1,15 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { contactEmails } from "./emails";
 import { checkContact } from "@/utils/contact";
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
 // Simple in-memory IP rate limiter
 const ipMessageCounts = new Map<string, { count: number; last: number }>();
-const MESSAGE_LIMIT = 2;
+const localInbox = process.env.NODE_ENV === "development" &&
+  process.env.CONTACT_SMTP_HOST === "127.0.0.1" && process.env.CONTACT_SMTP_PORT === "2525";
+const MESSAGE_LIMIT = localInbox ? 100 : 2;
 const WINDOW_MS = 60 * 60 * 1000; // 1 hour window
 
 export async function POST(req: Request) {
@@ -78,24 +83,31 @@ export async function POST(req: Request) {
       },
     });
 
-    const from = CONTACT_SMTP_USER;
-
-    const notification = {
-      from,
+    const portrait = await readFile(join(process.cwd(), "src/app/api/contact/daniel.jpg"));
+    const envelope = {
+      from: { name: "Daniel Pisati", address: CONTACT_SMTP_USER },
+      attachments: [{ filename: "daniel.jpg", content: portrait, cid: "plane@pisati.dev" }],
+    };
+    const { notification, confirmation } = contactEmails(body);
+    await transporter.sendMail({
+      ...envelope,
+      ...notification,
       to: CONTACT_TO,
-      replyTo: body.email,
-      subject: `Portfolio Contact: ${body.name}`,
-      text: [body.name, body.email, "", body.message].join("\n"),
-    };
+      replyTo: { address: body.email, name: body.name },
+    });
 
-    const autoReply = {
-      from,
-      to: body.email,
-      subject: "Thanks for reaching out!",
-      text: `Hi ${body.name},\n\nThanks for getting in touch! I've received your message and will get back to you as soon as I can.\n\nBest,\nDaniel`,
-    };
-
-    await Promise.all([transporter.sendMail(notification), transporter.sendMail(autoReply)]);
+    // The original has already been accepted. A failed receipt must not trigger a duplicate.
+    try {
+      await transporter.sendMail({
+        ...envelope,
+        ...confirmation,
+        to: { address: body.email, name: body.name },
+        replyTo: "daniel@pisati.dev",
+        headers: { "Auto-Submitted": "auto-replied" },
+      });
+    } catch {
+      console.error("Contact notification accepted but confirmation failed.");
+    }
 
     return NextResponse.json({ ok: true });
   } catch (err: any) {

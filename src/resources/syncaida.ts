@@ -18,7 +18,7 @@ export const syncaida = {
   role: "UX Designer & Frontend Developer",
   timeframe: "Sep 2026 – Present",
   summary:
-    "I design how teams move from email to tasks and orders. I guide AI agents through implementation and review the code and interactions before release.",
+    "I design how teams move from email to tasks and orders. I guide AI agents through implementation and test the interactions in the app before release.",
   coverImage: "/images/projects/syncaida-now.webp",
   fullBleedCover: true,
   laptopPreview: true,
@@ -67,7 +67,7 @@ export const syncaida = {
     {
       title: "Review the result in context",
       description:
-        "I check details that are easy to miss in a code review. Can I still see the selected message? Do long product names crowd out stock levels? Can I change a form field and see the result immediately?",
+        "I check how the interface handles everyday tasks. Can I still see the selected message? Do long product names crowd out stock levels? Can I change a form field and see the result immediately?",
     },
   ],
   challenges: [
@@ -75,7 +75,7 @@ export const syncaida = {
       challenge:
         "I had to rethink my workflow when I joined Syncaida. It was my first time working at a company built around AI. Claude and Codex could write code faster than I could, but when several agents worked in parallel, I needed a way to keep their work consistent with the experience I had in mind.",
       solution:
-        "My years in UX and frontend development helped here. I mapped the flow, chose which components to reuse and gave each agent one part of the work. Then I reviewed the code and walked through the whole feature in the browser. In the inbox, for example, I wanted people to be able to read a message, create a task and move on without losing their place in the list.",
+        "My years in UX and frontend development helped here. I mapped the flow, chose which components to reuse and gave each agent one part of the work. Then I tested the whole feature in the browser. In the inbox, for example, I wanted people to be able to read a message, create a task and move on without losing their place in the list.",
     },
     {
       challenge:

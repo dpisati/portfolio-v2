@@ -8,9 +8,40 @@ import { Card, Column, Heading, Media, Row, Text } from "@once-ui-system/core";
 interface ProjectPreviewCardProps {
   project: Project;
   priority?: boolean;
+  featured?: boolean;
 }
 
-export function ProjectPreviewCard({ project, priority }: ProjectPreviewCardProps) {
+const featuredTools: Record<string, string[]> = {
+  syncaida: ["claude", "codex", "graphql", "react", "typescript", "tailwind"],
+  proworkflow: ["figma", "react", "typescript", "graphql", "material-ui", "playwright"],
+};
+
+export function ProjectPreviewCard({ project, priority, featured }: ProjectPreviewCardProps) {
+  const highlights = featured && featuredTools[project.slug];
+  const cover = project.laptopPreview ? (
+    <div className={styles.preview} style={{ background: project.accentColor }}>
+      <div className={styles.laptop}>
+        <Image
+          src={project.coverImage}
+          alt={`${project.title} cover`}
+          priority={priority}
+          width={1200}
+          height={675}
+          sizes="(max-width: 768px) 60vw, (max-width: 1100px) 30vw, 320px"
+        />
+      </div>
+    </div>
+  ) : (
+    <Media
+      priority={priority}
+      sizes="(max-width: 768px) calc(90vw - 40px), (max-width: 1100px) 40vw, 496px"
+      aspectRatio="16 / 9"
+      objectFit="contain"
+      alt={`${project.title} cover`}
+      src={project.coverImage}
+      style={{ background: project.accentColor, padding: project.fullBleedCover ? 0 : "20px" }}
+    />
+  );
   return (
     <Card
       href={`/projects/${project.slug}`}
@@ -21,34 +52,18 @@ export function ProjectPreviewCard({ project, priority }: ProjectPreviewCardProp
       background="surface"
       overflow="hidden"
       transition="macro-medium"
-      className="project-preview"
+      className={featured ? `project-preview ${styles.featured}` : "project-preview"}
     >
       <CursorGlow />
-      {project.laptopPreview ? (
-        <div className={styles.preview} style={{ background: project.accentColor }}>
-          <div className={styles.laptop}>
-            <Image
-              src={project.coverImage}
-              alt={`${project.title} cover`}
-              priority={priority}
-              width={1200}
-              height={675}
-              sizes="(max-width: 960px) 65vw, 360px"
-            />
+      {featured ? (
+        <div className={styles.featuredCover}>
+          {cover}
+          <div aria-hidden="true" className={styles.overlay}>
+            <span>Read case study <span>→</span></span>
           </div>
         </div>
-      ) : (
-        <Media
-          priority={priority}
-          sizes="(max-width: 960px) 100vw, 560px"
-          aspectRatio="16 / 9"
-          objectFit="contain"
-          alt={`${project.title} cover`}
-          src={project.coverImage}
-          style={{ background: project.accentColor, padding: project.fullBleedCover ? 0 : "20px" }}
-        />
-      )}
-      <Column fillWidth gap="12" padding="24">
+      ) : cover}
+      <Column fillWidth gap="12" padding="24" className={featured ? styles.featuredBody : undefined}>
         <Row fillWidth gap="8" vertical="center" horizontal="between" wrap>
           <Heading as="h2" variant="heading-strong-l">
             {project.title}
@@ -61,12 +76,21 @@ export function ProjectPreviewCard({ project, priority }: ProjectPreviewCardProp
           {project.role}
         </Text>
         <Text variant="body-default-s" onBackground="neutral-weak" wrap="balance">
-          {project.summary}
+          {featured && project.slug === "proworkflow"
+            ? "I redesigned project planning as teams moved from ProWorkflow Classic to Nexus. I took the list, board and timeline from Figma prototypes to React."
+            : project.summary}
         </Text>
-        <Row paddingTop="8">
-          <ToolTags tools={[...project.technologies, ...project.designTools]} size="s" />
-        </Row>
-        <Row paddingTop="4" gap="8" vertical="center">
+        {highlights ? (
+          <Column gap="8" paddingTop="8" className={styles.featuredTools}>
+            <ToolTags tools={highlights.slice(0, 3)} size="s" />
+            <ToolTags tools={highlights.slice(3)} size="s" />
+          </Column>
+        ) : (
+          <Row paddingTop="8">
+            <ToolTags tools={[...project.technologies, ...project.designTools]} size="s" />
+          </Row>
+        )}
+        <Row paddingTop="4" gap="8" vertical="center" className={featured ? styles.touchLink : undefined}>
           <Text variant="label-strong-s" onBackground="brand-medium">
             Read case study
           </Text>

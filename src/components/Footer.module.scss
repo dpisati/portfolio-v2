@@ -6,3 +6,14 @@
         padding-bottom: env(safe-area-inset-bottom);
     }
 }
+
+.credit { color: var(--neutral-on-background-weak); }
+.name { color: inherit; }
+
+.credit, .name {
+    &:hover, &:focus-visible {
+        color: var(--brand-on-background-medium);
+        text-decoration: underline;
+        text-underline-offset: .2em;
+    }
+}
