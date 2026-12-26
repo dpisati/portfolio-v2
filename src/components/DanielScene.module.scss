@@ -228,3 +228,41 @@
 }
 
 .intro > :first-child { position: static; }
+
+@media (max-width: 768px) {
+  .scene[data-scene=hero] {
+    isolation: isolate;
+    background: none;
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -28%;
+      left: 50%;
+      width: min(164%, calc(100vw - 36px));
+      height: 155%;
+      translate: -50% 0;
+      background: radial-gradient(ellipse closest-side, rgb(16 193 227 / 40%), rgb(49 173 248 / 19%) 52%, transparent);
+    }
+  }
+
+  :global([data-theme="dark"]) .scene[data-scene=hero]::before {
+    background: radial-gradient(ellipse closest-side, rgb(28 227 246 / 36%), rgb(10 150 225 / 19%) 52%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .scene[data-scene=hero]::before {
+        animation: drift linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 620px;
+      }
+    }
+  }
+}
+
+@keyframes drift {
+  0% { transform: translate(-10px, 8px); }
+  50% { transform: translate(14px, -12px); opacity: 1; }
+  100% { transform: translate(8px, -28px); opacity: 0; }
+}

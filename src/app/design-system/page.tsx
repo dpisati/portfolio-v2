@@ -17,7 +17,7 @@ export default function DesignSystem() {
       <header>
         <span className={s.kicker}>Design × React</span>
         <Heading as="h1" variant="display-strong-m">Design system</Heading>
-        <p>I like to test a component where people actually use it. Here’s a small task list built from the same React components as the preview on my homepage.</p>
+        <p>I like to test a component where people actually use it. Try filtering the tasks below to see how the controls and table work together.</p>
       </header>
       <section className={s.split}>
         <div>

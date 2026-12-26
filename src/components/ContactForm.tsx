@@ -136,18 +136,18 @@ export function ContactForm({ ...flex }: ContactFormProps) {
       />
       <div className={sceneStyles.split + " " + sceneStyles.contact}>
         <Column fillWidth horizontal="center">
-          <Heading marginBottom="s" variant="display-strong-xs">
+          <Heading data-reveal="" marginBottom="s" variant="display-strong-xs">
             Let’s chat
           </Heading>
           <Text
-            wrap="balance"
+            data-reveal="" wrap="balance"
             marginBottom="l"
             variant="body-default-l"
             onBackground="neutral-weak"
           >
             Have a question or an idea you’d like to share? I’d love to hear from you.
           </Text>
-          <Column horizontal="center" gap="12" marginBottom="16">
+          <Column data-reveal="" horizontal="center" gap="12" marginBottom="16">
             <SmartLink href={`mailto:${person.email}`}>{person.email}</SmartLink>
             <SmartLink href={`mailto:${person.email}?subject=CV%20request`} suffixIcon="arrowRight">
               Request my CV
@@ -156,7 +156,7 @@ export function ContactForm({ ...flex }: ContactFormProps) {
           <DanielScene scene="contact" />
         </Column>
         <form
-          className="contact-form"
+          data-reveal="" className="contact-form"
           noValidate
           onSubmit={handleSubmit}
           style={{ width: "100%", display: "flex", justifyContent: "center" }}

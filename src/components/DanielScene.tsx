@@ -4,7 +4,7 @@ import styles from "./DanielScene.module.scss";
 
 export function DanielScene({ scene }: { scene: "hero" | "design" | "contact" }) {
   return (
-    <div className={styles.scene} data-scene={scene} aria-hidden={scene !== "hero"}>
+    <div className={styles.scene} data-scene={scene} data-reveal={scene === "hero" ? undefined : ""} aria-hidden={scene !== "hero"}>
       <Image
         className={styles.character}
         width={1254}

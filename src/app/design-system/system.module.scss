@@ -113,3 +113,7 @@
   .fields button { width: 100%; }
   .system :is(input, select, button), .board :is(button, select) { scroll-margin-bottom: 6rem; }
 }
+
+@media (max-width: 1000px) {
+  .board { padding-inline: clamp(16px, 4.5vw, 24px); }
+}

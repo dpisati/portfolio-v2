@@ -1,6 +1,4 @@
-import { TaskBoard } from "./design-system/TaskBoard";
-import system from "./design-system/system.module.scss";
-import { EntryReveal } from "./EntryReveal";
+import { RevealSequence } from "./EntryReveal";
 import { ScrollCue } from "@/components/ScrollCue";
 import { ToolSketch } from "@/components/ToolSketch";
 import { ToolTags } from "@/components/projects/ToolTags";
@@ -10,8 +8,6 @@ import styles from "./Home.module.scss";
 import { CursorGlow } from "@/components/CursorGlow";
 import { ProjectPreviewCard } from "@/components";
 import { ContactForm } from "@/components/ContactForm";
-import { Posts } from "@/components/blog/Posts";
-import { Projects } from "@/components/work/Projects";
 import {
   about,
   baseURL,
@@ -19,11 +15,11 @@ import {
   home,
   person,
   projects as projectsPage,
-  routes,
 } from "@/resources";
 import {
   Button,
   Column,
+  Flex,
   Grid,
   Heading,
   Icon,
@@ -50,6 +46,7 @@ export default function Home() {
 
   return (
     <Column maxWidth="m" gap="128" paddingY="0" horizontal="center">
+      <RevealSequence />
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -98,14 +95,14 @@ export default function Home() {
         </div>
       </Column>
       {home.selectedWork?.display && (
-        <Column id="selected-work" tabIndex={-1} className={styles.section} fillWidth gap="48" marginBottom="80">
+        <Column id="selected-work" tabIndex={-1} className={styles.section} fillWidth gap="48">
           <Column className={styles.heading} fillWidth horizontal="center" gap="24">
-            <EntryReveal fillWidth horizontal="center">
+            <Flex data-reveal="" fillWidth horizontal="center">
               <Heading as="h2" variant="display-strong-xs" wrap="balance" align="center">
                 {home.selectedWork.title}
               </Heading>
-            </EntryReveal>
-            <EntryReveal fillWidth horizontal="center">
+            </Flex>
+            <Flex fillWidth horizontal="center">
               <Text
                 variant="body-default-l"
                 onBackground="neutral-weak"
@@ -115,16 +112,16 @@ export default function Home() {
               >
                 {home.selectedWork.description}
               </Text>
-            </EntryReveal>
+            </Flex>
           </Column>
           <Grid className={styles.body} fillWidth columns="2" s={{ columns: 1 }} gap="32" paddingTop="24">
-            {featuredProjects.map((project, index) => (
-              <EntryReveal key={project.slug} delayMs={index * 100} fillWidth>
+            {featuredProjects.map((project) => (
+              <Flex data-reveal="" key={project.slug} fillWidth>
                 <ProjectPreviewCard project={project} />
-              </EntryReveal>
+              </Flex>
             ))}
           </Grid>
-          <EntryReveal horizontal="center">
+          <Flex data-reveal="" fillWidth horizontal="center">
             <Button
               id="view-all-projects"
               data-border="rounded"
@@ -139,34 +136,20 @@ export default function Home() {
                 {home.selectedWork.cta}
               </Row>
             </Button>
-          </EntryReveal>
-          <Row fillWidth paddingRight="128" paddingTop="128">
-            <Line maxWidth={48} />
-          </Row>
+          </Flex>
         </Column>
       )}
-      <EntryReveal>
-        <section className={system.split}>
-          <div>
-            <span className={system.kicker}>Interactive preview</span>
-            <Heading as="h2" variant="display-strong-xs">Design system</Heading>
-            <p>Try filtering the list or sorting by task. Explore the full example to see how I handle errors, empty results and keyboard navigation.</p>
-            <Button href="/design-system" variant="secondary" suffixIcon="arrowRight">Explore components</Button>
-          </div>
-          <TaskBoard compact />
-        </section>
-      </EntryReveal>
       {home.philosophy?.display && (
         <Column id="how-i-think" tabIndex={-1} fillWidth gap="48" marginBottom="80">
-          <Column className={styles.section} fillWidth horizontal="center" gap="48" paddingTop="48">
-            <EntryReveal fillWidth horizontal="center">
+          <Column className={styles.section} fillWidth horizontal="center" gap="48">
+            <Flex data-reveal="" fillWidth horizontal="center">
               <Heading as="h2" variant="display-strong-xs" wrap="balance">
                 {home.philosophy.title}
               </Heading>
-            </EntryReveal>
+            </Flex>
             <Row className={styles.body} fillWidth gap="20" wrap paddingTop="48" s={{ direction: "column" }}>
               {home.philosophy.items.map((item) => (
-                <EntryReveal
+                <Flex data-reveal="" fillWidth
                   key={item.title}
                   flex={1}
                   style={{ minWidth: "240px" }}
@@ -189,7 +172,7 @@ export default function Home() {
                       {item.description}
                     </Text>
                   </Column>
-                </EntryReveal>
+                </Flex>
               ))}
             </Row>
           </Column>
@@ -203,12 +186,12 @@ export default function Home() {
           {/* Scope this section's accent tokens to cyan (global accent is red). */}
           <Column fillWidth gap="48" marginBottom="80">
             <Column className={styles.section} fillWidth gap="56" paddingTop="0">
-              <EntryReveal fillWidth>
+              <Flex fillWidth>
                 <Column gap="16" maxWidth="s">
                   <Text
                     variant="label-default-s"
                     onBackground="brand-medium"
-                    className="mindset-eyebrow"
+                    data-reveal="" className="mindset-eyebrow"
                   >
                     {home.designMindset.eyebrow}
                   </Text>
@@ -216,24 +199,24 @@ export default function Home() {
                     as="h2"
                     variant="display-strong-s"
                     wrap="balance"
-                    className="mindset-title"
+                    data-reveal="" className="mindset-title"
                   >
                     {home.designMindset.title}
                   </Heading>
                 </Column>
-              </EntryReveal>
+              </Flex>
               <Row fillWidth gap="64" s={{ direction: "column" }}>
-                <EntryReveal flex={5} style={{ minWidth: "260px" }}>
+                <Flex fillWidth flex={5} style={{ minWidth: "260px" }}>
                   <Column gap="32">
                     <Text
                       variant="heading-default-l"
                       wrap="balance"
                       onBackground="neutral-strong"
-                      className="mindset-lead"
+                      data-reveal="" className="mindset-lead"
                     >
                       {home.designMindset.lead}
                     </Text>
-                    <Row wrap gap="8">
+                    <Row data-reveal="" wrap gap="8">
                       {home.designMindset.concepts.map((concept) => (
                         <Tag key={concept} size="l" className="mindset-chip">
                           {concept}
@@ -241,18 +224,18 @@ export default function Home() {
                       ))}
                     </Row>
                   </Column>
-                </EntryReveal>
-                <EntryReveal flex={7} style={{ minWidth: "280px" }}>
+                </Flex>
+                <Flex fillWidth flex={7} style={{ minWidth: "280px" }}>
                   <Column gap="24">
                     {home.designMindset.paragraphs.map((paragraph, index) => (
-                      <Text key={index} variant="body-default-l" onBackground="neutral-weak">
+                      <Text data-reveal="" key={index} variant="body-default-l" onBackground="neutral-weak">
                         {paragraph}
                       </Text>
                     ))}
                   </Column>
-                </EntryReveal>
+                </Flex>
               </Row>
-              <EntryReveal fillWidth>
+              <Flex data-reveal="" fillWidth>
                 <Column fillWidth gap="20" padding="40" radius="l" className="mindset-closing">
                   <CursorGlow />
                   <div className="mindset-bar" />
@@ -260,7 +243,7 @@ export default function Home() {
                     {home.designMindset.closing}
                   </Text>
                 </Column>
-              </EntryReveal>
+              </Flex>
             </Column>
             <Row fillWidth paddingLeft="128" horizontal="end" paddingTop="128">
               <Line maxWidth={48} />
@@ -271,23 +254,23 @@ export default function Home() {
       {home.collaboration?.display && (
         <Column fillWidth gap="48" marginBottom="80">
           <Column className={styles.section} fillWidth horizontal="center" gap="48">
-            <EntryReveal fillWidth horizontal="center">
+            <Flex data-reveal="" fillWidth horizontal="center">
               <Heading as="h2" variant="display-strong-xs" wrap="balance">
                 {home.collaboration.title}
               </Heading>
-            </EntryReveal>
+            </Flex>
             <div className={sceneStyles.split + " " + sceneStyles.team}>
               <DanielScene scene="design" />
               <Column fillWidth gap="40">
                 {home.collaboration.items.map((item) => (
-                  <EntryReveal key={item.title} fillWidth>
+                  <Flex data-reveal="" key={item.title} fillWidth>
                     <Column gap="8">
                       <Text variant="heading-strong-m">{item.title}</Text>
                       <Text variant="body-default-s" onBackground="neutral-weak">
                         {item.description}
                       </Text>
                     </Column>
-                  </EntryReveal>
+                  </Flex>
                 ))}
               </Column>
             </div>
@@ -301,17 +284,17 @@ export default function Home() {
       {home.toolkit?.display && (
         <Column fillWidth gap="48" marginBottom="0">
           <Column className={styles.section} fillWidth horizontal="center" gap="48">
-            <EntryReveal fillWidth horizontal="center">
+            <Flex data-reveal="" fillWidth horizontal="center">
               <Heading as="h2" variant="display-strong-xs" wrap="balance">
                 {home.toolkit.title}
               </Heading>
-            </EntryReveal>
-            <Text align="center" variant="body-default-m" onBackground="neutral-weak" className={styles.toolkitDescription}>
+            </Flex>
+            <Text align="center" variant="body-default-m" onBackground="neutral-weak" data-reveal="" className={styles.toolkitDescription}>
               {home.toolkit.description}
             </Text>
             <Row fillWidth gap="20" wrap s={{ direction: "column" }}>
               {home.toolkit.categories.map((category, index) => (
-                <EntryReveal
+                <Flex data-reveal="" fillWidth
                   key={category.title}
                   flex={1}
                   style={{ minWidth: "min(100%, 265px)" }}
@@ -322,7 +305,7 @@ export default function Home() {
                     <Text variant="body-default-s" onBackground="neutral-weak">{category.description}</Text>
                     <ToolTags tools={category.items} neutral />
                   </Column>
-                </EntryReveal>
+                </Flex>
               ))}
             </Row>
           </Column>
@@ -331,15 +314,9 @@ export default function Home() {
           </Row>
         </Column>
       )}
-      {/* <EntryReveal>
-        <Projects range={[1, 1]} />
-      </EntryReveal> */}
-
-      {/* <Projects range={[2]} /> */}
-      {/* <Mailchimp /> */}
-      <EntryReveal>
+      <Flex fillWidth>
         <ContactForm />
-      </EntryReveal>
+      </Flex>
     </Column>
   );
 }

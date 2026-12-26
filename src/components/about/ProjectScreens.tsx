@@ -1,0 +1,83 @@
+"use client";
+
+import Image from "next/image";
+import { useRef, useState } from "react";
+import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
+import s from "./ProjectScreens.module.scss";
+
+type Props = { company: string; images: { src: string; alt: string }[] };
+
+export function ProjectScreens({ company, images }: Props) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const [index, setIndex] = useState<number | null>(null);
+  const total = images.length;
+  if (!total) return null;
+
+  function move(delta: number) {
+    setIndex(i => i === null ? null : (i + delta + total) % total);
+  }
+
+  return (
+    <div data-reveal="" className={s.gallery}>
+      <div className={s.strip} role="group" aria-label={company + " images"}>
+        {images.map(({ src, alt }, i) => (
+          <button type="button" key={src} aria-haspopup="dialog"
+            aria-label={`Open ${company} image ${i + 1} of ${total}, ${alt}`}
+            onClick={event => {
+              trigger.current = event.currentTarget;
+              setIndex(i);
+              dialog.current?.showModal();
+            }}>
+            <Image src={src} alt="" fill sizes="92px" />
+          </button>
+        ))}
+      </div>
+      <dialog ref={dialog} className={s.dialog} aria-label={company + " gallery"}
+        onClose={() => {
+          setIndex(null);
+          trigger.current?.focus({ preventScroll: true });
+        }}
+        onClick={event => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+        onKeyDown={event => {
+          if (event.key === "ArrowRight") move(1);
+          if (event.key === "ArrowLeft") move(-1);
+        }}>
+        <div className={s.panel}>
+          <div className={s.bar}>
+            <strong>{company}</strong>
+            <button type="button" aria-label="Close gallery" onClick={() => dialog.current?.close()}>
+              <FiX />
+            </button>
+          </div>
+          <div className={s.stage}
+            onTouchStart={({ touches }) => {
+              touch.current = touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+            }}
+            onTouchEnd={({ changedTouches }) => {
+              if (!touch.current) return;
+              const dx = changedTouches[0].clientX - touch.current.x;
+              const dy = changedTouches[0].clientY - touch.current.y;
+              if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+              touch.current = null;
+            }}>
+            {index !== null && (
+              <Image key={images[index].src} src={images[index].src} alt={images[index].alt}
+                fill sizes="96vw" loading="eager" />
+            )}
+          </div>
+          <div className={s.bar}>
+            {total > 1 && <button type="button" aria-label="Previous image" onClick={() => move(-1)}><FiChevronLeft /></button>}
+            <span aria-live="polite" aria-atomic="true">
+              {index !== null && `${index + 1} / ${total} · ${images[index].alt}`}
+            </span>
+            {total > 1 && <button type="button" aria-label="Next image" onClick={() => move(1)}><FiChevronRight /></button>}
+          </div>
+        </div>
+      </dialog>
+    </div>
+  );
+}

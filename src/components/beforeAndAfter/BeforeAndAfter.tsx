@@ -115,7 +115,7 @@ export function BeforeAndAfter({ sidebarDetail, ...props }: BeforeAndAfterProps)
         <SidebarDemo />
       </div>
       <div className={styles.notes}>
-        <h3>Finding your way around Syncaida</h3>
+        <h3 id="syncaida-navigation">Finding your way around Syncaida</h3>
         <dl className={styles.notes}>
           <div>
             <dt>
@@ -196,6 +196,61 @@ const Slider: React.FC<BeforeAndAfterProps> = ({
     setValue(Math.min(HOVER_MAX, Math.max(HOVER_MIN, initial)));
   }, [initial]);
 
+  // Animate the actual mask and divider together without rendering React on every frame.
+  const stopHint = React.useRef<() => void>(() => {});
+  React.useEffect(() => {
+    const el = ref.current;
+    const line = el?.querySelector<HTMLElement>("." + styles.handleLine);
+    const mask = el?.querySelector<HTMLElement>("." + styles.overlayContent);
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!el || !line || !mask || motion.matches || !el.animate || !window.IntersectionObserver) return;
+
+    const images = Array.from(el.querySelectorAll("img"));
+    let visible = false;
+    let done = false;
+    let animations: Animation[] = [];
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .2;
+      if (visible) demonstrate();
+    }, { threshold: .2 });
+
+    function demonstrate() {
+      if (done || !visible || !images.every(img => img.complete && img.naturalWidth)) return;
+      done = true;
+      observer.disconnect();
+      const rest = Math.max(0, Math.min(100, initial * 100));
+      const positions = [rest, Math.min(18, rest), 78, rest];
+      const offsets = [0, .2, .63, 1];
+      const options = { duration: 1450, delay: 120 };
+      const frames = positions.map((v, i) => ({
+        offset: offsets[i], easing: "ease-in-out",
+        ...(vertical ? { top: v + "%" } : { left: v + "%" }),
+      }));
+      animations = [
+        line!.animate(frames, options),
+        mask!.animate(positions.map((v, i) => ({
+          offset: offsets[i], easing: "ease-in-out",
+          clipPath: vertical ? `inset(0 0 ${100 - v}% 0)` : `inset(0 0 0 ${v}%)`,
+        })), options),
+      ];
+    }
+
+    const stop = () => {
+      stopHint.current = () => {};
+      done = true;
+      observer.disconnect();
+      animations.forEach(animation => animation.cancel());
+      animations = [];
+      images.forEach(img => img.removeEventListener("load", demonstrate));
+      motion.removeEventListener("change", stop);
+    };
+    stopHint.current = stop;
+    motion.addEventListener("change", stop);
+    images.forEach(img => img.addEventListener("load", demonstrate));
+    observer.observe(el);
+    return stop;
+  }, [before.src, after.src, initial, vertical]);
+
   // pointer / hover / touch handling
   React.useEffect(() => {
     if (mode !== "Compare") return;
@@ -203,6 +258,7 @@ const Slider: React.FC<BeforeAndAfterProps> = ({
     if (!el) return;
 
     function updateFromEvent(clientX: number, clientY: number) {
+      stopHint.current();
       const rect = el!.getBoundingClientRect();
       let next: number;
       if (vertical) {
@@ -218,6 +274,7 @@ const Slider: React.FC<BeforeAndAfterProps> = ({
     let start: { x: number; y: number } | undefined;
     function onDown(event: PointerEvent) {
       if (!event.isPrimary) return;
+      stopHint.current();
       start = { x: event.clientX, y: event.clientY };
       el?.setPointerCapture(event.pointerId);
     }
@@ -275,6 +332,20 @@ const Slider: React.FC<BeforeAndAfterProps> = ({
       className={classNames(styles.container, vertical && styles.vertical, className)}
       style={containerStyle}
       data-mode={mode}
+      role={mode === "Compare" ? "slider" : undefined}
+      tabIndex={mode === "Compare" ? 0 : undefined}
+      aria-label={frameTitle || before.alt || "Compare images"}
+      aria-orientation={mode === "Compare" ? orientation : undefined}
+      aria-valuenow={mode === "Compare" ? Math.round(value * 100) : undefined}
+      onFocus={() => stopHint.current()}
+      onKeyDown={event => {
+        const change = { ArrowLeft: -.05, ArrowRight: .05, ArrowDown: -.05, ArrowUp: .05,
+          Home: -1, End: 1 }[event.key];
+        if (change === undefined || mode !== "Compare") return;
+        event.preventDefault();
+        stopHint.current();
+        setValue(v => Math.max(0, Math.min(1, v + change)));
+      }}
       {...rest}
     >
       <div className={styles.base} aria-label={before.label || "Before"}>
@@ -332,6 +403,7 @@ const Slider: React.FC<BeforeAndAfterProps> = ({
                   type="button"
                   aria-pressed={mode === choice}
                   onClick={() => {
+                    stopHint.current();
                     setMode(choice);
                     setValue(choice === "Before" ? 1 : choice === "After" ? 0 : initial);
                   }}

@@ -31,7 +31,7 @@ export function TaskBoard({ compact = false }: { compact?: boolean }) {
     .sort((a,b) => a.name.localeCompare(b.name) * (ascending ? 1 : -1));
 
   return (
-    <div className={s.board}>
+    <div className={s.board} data-reveal={compact ? "" : undefined}>
       {!compact && (
         <div ref={modes} className={s.states} role="group" aria-label="Simulate a table state">
           {states.map(mode => (

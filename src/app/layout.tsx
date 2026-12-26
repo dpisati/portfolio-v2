@@ -164,6 +164,7 @@ export default async function RootLayout({
             zIndex={0}
             fillWidth
             padding="l"
+            className="portfolio-content"
             s={{ paddingBottom: "128" }}
             horizontal="center"
             flex={1}

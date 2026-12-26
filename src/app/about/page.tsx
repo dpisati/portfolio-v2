@@ -3,7 +3,8 @@ import Image from "next/image";
 import SkillIcon from "@/components/SkillIcon";
 import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
-import { EnlargeableMedia } from "@/components/media/EnlargeableMedia";
+import { RevealSequence } from "../EntryReveal";
+import { ProjectScreens } from "@/components/about/ProjectScreens";
 import { about, baseURL, person, social } from "@/resources";
 import { getProject } from "@/resources/projects";
 import { ToolTags } from "@/components/projects/ToolTags";
@@ -42,6 +43,27 @@ export async function generateMetadata() {
   });
 }
 
+function screensFor(slug: string) {
+  const project = getProject(slug);
+  if (project) {
+    const pairs = project.beforeAfter ?? [];
+    return [
+      ...pairs.map(item => ({ src: item.after, alt: item.description + " — after" })),
+      { src: project.coverImage, alt: project.title + " overview" },
+      ...pairs.map(item => ({ src: item.before, alt: item.description + " — before" })),
+      ...(project.gallery ?? []).map(({ src, alt }) => ({ src, alt })),
+    ];
+  }
+  if (slug === "joinery-scene") return [
+    { src: "/images/projects/joinery-scene-main.png", alt: "Cabinet design in CAD" },
+    { src: "/images/projects/mkt/joinery-scene/js-1.png", alt: "Joinery Scene stationery and charts" },
+  ];
+  if (slug === "promob") return [
+    { src: "/images/projects/promob-main.png", alt: "Kitchen plan and interior render" },
+  ];
+  return [];
+}
+
 export default function About() {
   const structure = [
     {
@@ -67,6 +89,7 @@ export default function About() {
   ];
   return (
     <Column maxWidth="m">
+      <RevealSequence />
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -95,7 +118,7 @@ export default function About() {
       <Row fillWidth s={{ direction: "column" }} horizontal="center">
         {about.avatar.display && (
           <Column
-            className={styles.avatar}
+            className={styles.avatar} data-reveal=""
             top="64"
             fitHeight
             position="sticky"
@@ -126,7 +149,7 @@ export default function About() {
         )}
         <Column className={styles.blockAlign} flex={9} maxWidth={40} paddingBottom="128">
           <Column
-            className={styles.identity}
+            className={styles.identity} data-reveal=""
             id={about.intro.title}
             fillWidth
             minHeight="160"
@@ -213,14 +236,14 @@ export default function About() {
           </Column>
 
           {about.intro.display && (
-            <Column className={styles.bio} textVariant="body-default-l" fillWidth gap="m" marginBottom="xl">
+            <Column data-reveal="" className={styles.bio} textVariant="body-default-l" fillWidth gap="m" marginBottom="xl">
               <span>{about.intro.description}</span>
             </Column>
           )}
 
           {about.work.display && (
             <>
-              <Heading as="h2" id={about.work.title} variant="display-strong-s" marginBottom="m">
+              <Heading data-reveal="" as="h2" id={about.work.title} variant="display-strong-s" marginBottom="m">
                 {about.work.title}
               </Heading>
               <Column fillWidth gap="40" marginBottom="48">
@@ -230,27 +253,29 @@ export default function About() {
                     fillWidth
                     marginTop={index === 0 ? undefined : "48"}
                   >
-                    <Row className={styles.employer} fillWidth horizontal="between" vertical="end">
-                      <Text id={experience.company} variant="heading-strong-l">
-                        {experience.company}
+                    <Column data-reveal="" fillWidth>
+                      <Row className={styles.employer} fillWidth horizontal="between" vertical="end">
+                        <Text id={experience.company} variant="heading-strong-l">
+                          {experience.company}
+                        </Text>
+                        <Text variant="heading-default-xs" onBackground="neutral-weak">
+                          {experience.timeframe}
+                        </Text>
+                      </Row>
+                      <Text variant="body-default-s" onBackground="brand-weak" marginBottom="m">
+                        {experience.role}
                       </Text>
-                      <Text variant="heading-default-xs" onBackground="neutral-weak">
-                        {experience.timeframe}
-                      </Text>
-                    </Row>
-                    <Text variant="body-default-s" onBackground="brand-weak" marginBottom="m">
-                      {experience.role}
-                    </Text>
-                    {experience.slug && getProject(experience.slug) && (
-                      <SmartLink
-                        href={`/projects/${experience.slug}`}
-                        suffixIcon="arrowRight"
-                        style={{ width: "fit-content", marginBottom: "var(--static-space-16)" }}
-                      >
-                        <Text variant="label-strong-s">View case study</Text>
-                      </SmartLink>
-                    )}
-                    <Column as="div" gap="16">
+                      {experience.slug && getProject(experience.slug) && (
+                        <SmartLink
+                          href={`/projects/${experience.slug}`}
+                          suffixIcon="arrowRight"
+                          style={{ width: "fit-content", marginBottom: "var(--static-space-16)" }}
+                        >
+                          <Text variant="label-strong-s">View case study</Text>
+                        </SmartLink>
+                      )}
+                    </Column>
+                    <Column data-reveal="" as="div" gap="16">
                       {experience.achievements.map(
                         (achievement: React.ReactNode, index: number) => (
                           <Text
@@ -263,29 +288,12 @@ export default function About() {
                         ),
                       )}
                     </Column>
-                    {experience.tools && experience.tools.length > 0 && (
-                      <Row wrap gap="8" paddingTop="16" paddingLeft="4">
-                        <ToolTags tools={experience.tools} size="l" />
-                      </Row>
+                    {experience.slug && (
+                      <ProjectScreens company={experience.company} images={screensFor(experience.slug)} />
                     )}
-                    {experience.images && experience.images.length > 0 && (
-                      <Row fillWidth paddingTop="m" paddingLeft="40" gap="12" wrap>
-                        {experience.images.map((image, index) => (
-                          <Row
-                            key={index}
-                            border="neutral-medium"
-                            radius="m"
-                            minWidth={image.width}
-                            height={image.height}
-                          >
-                            <EnlargeableMedia
-                              radius="m"
-                              sizes={`${image.width}rem`}
-                              alt={image.alt}
-                              src={image.src}
-                            />
-                          </Row>
-                        ))}
+                    {experience.tools && experience.tools.length > 0 && (
+                      <Row data-reveal="" wrap gap="8" paddingTop="16" paddingLeft="4">
+                        <ToolTags tools={experience.tools} size="l" />
                       </Row>
                     )}
                   </Column>
@@ -297,7 +305,7 @@ export default function About() {
           {about.studies.display && (
             <>
               <Heading
-                as="h2"
+                data-reveal="" as="h2"
                 id={about.studies.title}
                 variant="display-strong-s"
                 marginBottom="m"
@@ -307,7 +315,7 @@ export default function About() {
               </Heading>
               <Column fillWidth gap="l" marginBottom="40">
                 {about.studies.institutions.map((institution, index) => (
-                  <Row key={`${institution.name}-${index}`} fillWidth gap="16" vertical="start">
+                  <Row data-reveal="" key={`${institution.name}-${index}`} fillWidth gap="16" vertical="start">
                     <Image
                       src={institution.logo}
                       alt=""
@@ -333,7 +341,7 @@ export default function About() {
           {about.technical.display && (
             <>
               <Heading
-                as="h2"
+                data-reveal="" as="h2"
                 id={about.technical.title}
                 variant="display-strong-s"
                 marginBottom="40"
@@ -341,7 +349,7 @@ export default function About() {
               >
                 {about.technical.title}
               </Heading>
-              <Column fillWidth gap="16" marginBottom="64">
+              <Column data-reveal="" fillWidth gap="16" marginBottom="64">
                 <Heading as="h3" variant="heading-strong-m">
                   Working with AI agents
                 </Heading>
@@ -368,10 +376,10 @@ export default function About() {
                   ))}
                 </ul>
               </Column>
-              <Heading as="h3" variant="heading-strong-m" marginBottom="24">
+              <Heading data-reveal="" as="h3" variant="heading-strong-m" marginBottom="24">
                 Design & development
               </Heading>
-              <ul className={styles.developmentSkills}>
+              <ul data-reveal="" className={styles.developmentSkills}>
                 {about.technical.skills.map(({ title, src }) => (
                   <li key={title}>
                     <SkillIcon title={title} src={src} />
