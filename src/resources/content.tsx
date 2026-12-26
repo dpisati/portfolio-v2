@@ -10,7 +10,6 @@ import type {
   Social,
   Work,
 } from "@/types";
-import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
   firstName: "Daniel",
@@ -56,19 +55,6 @@ const home: Home = {
   title: `${person.name} | UX Designer and Frontend Developer`,
   description: `Explore Daniel Pisati’s UX design and frontend development work, from Figma prototypes to React and TypeScript applications for business teams.`,
   headline: <>UX Designer and Frontend Developer</>,
-  featured: {
-    display: false,
-    title: (
-      <Row gap="12" vertical="center">
-        <strong className="ml-4">Once UI</strong>{" "}
-        <Line background="brand-alpha-strong" vert height="20" />
-        <Text marginRight="4" onBackground="brand-medium">
-          Featured work
-        </Text>
-      </Row>
-    ),
-    href: "/work/building-once-ui-a-customizable-design-system",
-  },
   subline: <>UX design, frontend development and AI-assisted implementation.</>,
   quickPitch: (
     <>
