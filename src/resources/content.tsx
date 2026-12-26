@@ -212,12 +212,15 @@ const about: About = {
         <p>I’m a <span className="mindset-highlight">designer-turned-developer</span> who loves the space where “how it looks” meets “how it works.”</p>
         <p>
           After graduating in Product Design, I spent <span className="mindset-highlight">ten years working as a designer</span>.
-          While designing furniture, I wrote my first bit of JavaScript to help get order details
-          from the showroom to the factory. That’s how I discovered another way to do what I love most
-          — solve problems.
+          While designing furniture, I wrote my first JavaScript algorithm to help the factory import
+          orders from franchise stores with more detail and accuracy. That’s how I found another way to do
+          what I love most: <span className="mindset-highlight">solve problems</span>.
         </p>
         <p>
-          That little script led to my first freelance projects. I’ve now worked as a developer for over five years. I combine <span className="mindset-highlight">UX design with development</span> to make everyday tasks easier for the people using the software I build.
+          That first script led to freelance projects, and I’ve now worked as a developer for over five years.
+          I combine <span className="mindset-highlight">UX design with development</span> to take a feature from a rough sketch to a working interface.
+          I build reusable components, connect them to APIs and test the flow in the app. Seeing how it
+          works with real data often changes what I thought was a good idea on paper.
         </p>
       </>
     ),
@@ -241,7 +244,7 @@ const about: About = {
         logo: "/images/tools/google.png",
         description: (
           <>
-            Google (2023). I practised interviewing people, sketching ideas and testing prototypes.
+            Google (2023). I deepened my understanding of UX principles, common interaction patterns and how feedback shapes each cycle of design, testing and refinement.
           </>
         ),
       },
@@ -260,39 +263,39 @@ const about: About = {
     display: true, // set to false to hide this section
     title: "Technical skills",
     skills: [
-      { title: "Figma", src: "/images/icons/figma.png" },
-      { title: "Layout", src: "/images/icons/ui-ux.png" },
-      { title: "Wireframing", src: "/images/icons/wireframing.png" },
-      { title: "Prototyping", src: "/images/icons/prototyping.png" },
-      { title: "Responsive design", src: "/images/icons/responsive.png" },
-      { title: "HTML", src: "/images/icons/html.png" },
-      { title: "CSS", src: "/images/icons/css.png" },
-      { title: "Sass", src: "/images/icons/sass.png" },
-      { title: "CSS Modules" },
-      { title: "Tailwind CSS", src: "/images/icons/tailwind.png" },
-      { title: "Emotion CSS", src: "/images/icons/emotion.png" },
-      { title: "Material UI", src: "/images/icons/mui.png" },
-      { title: "JavaScript", src: "/images/icons/javascript.png" },
-      { title: "TypeScript", src: "/images/icons/typescript.png" },
-      { title: "React", src: "/images/icons/react.png" },
-      { title: "Next.js" },
-      { title: "Redux", src: "/images/tools/redux-original.svg" },
-      { title: "Storybook", src: "/images/tools/storybook-original.svg" },
-      { title: "Node.js", src: "/images/tools/nodejs-original.svg" },
-      { title: "Express" },
-      { title: "Go", src: "/images/tools/go.svg" },
-      { title: "Python", src: "/images/tools/python.svg" },
-      { title: "GraphQL", src: "/images/icons/graphql.png" },
-      { title: "REST APIs" },
-      { title: "PostgreSQL", src: "/images/tools/postgresql-original.svg" },
-      { title: "Firebase", src: "/images/tools/firebase-original.svg" },
-      { title: "AWS" },
-      { title: "Docker", src: "/images/tools/docker.svg" },
-      { title: "Git", src: "/images/icons/git.png" },
-      { title: "GitHub" },
-      { title: "VS Code", src: "/images/tools/vscode-original.svg" },
-      { title: "Jest", src: "/images/tools/jest-plain.svg" },
-      { title: "Playwright", src: "/images/tools/playwright-original.svg" },
+      { title: "Figma", src: "/images/icons/figma.png", description: "Figma is a shared design space where I compare layouts and test interactions with the team before building them." },
+      { title: "Layout", src: "/images/icons/ui-ux.png", description: "I use spacing, alignment and visual hierarchy to help people see what matters first on a busy screen." },
+      { title: "Wireframing", src: "/images/icons/wireframing.png", description: "Wireframes are simple sketches of a screen. They help me work out what goes where before refining the visual details." },
+      { title: "Prototyping", src: "/images/icons/prototyping.png", description: "A prototype lets people try a flow early. I use it to spot confusing steps while changes are still easy to make." },
+      { title: "Responsive design", src: "/images/icons/responsive.png", description: "I adapt layouts and controls to different screen sizes so a task works as well on a phone as on a laptop." },
+      { title: "HTML", src: "/images/icons/html.png", description: "HTML gives pages their structure. I use meaningful headings, links and labels so people can navigate with assistive technology." },
+      { title: "CSS", src: "/images/icons/css.png", description: "CSS controls how a page looks and adapts. I use it to translate design decisions into layouts, colours and motion." },
+      { title: "Sass", src: "/images/icons/sass.png", description: "Sass adds reusable patterns to CSS. It helps me keep styles consistent across similar components." },
+      { title: "CSS Modules", description: "CSS Modules scope styles to a component so changing one screen is less likely to affect another." },
+      { title: "Tailwind CSS", src: "/images/icons/tailwind.png", description: "Tailwind provides small styling classes that let me try spacing and layout changes directly in a working interface." },
+      { title: "Emotion CSS", src: "/images/icons/emotion.png", description: "Emotion lets me write styles in JavaScript so a component’s appearance can respond to its state or theme." },
+      { title: "Material UI", src: "/images/icons/mui.png", description: "Material UI provides ready-made React controls. I adapt them to the product so forms and menus feel consistent." },
+      { title: "JavaScript", src: "/images/icons/javascript.png", description: "JavaScript makes interfaces interactive. I use it to respond to actions and update what people see on screen." },
+      { title: "TypeScript", src: "/images/icons/typescript.png", description: "TypeScript checks the shape of data as I code. It helps catch mistakes before they turn into broken interactions." },
+      { title: "React", src: "/images/icons/react.png", description: "React lets me build screens from reusable pieces, so the same control can behave consistently across a product." },
+      { title: "Next.js", description: "Next.js handles routing and rendering for React apps. I use it to serve pages quickly and make them easy to share." },
+      { title: "Redux", src: "/images/tools/redux-original.svg", description: "Redux keeps shared application data in one place, so different parts of a screen stay in sync." },
+      { title: "Storybook", src: "/images/tools/storybook-original.svg", description: "Storybook displays components in isolation. I can check loading, empty and error states without recreating each situation in the app." },
+      { title: "Node.js", src: "/images/tools/nodejs-original.svg", description: "Node.js runs JavaScript on the server. I use it to build services that supply data to the interface." },
+      { title: "Express", description: "Express helps define how a server responds to requests, such as retrieving the data behind a map." },
+      { title: "Go", src: "/images/tools/go.svg", description: "Go is a programming language for building services. It helps me work on the server logic behind a user action." },
+      { title: "Python", src: "/images/tools/python.svg", description: "Python is useful for automating repetitive work and processing data before it reaches the interface." },
+      { title: "GraphQL", src: "/images/icons/graphql.png", description: "GraphQL lets a screen request the specific data it needs, such as a task’s title, owner and due date." },
+      { title: "REST APIs", description: "REST APIs let an interface communicate with a server through predictable requests to load, save or update information." },
+      { title: "PostgreSQL", src: "/images/tools/postgresql-original.svg", description: "PostgreSQL stores related records in a database. I use queries to bring together the information a screen needs." },
+      { title: "Firebase", src: "/images/tools/firebase-original.svg", description: "Firebase provides services such as sign-in and data storage, which help me build working prototypes quickly." },
+      { title: "AWS", description: "Amazon Web Services provides cloud infrastructure for running applications and storing the data they use." },
+      { title: "Docker", src: "/images/tools/docker.svg", description: "Docker packages a service with its dependencies so the team can run it in a consistent environment." },
+      { title: "Git", src: "/images/icons/git.png", description: "Git tracks changes to code. I can explore an idea on a separate branch and return to an earlier version if needed." },
+      { title: "GitHub", description: "GitHub gives the team a shared place to discuss changes, run checks and bring work together." },
+      { title: "VS Code", src: "/images/tools/vscode-original.svg", description: "Visual Studio Code is the editor where I navigate projects, write code and track down bugs." },
+      { title: "Jest", src: "/images/tools/jest-plain.svg", description: "Jest runs automated tests on individual pieces of code so I can catch unexpected changes in behaviour." },
+      { title: "Playwright", src: "/images/tools/playwright-original.svg", description: "Playwright tests tasks in real browsers, such as filling out a form and checking that the right confirmation appears." },
     ],
   },
 };

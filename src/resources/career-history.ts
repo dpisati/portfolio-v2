@@ -30,7 +30,7 @@ export const careerHistory: LegacyCareerEntry[] = [
   {
     year: "Dec 2023 – Sep 2026",
     slug: "proworkflow",
-    milestone: "I helped long-time users make the move from Classic to Nexus.",
+    milestone: "I redesigned ProWorkflow’s interface for Nexus, keeping the familiar workflows people had relied on for years in Classic.",
     company: "ProWorkflow",
     title: "UX Designer and Frontend Developer",
     description:
@@ -92,7 +92,7 @@ export const careerHistory: LegacyCareerEntry[] = [
   },
   {
     slug: "urban-intelligence",
-    milestone: "My work grew to include the APIs behind the screens I designed.",
+    milestone: "My full-stack work and UX design made risk data easier to explore and helped win our first customers.",
     year: "Mar 2023 - Dec 2023",
     company: "Urban Intelligence",
     title: "UI/UX Designer and Fullstack Developer",
@@ -183,7 +183,7 @@ export const careerHistory: LegacyCareerEntry[] = [
   },
   {
     slug: "motorly",
-    milestone: "While still designing furniture, I took on a freelance contract to try frontend work with a client.",
+    milestone: "While still designing furniture, I\u00a0took on a freelance contract to try frontend work with a client.",
     year: "Mar 2021 - Sep 2021",
     company: "Motorly",
     title: "Frontend Developer / UI/UX Designer",
@@ -251,7 +251,7 @@ export const careerHistory: LegacyCareerEntry[] = [
   },
   {
     slug: "aecom",
-    milestone: "I learnt to turn engineering ideas into precise drawings.",
+    milestone: "I started my career as a drafting intern at AECOM.",
     year: "Nov 2008 - Dec 2009",
     company: "AECOM",
     title: "Drafter",

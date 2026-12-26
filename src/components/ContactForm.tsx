@@ -202,96 +202,104 @@ export function ContactForm({ ...flex }: ContactFormProps) {
               {disabled ? "Sending your message…" : result?.detail}
             </span>
             <div className={feedback.fields} inert={!!result} aria-busy={disabled}>
-              <Column fillWidth gap="4">
-                <input
-                  type="text"
-                  name="website"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  className="contact-trap"
-                />
-                <Input
-                  id="contact-name"
-                  name="name"
-                  label="Name"
-                  maxLength={limits.name}
-                  disabled={!ready || disabled}
-                  aria-invalid={Boolean(errors.name)}
-                  onBlur={() => checkField("name")}
-                  autoComplete="name"
-                  value={form.name}
-                  required
-                  onChange={(e) => update("name", e.target.value)}
-                  aria-describedby="contact-name-hint"
-                />
-                <span
-                  className="contact-feedback"
-                  id="contact-name-hint"
-                  data-error={!!errors.name}
-                  aria-live="polite"
-                >
-                  {errors.name}
-                </span>
-                <Input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  label="Email"
-                  maxLength={limits.email}
-                  disabled={!ready || disabled}
-                  aria-invalid={Boolean(errors.email)}
-                  onBlur={() => checkField("email")}
-                  autoComplete="email"
-                  value={form.email}
-                  required
-                  onChange={(e) => update("email", e.target.value)}
-                  aria-describedby="contact-email-hint"
-                />
-                <span
-                  className="contact-feedback"
-                  id="contact-email-hint"
-                  data-error={!!errors.email}
-                  aria-live="polite"
-                >
-                  {errors.email}
-                </span>
-                <Textarea
-                  id="contact-message"
-                  name="message"
-                  label="Message"
-                  maxLength={limits.message}
-                  disabled={!ready || disabled}
-                  aria-invalid={Boolean(errors.message)}
-                  onBlur={() => checkField("message")}
-                  value={form.message}
-                  required
-                  rows={5}
-                  onChange={(e: any) => update("message", e.target.value)}
-                  aria-describedby="contact-message-hint contact-count"
-                />
-                <div className={feedback.messageMeta}>
+              {/* Extensions can insert icons into server-rendered inputs before hydration. */}
+              {ready ? (
+                <Column fillWidth gap="4">
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="contact-trap"
+                  />
+                  <Input
+                    id="contact-name"
+                    data-lpignore="true"
+                    name="name"
+                    label="Name"
+                    maxLength={limits.name}
+                    disabled={disabled}
+                    aria-invalid={Boolean(errors.name)}
+                    onBlur={() => checkField("name")}
+                    autoComplete="name"
+                    value={form.name}
+                    required
+                    onChange={(e) => update("name", e.target.value)}
+                    aria-describedby="contact-name-hint"
+                  />
                   <span
                     className="contact-feedback"
-                    id="contact-message-hint"
-                    data-error={!!errors.message}
+                    id="contact-name-hint"
+                    data-error={!!errors.name}
                     aria-live="polite"
                   >
-                    {errors.message || (enough ? "Minimum met · 2 links max" : (
-                      <>20 <span className={feedback.fullHint}>characters minimum</span>
-                        <span className={feedback.shortHint}>chars min</span> · 2 links max</>
-                    ))}
+                    {errors.name}
                   </span>
-                  <span id="contact-count" className={feedback.count}>
-                    {enough ? form.message.length : count}/{enough ? "3,000" : limits.minMessage}
+                  <Input
+                    id="contact-email"
+                    data-lpignore="true"
+                    name="email"
+                    type="email"
+                    label="Email"
+                    maxLength={limits.email}
+                    disabled={disabled}
+                    aria-invalid={Boolean(errors.email)}
+                    onBlur={() => checkField("email")}
+                    autoComplete="email"
+                    value={form.email}
+                    required
+                    onChange={(e) => update("email", e.target.value)}
+                    aria-describedby="contact-email-hint"
+                  />
+                  <span
+                    className="contact-feedback"
+                    id="contact-email-hint"
+                    data-error={!!errors.email}
+                    aria-live="polite"
+                  >
+                    {errors.email}
                   </span>
-                </div>
-                <Row height="48" vertical="center" marginTop="12">
-                  <Button type="submit" size="m" fillWidth disabled={!ready || disabled}>
-                    {disabled ? <span className={feedback.sending}>Sending…</span> : "Send Message"}
-                  </Button>
-                </Row>
-              </Column>
+                  <Textarea
+                    id="contact-message"
+                    data-lpignore="true"
+                    name="message"
+                    label="Message"
+                    maxLength={limits.message}
+                    disabled={disabled}
+                    aria-invalid={Boolean(errors.message)}
+                    onBlur={() => checkField("message")}
+                    value={form.message}
+                    required
+                    rows={5}
+                    onChange={(e: any) => update("message", e.target.value)}
+                    aria-describedby="contact-message-hint contact-count"
+                  />
+                  <div className={feedback.messageMeta}>
+                    <span
+                      className="contact-feedback"
+                      id="contact-message-hint"
+                      data-error={!!errors.message}
+                      aria-live="polite"
+                    >
+                      {errors.message || (enough ? "Minimum met · 2 links max" : (
+                        <>20 <span className={feedback.fullHint}>characters minimum</span>
+                          <span className={feedback.shortHint}>chars min</span> · 2 links max</>
+                      ))}
+                    </span>
+                    <span id="contact-count" className={feedback.count}>
+                      {enough ? form.message.length : count}/{enough ? "3,000" : limits.minMessage}
+                    </span>
+                  </div>
+                  <Row height="48" vertical="center" marginTop="12">
+                    <Button type="submit" size="m" fillWidth disabled={disabled}>
+                      {disabled ? <span className={feedback.sending}>Sending…</span> : "Send Message"}
+                    </Button>
+                  </Row>
+                </Column>
+              ) : (
+                <div className={feedback.placeholder} aria-hidden="true" />
+              )}
             </div>
             {result && (
               <div className={feedback.result + (status === "success" ? "" : " " + feedback.problem)}>

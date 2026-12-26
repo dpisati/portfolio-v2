@@ -1,3 +1,4 @@
+import { SkillTip } from "@/components/about/SkillTip";
 import { FiGitBranch, FiSliders, FiCheckSquare } from "react-icons/fi";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,12 +27,12 @@ import {
 import React from "react";
 
 const agentSkills = [
-  { title: "Claude", src: "/images/tools/claude.svg" },
-  { title: "Codex", src: "/images/tools/codex.svg" },
-  { title: "MCP", src: "/images/tools/mcp.svg" },
-  { title: "Agent harnesses", icon: FiSliders },
-  { title: "Multi-agent coordination", icon: FiGitBranch },
-  { title: "Code & UI review", icon: FiCheckSquare },
+  { title: "Claude", src: "/images/tools/claude.svg", description: "Claude is an AI assistant. I use it to explore different ways an interface could work before settling on a design." },
+  { title: "Codex", src: "/images/tools/codex.svg", description: "Codex is a coding agent. I use it to turn ideas into working changes I can try in the app." },
+  { title: "MCP", src: "/images/tools/mcp.svg", description: "Model Context Protocol connects AI assistants to tools and data so they can work with the project’s actual context." },
+  { title: "Agent harnesses", icon: FiSliders, description: "A harness sets the rules, tools and checks for an AI agent. I use it to keep changes within the scope of a task." },
+  { title: "Multi-agent coordination", icon: FiGitBranch, description: "I divide a larger task between agents so independent parts can progress together, then check how they fit." },
+  { title: "Code & UI review", icon: FiCheckSquare, description: "I use automated checks and try the finished flow in the browser to catch differences between the design and the working interface." },
 ];
 
 export async function generateMetadata() {
@@ -289,6 +290,12 @@ export default function About() {
                           <Text data-reveal="" id={experience.company} variant="heading-strong-l">
                             {experience.company}
                           </Text>
+                          <Text data-reveal="" className={styles.dates} variant="body-default-s" onBackground="neutral-weak">
+                            {experience.timeframe}
+                          </Text>
+                          <Text data-reveal="" className={styles.jobTitle} variant="body-default-s" onBackground="brand-weak">
+                            {experience.role}
+                          </Text>
                           {projectHref && (
                             <Link className={styles.caseLink} href={projectHref}
                               aria-label={`View case study for ${experience.company}`}>
@@ -296,14 +303,6 @@ export default function About() {
                             </Link>
                           )}
                         </div>
-                        <Column data-reveal="" fillWidth gap="4" marginBottom="16">
-                          <Text variant="body-default-s" onBackground="brand-weak">
-                            {experience.role}
-                          </Text>
-                          <Text variant="body-default-s" onBackground="neutral-weak">
-                            {experience.timeframe}
-                          </Text>
-                        </Column>
                         <Column data-reveal="" as="div" gap="16">
                           {experience.achievements.map(
                             (achievement: React.ReactNode, index: number) => (
@@ -396,8 +395,8 @@ export default function About() {
                   and try the whole flow myself.
                 </Text>
                 <ul className={styles.agentSkills}>
-                  {agentSkills.map(({ title, src, icon: Symbol }) => (
-                    <li key={title}>
+                  {agentSkills.map(({ title, src, description, icon: Symbol }) => (
+                    <SkillTip key={title} title={title} description={description}>
                       <span className={styles.skillSlot} aria-hidden>
                         {Symbol ? (
                           <Symbol size={28} />
@@ -408,7 +407,7 @@ export default function About() {
                       <Text variant="body-default-m" wrap="balance" align="center">
                         {title}
                       </Text>
-                    </li>
+                    </SkillTip>
                   ))}
                 </ul>
               </Column>
@@ -416,13 +415,13 @@ export default function About() {
                 Design & development
               </Heading>
               <ul data-reveal="" className={styles.developmentSkills}>
-                {about.technical.skills.map(({ title, src }) => (
-                  <li key={title}>
+                {about.technical.skills.map(({ title, src, description }) => (
+                  <SkillTip key={title} title={title} description={description}>
                     <SkillIcon title={title} src={src} />
                     <Text variant="body-default-m" align="center" wrap="balance">
                       {title}
                     </Text>
-                  </li>
+                  </SkillTip>
                 ))}
               </ul>
             </>

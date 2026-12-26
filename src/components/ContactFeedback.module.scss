@@ -156,3 +156,9 @@
   .fullHint { display: none; }
   .shortHint { display: inline; }
 }
+
+// Reserve the form's footprint until the browser can accept input.
+.placeholder {
+  height: 21.5rem;
+  @media (max-width: 364px) { height: 23rem; }
+}

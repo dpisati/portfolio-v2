@@ -16,6 +16,7 @@ import {
   Text,
 } from "@once-ui-system/core";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "./page.module.scss";
 
@@ -92,7 +93,7 @@ export default async function ProjectCaseStudy({
   }
 
   return (
-    <Column as="section" maxWidth="l" horizontal="center" gap="xl" paddingTop="24">
+    <Column as="section" maxWidth="l" horizontal="center" gap="xl" paddingTop="12">
       <Schema
         as="article"
         baseURL={baseURL}
@@ -109,12 +110,18 @@ export default async function ProjectCaseStudy({
 
       {/* Header */}
       <Column maxWidth="s" horizontal="center" align="center" gap="16">
-        <SmartLink href={projectsPage.path}>
-          <Text variant="label-strong-xl">← Back to {projectsPage.title}</Text>
-        </SmartLink>
-        <Text variant="label-default-s" onBackground="neutral-weak">
-          {project.timeframe}
-        </Text>
+        <div className={styles.projectNav}>
+          <Link href={projectsPage.path} className={styles.backButton}>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 12H4m7-7-7 7 7 7" />
+            </svg>
+            Back to all projects
+          </Link>
+          <Text variant="label-default-s" onBackground="neutral-weak">
+            {project.timeframe}
+          </Text>
+        </div>
         <Heading variant="display-strong-m" align="center" wrap="balance">
           {project.title}
         </Heading>
