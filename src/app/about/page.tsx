@@ -43,11 +43,20 @@ export async function generateMetadata() {
   });
 }
 
+// Lead each carousel with four distinct views for the inline previews.
+const featuredScreens: Record<string, string[]> = {
+  syncaida: ["current-workboard-table.webp", "current-task.webp", "current-builder.webp", "syncaida-now.webp"],
+  proworkflow: ["File8.png", "File9.png", "File10.png", "nexus-mobile.png"],
+  "urban-intelligence": ["01_A.png", "02_A.png", "03_A.png", "03.png"],
+};
+
 function screensFor(slug: string) {
   const project = getProject(slug);
   if (project) {
     const pairs = project.beforeAfter ?? [];
     const excluded = new Set(pairs.map(item => item.before));
+    const featured = new Set(featuredScreens[slug]);
+    const priority = (src: string) => Number(featured.has(src.split("/").pop() ?? ""));
     return [
       ...pairs.map(item => ({ src: item.after, alt: item.description + " — after" })),
       { src: project.coverImage, alt: project.title + " overview" },
@@ -56,7 +65,7 @@ function screensFor(slug: string) {
       if (excluded.has(src)) return false;
       excluded.add(src);
       return true;
-    });
+    }).sort((a, b) => priority(b.src) - priority(a.src));
   }
   if (slug === "joinery-scene") return [
     { src: "/images/projects/joinery-scene-main.png", alt: "Cabinet design in CAD" },
@@ -293,7 +302,11 @@ export default function About() {
                       )}
                     </Column>
                     {experience.slug && (
-                      <ProjectScreens company={experience.company} images={screensFor(experience.slug)} />
+                      <ProjectScreens
+                        company={experience.company}
+                        images={screensFor(experience.slug)}
+                        projectHref={getProject(experience.slug) ? `/projects/${experience.slug}` : undefined}
+                      />
                     )}
                     {experience.tools && experience.tools.length > 0 && (
                       <Row data-reveal="" wrap gap="8" paddingTop="16" paddingLeft="4">

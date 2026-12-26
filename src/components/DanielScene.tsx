@@ -1,4 +1,5 @@
 import Image from "next/image";
+import contactAvatar from "../../public/images/daniel-contact.webp";
 import { FiMail, FiMessageCircle, FiHeart, FiUsers, FiMessageSquare } from "react-icons/fi";
 import styles from "./DanielScene.module.scss";
 
@@ -14,7 +15,7 @@ export function DanielScene({ scene }: { scene: "hero" | "design" | "contact" })
             ? "224px"
             : "(max-width: 768px) 272px, (max-width: 1024px) 42vw, 448px"
         }
-        src={"/images/daniel-" + scene + ".webp"}
+        src={scene === "contact" ? contactAvatar : "/images/daniel-" + scene + ".webp"}
         alt=""
         preload={scene === "hero"}
       />

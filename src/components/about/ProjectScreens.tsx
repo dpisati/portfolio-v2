@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 import s from "./ProjectScreens.module.scss";
 
-type Props = { company: string; images: { src: string; alt: string }[] };
+type Props = { company: string; projectHref?: string; images: { src: string; alt: string }[] };
 
-export function ProjectScreens({ company, images }: Props) {
+export function ProjectScreens({ company, images, projectHref }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -22,7 +23,7 @@ export function ProjectScreens({ company, images }: Props) {
   return (
     <div data-reveal="" className={s.gallery}>
       <div className={s.strip} role="group" aria-label={company + " images"}>
-        {images.map(({ src, alt }, i) => (
+        {images.slice(0, 4).map(({ src, alt }, i) => (
           <button type="button" key={src} aria-haspopup="dialog"
             aria-label={`Open ${company} image ${i + 1} of ${total}, ${alt}`}
             onClick={event => {
@@ -30,7 +31,8 @@ export function ProjectScreens({ company, images }: Props) {
               setIndex(i);
               dialog.current?.showModal();
             }}>
-            <Image src={src} alt="" fill sizes="92px" />
+            <Image src={src} alt="" fill sizes="(max-width: 520px) 42vw, 120px" />
+            {i === 3 && total > 4 && <span aria-hidden="true" className={s.count}>+{total - 4}</span>}
           </button>
         ))}
       </div>
@@ -48,7 +50,14 @@ export function ProjectScreens({ company, images }: Props) {
         }}>
         <div className={s.panel}>
           <div className={s.bar}>
-            <strong>{company}</strong>
+            <div className={s.title}>
+              <strong>{company}</strong>
+              {projectHref && (
+                <Link href={projectHref} onClick={() => dialog.current?.close()}>
+                  View project details <span aria-hidden="true">→</span>
+                </Link>
+              )}
+            </div>
             <button type="button" aria-label="Close gallery" onClick={() => dialog.current?.close()}>
               <FiX />
             </button>
@@ -66,7 +75,7 @@ export function ProjectScreens({ company, images }: Props) {
             }}>
             {index !== null && (
               <Image key={images[index].src} src={images[index].src} alt={images[index].alt}
-                fill sizes="96vw" loading="eager" />
+                fill unoptimized loading="eager" />
             )}
           </div>
           <div className={s.bar}>
