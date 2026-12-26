@@ -36,6 +36,7 @@ export default async function RootLayout({
       suppressHydrationWarning
       as="html"
       lang="en"
+      data-theme={style.theme}
       fillWidth
       className={classNames(
         fonts.heading.variable,
@@ -50,7 +51,6 @@ export default async function RootLayout({
               (function() {
                 try {
                   const root = document.documentElement;
-                  const defaultTheme = 'system';
                   
                   // Set defaults from config
                   const config = ${JSON.stringify({
@@ -71,19 +71,10 @@ export default async function RootLayout({
                     root.setAttribute('data-' + key, value);
                   });
                   
-                  // Resolve theme
-                  const resolveTheme = (themeValue) => {
-                    if (!themeValue || themeValue === 'system') {
-                      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                    }
-                    return themeValue;
-                  };
-                  
-                  // Apply saved theme
-                  const savedTheme = localStorage.getItem('data-theme');
-                  const resolvedTheme = resolveTheme(savedTheme);
-                  root.setAttribute('data-theme', resolvedTheme);
-                  
+                  // Start each document in dark mode. Once UI reads this before hydration.
+                  // A forced ThemeProvider prop would disable the manual toggle.
+                  localStorage.setItem('data-theme', root.dataset.theme);
+
                   // Apply any saved style overrides
                   const styleKeys = Object.keys(config);
                   styleKeys.forEach(key => {
