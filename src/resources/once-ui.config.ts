@@ -20,6 +20,7 @@ const routes: RoutesConfig = {
   "/": true,
   "/about": true,
   "/projects": true,
+  "/design-system": true,
   "/work": true,
   "/blog": false,
   "/gallery": true,

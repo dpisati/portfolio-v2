@@ -171,6 +171,18 @@ export const Header = () => {
                   </Row>
                 </>
               )}
+              {routes["/design-system"] && (
+                <>
+                  <Row s={{ hide: true }}>
+                    <ToggleButton {...navLinkProps} href="/design-system" prefixIcon="book"
+                      label="Design system" aria-current={pathname === "/design-system" ? "page" : undefined} />
+                  </Row>
+                  <Row hide s={{ hide: false }}>
+                    <ToggleButton {...navLinkProps} href="/design-system" prefixIcon="book"
+                      aria-label="Design system" aria-current={pathname === "/design-system" ? "page" : undefined} />
+                  </Row>
+                </>
+              )}
               {routes["/blog"] && (
                 <>
                   <Row s={{ hide: true }}>

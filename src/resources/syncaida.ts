@@ -81,7 +81,7 @@ export const syncaida = {
       challenge:
         "Tables need to show different kinds of information without making people relearn the controls on each screen.",
       solution:
-        "I kept search, filters and column controls in familiar positions while giving task status, stock levels and delivery dates different priorities in each table.",
+        "I kept search and filters in the same place and made columns resizable, reorderable and pinnable. A planner can pin a task name while comparing dates across boards. The trade-off was giving people control over a dense table without making a first-time user configure it just to read a task.",
     },
   ],
   outcomes: [

@@ -134,7 +134,7 @@ export const projects: Project[] = [
       {
         title: "Working in React",
         description:
-          "I worked alongside the frontend team to check spacing, labels and interactions with the screens open in front of us.",
+          "I carried the Figma layouts into shared React components and wrote Playwright tests for everyday flows. A change to a shared control could affect several views, so I checked the experience in the browser as well as the design file.",
       },
     ],
     beforeAfter: [
@@ -362,7 +362,7 @@ export const projects: Project[] = [
       {
         title: "Sharing components",
         description:
-          "I built React components and documented the different states in Storybook. It gave us a place to check the details away from a busy dashboard.",
+          "Different teams could ship their parts of the dashboard independently. I built reusable React components, documented their states in Storybook and added Jest tests. Designers could review the states in isolation, and other developers had a working example to start from.",
       },
       {
         title: "Working with larger datasets",
@@ -535,6 +535,14 @@ export const projects: Project[] = [
       {
         title: "Catching up later",
         description: "I group nearby detections into episodes. The server saves the time, duration and peak level for each one. That lets me look back at the afternoon without keeping a recording of my living room.",
+      },
+      {
+        title: "Finding activity between check-ins",
+        description: "A quiet room can still be busy. I added local motion analysis alongside bark detection, with alerts and activity filters so I can find movement without listening through the whole afternoon. Motion tells me when to look, not which dog moved.",
+      },
+      {
+        title: "Keeping control of the room",
+        description: "Watching the feed and managing the room are different responsibilities. I added server-side permission checks for master room controls so the server decides who can use them, even if a client shows the wrong controls.",
       },
       {
         title: "Seeing a little more at dusk",

@@ -44,3 +44,20 @@
   from { opacity: .4; translate: 0 30px; }
   to { opacity: 1; translate: 0 0; }
 }
+
+.heading .highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 56rem;
+  span { padding: 0 1rem; }
+  span + span { border-left: 1px solid var(--neutral-alpha-medium); }
+  @media (max-width: 680px) {
+    grid-template-columns: 1fr;
+    gap: .5rem;
+    font-size: .93rem;
+    span { padding: 0; }
+    span + span { border: 0; }
+  }
+}

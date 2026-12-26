@@ -1,3 +1,5 @@
+import { TaskBoard } from "./design-system/TaskBoard";
+import system from "./design-system/system.module.scss";
 import { EntryReveal } from "./EntryReveal";
 import { ScrollCue } from "@/components/ScrollCue";
 import { ToolSketch } from "@/components/ToolSketch";
@@ -109,7 +111,7 @@ export default function Home() {
                 onBackground="neutral-weak"
                 align="center"
                 wrap="balance"
-                style={{ maxWidth: "var(--responsive-width-s)" }}
+                className={styles.highlights}
               >
                 {home.selectedWork.description}
               </Text>
@@ -143,6 +145,17 @@ export default function Home() {
           </Row>
         </Column>
       )}
+      <EntryReveal>
+        <section className={system.split}>
+          <div>
+            <span className={system.kicker}>Interactive preview</span>
+            <Heading as="h2" variant="display-strong-xs">Design system</Heading>
+            <p>Try filtering the list or sorting by task. Explore the full example to see how I handle errors, empty results and keyboard navigation.</p>
+            <Button href="/design-system" variant="secondary" suffixIcon="arrowRight">Explore components</Button>
+          </div>
+          <TaskBoard compact />
+        </section>
+      </EntryReveal>
       {home.philosophy?.display && (
         <Column id="how-i-think" tabIndex={-1} fillWidth gap="48" marginBottom="80">
           <Column className={styles.section} fillWidth horizontal="center" gap="48" paddingTop="48">

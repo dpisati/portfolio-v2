@@ -63,3 +63,10 @@
 :global([data-theme="light"]) .themeToggle > :first-child {
   display: none;
 }
+
+@media (max-width: 370px) {
+  .navContainer .glass {
+    a, button { width: 44px; padding-inline: 0; }
+    > div { gap: 2px; }
+  }
+}

@@ -157,7 +157,9 @@ const home: Home = {
     title: "Selected work",
     description: (
       <>
-        See how I redesigned everyday workflows for two software teams, from the first email to the final invoice.
+        <span>AI-assisted UX and frontend delivery at Syncaida</span>
+        <span>Classic to Nexus redesign at ProWorkflow</span>
+        <span>Dashboards for Phocas’ 30,000+ users</span>
       </>
     ),
     cta: "View all projects",
