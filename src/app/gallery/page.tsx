@@ -35,6 +35,7 @@ export default function Gallery() {
         <p
           style={{
             maxWidth: "800px",
+            color: "var(--neutral-on-background-weak)",
             margin: "0 auto",
             marginBottom: "48px",
             marginTop: "24px",

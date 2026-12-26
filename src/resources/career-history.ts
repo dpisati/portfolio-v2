@@ -234,7 +234,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     title: "Product Designer",
     description:
       "I joined as an intern and later led the product design team. I worked with architects and the factory team to refine custom furniture designs in Autodesk Inventor.",
-    tools: ["photoshop", "autocad", "excel"],
+    tools: ["inventor", "photoshop", "autocad", "excel"],
     url: "https://www.intable.com.br/",
     color: "#f58634",
     mainImg: "/assets/images/promob-main.png",

@@ -1,3 +1,4 @@
+import { proworkflowIllustrations, urbanIllustrations } from "./galleryCredits";
 import { mappedCareerHistory } from "@/resources/career-history";
 import type {
   About,
@@ -108,7 +109,7 @@ const home: Home = {
   collaboration: {
     display: true,
     title: "Good ideas grow together",
-    closing: "I like to share a rough sketch and ask, “What am I missing?” If a teammate’s idea works better, I’ll build on theirs.",
+    closing: "I like to share a rough sketch and ask, “What am I missing?” I bring the feedback together and look at how it fits the bigger picture. When someone spots something I’ve missed, I adjust the design with everyone who uses it in mind.",
     items: [
       {
         icon: "book",
@@ -313,7 +314,7 @@ const gallery: Gallery = {
   projects: [
     {
       title: "ProWorkflow",
-      desc: "A few ways we introduced ProWorkflow’s tools to new teams.",
+      desc: proworkflowIllustrations,
       images: [
         {
           src: "/images/projects/mkt/proworkflow/File10.png",
@@ -470,7 +471,7 @@ const gallery: Gallery = {
     },
     {
       title: "Urban Intelligence",
-      desc: "A closer look at the maps and panels behind the product.",
+      desc: urbanIllustrations,
       images: [
         {
           src: "/images/projects/mkt/ui/01.png",
@@ -506,7 +507,7 @@ const gallery: Gallery = {
     },
     {
       title: "More from the studio",
-      desc: "A mix of posters and illustrations I made along the way.",
+      desc: "The Mixr illustrations here are my own original work. I drew each one by hand in Figma before I started using AI.",
       images: [
         // {
         //   src: "/images/projects/mkt/mixr/mixr-0.png",

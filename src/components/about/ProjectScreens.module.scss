@@ -44,6 +44,12 @@
   background: #101522db;
   color: white;
 }
+.caption {
+  display: block;
+  padding-inline: 5px;
+  color: var(--neutral-on-background-weak);
+  line-height: 1.45;
+}
 .dialog {
   margin: auto;
   padding: 0;

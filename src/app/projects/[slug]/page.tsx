@@ -315,7 +315,7 @@ export default async function ProjectCaseStudy({
 
       {/* Gallery */}
       {project.gallery && project.gallery.length > 0 && (
-        <Column fillWidth horizontal="center" gap="40">
+        <Column id="gallery" fillWidth horizontal="center" gap="40" style={{ scrollMarginTop: "6rem" }}>
           <Heading as="h2" variant="heading-strong-l" align="center">
             Gallery
           </Heading>

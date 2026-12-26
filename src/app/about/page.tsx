@@ -71,6 +71,10 @@ function screensFor(slug: string) {
     { src: "/images/projects/joinery-scene-main.png", alt: "Cabinet design in CAD" },
     { src: "/images/projects/mkt/joinery-scene/js-1.png", alt: "Joinery Scene stationery and charts" },
   ];
+  if (slug === "intelligent-table") return [{
+    src: "/images/projects/intelligent-table-illustration.webp",
+    alt: "Illustrative reconstruction of a desk assembly in an Autodesk Inventor-style workspace, with the oak top lifted above the frame and drawer.",
+  }];
   if (slug === "promob") return [
     { src: "/images/projects/promob-main.png", alt: "Kitchen plan and interior render" },
   ];
@@ -305,6 +309,7 @@ export default function About() {
                       <ProjectScreens
                         company={experience.company}
                         images={screensFor(experience.slug)}
+                        caption={experience.slug === "intelligent-table" ? "Desk assembly · AI-generated illustration" : undefined}
                         projectHref={getProject(experience.slug) ? `/projects/${experience.slug}` : undefined}
                       />
                     )}

@@ -6,9 +6,9 @@ import { useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 import s from "./ProjectScreens.module.scss";
 
-type Props = { company: string; projectHref?: string; images: { src: string; alt: string }[] };
+type Props = { company: string; caption?: string; projectHref?: string; images: { src: string; alt: string }[] };
 
-export function ProjectScreens({ company, images, projectHref }: Props) {
+export function ProjectScreens({ company, images, caption, projectHref }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -36,6 +36,7 @@ export function ProjectScreens({ company, images, projectHref }: Props) {
           </button>
         ))}
       </div>
+      {caption && <small className={s.caption}>{caption}</small>}
       <dialog ref={dialog} className={s.dialog} aria-label={company + " gallery"}
         onClose={() => {
           setIndex(null);

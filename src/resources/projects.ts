@@ -1,3 +1,4 @@
+import { proworkflowIllustrations, urbanIllustrations } from "./galleryCredits";
 import { syncaida } from "./syncaida";
 
 // Case-study data for the /projects section.
@@ -159,6 +160,7 @@ export const projects: Project[] = [
         description: "Gantt Chart Module",
       },
     ],
+    galleryIntro: proworkflowIllustrations,
     gallery: [
       { src: "/images/projects/mkt/proworkflow/File8.png", alt: "ProWorkflow interface design" },
       { src: "/images/projects/mkt/proworkflow/File9.png", alt: "ProWorkflow interface design" },
@@ -284,6 +286,7 @@ export const projects: Project[] = [
         description: "Add Asset Layer",
       },
     ],
+    galleryIntro: urbanIllustrations,
     gallery: [
       { src: "/images/projects/mkt/ui/01.png", alt: "Urban Intelligence interface design" },
       { src: "/images/projects/mkt/ui/02.png", alt: "Urban Intelligence interface design" },
