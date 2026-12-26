@@ -5,6 +5,7 @@ import SkillIcon from "@/components/SkillIcon";
 import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
 import { RevealSequence } from "../EntryReveal";
+import { CareerProgress } from "@/components/about/CareerProgress";
 import { ProjectScreens } from "@/components/about/ProjectScreens";
 import { about, baseURL, person, social } from "@/resources";
 import { getProject } from "@/resources/projects";
@@ -133,6 +134,7 @@ export default function About() {
       />
       {about.tableOfContent.display && (
         <Column
+          className={styles.contents}
           left="0"
           style={{ top: "50%", transform: "translateY(-50%)" }}
           position="fixed"
@@ -146,12 +148,9 @@ export default function About() {
       <Row fillWidth s={{ direction: "column" }} horizontal="center">
         {about.avatar.display && (
           <Column
-            className={styles.avatar} data-reveal=""
-            top="64"
+            data-reveal=""
             fitHeight
-            position="sticky"
-            s={{ position: "relative", style: { top: "auto", paddingTop: "40px" } }}
-            xs={{ style: { top: "auto", paddingTop: "40px" } }}
+            s={{ style: { paddingTop: "40px" } }}
             minWidth="160"
             paddingX="l"
             paddingBottom="xl"
@@ -274,63 +273,65 @@ export default function About() {
               <Heading data-reveal="" as="h2" id={about.work.title} variant="display-strong-s" marginBottom="32">
                 {about.work.title}
               </Heading>
-              <Column fillWidth gap="40" marginBottom="48">
-                {about.work.experiences.map((experience, index) => {
+              <Column fillWidth marginBottom="48" className={styles.timeline}>
+                <CareerProgress />
+                {about.work.experiences.map((experience) => {
                   const projectHref = experience.slug && getProject(experience.slug)
                     ? `/projects/${experience.slug}` : undefined;
                   return (
-                    <Column
-                      key={`${experience.company}-${experience.role}-${index}`}
-                      fillWidth
-                      className={styles.experience}
-                      marginTop={index === 0 ? undefined : "48"}
-                    >
-                      <div className={styles.employer}>
-                        <Text data-reveal="" id={experience.company} variant="heading-strong-l">
-                          {experience.company}
-                        </Text>
-                        {projectHref && (
-                          <Link className={styles.caseLink} href={projectHref}
-                            aria-label={`View case study for ${experience.company}`}>
-                            <span data-reveal="">View case study <span aria-hidden="true">→</span></span>
-                          </Link>
+                    <div className={styles.stop} key={experience.company}>
+                      <span data-year="" aria-hidden="true" className={styles.year}>
+                        <span>{experience.timeframe.match(/\d{4}/)?.[0]}</span>
+                      </span>
+                      <p className={styles.milestone}>{experience.milestone}</p>
+                      <Column fillWidth className={styles.experience}>
+                        <div className={styles.employer}>
+                          <Text data-reveal="" id={experience.company} variant="heading-strong-l">
+                            {experience.company}
+                          </Text>
+                          {projectHref && (
+                            <Link className={styles.caseLink} href={projectHref}
+                              aria-label={`View case study for ${experience.company}`}>
+                              <span data-reveal="">View case study <span aria-hidden="true">→</span></span>
+                            </Link>
+                          )}
+                        </div>
+                        <Column data-reveal="" fillWidth gap="4" marginBottom="16">
+                          <Text variant="body-default-s" onBackground="brand-weak">
+                            {experience.role}
+                          </Text>
+                          <Text variant="body-default-s" onBackground="neutral-weak">
+                            {experience.timeframe}
+                          </Text>
+                        </Column>
+                        <Column data-reveal="" as="div" gap="16">
+                          {experience.achievements.map(
+                            (achievement: React.ReactNode, index: number) => (
+                              <Text
+                                as="div"
+                                variant="body-default-m"
+                                key={`${experience.company}-${index}`}
+                              >
+                                {achievement}
+                              </Text>
+                            ),
+                          )}
+                        </Column>
+                        {experience.slug && (
+                          <ProjectScreens
+                            company={experience.company}
+                            images={screensFor(experience.slug)}
+                            caption={screenCaptions[experience.slug]}
+                            projectHref={projectHref}
+                          />
                         )}
-                      </div>
-                      <Column data-reveal="" fillWidth gap="4" marginBottom="16">
-                        <Text variant="body-default-s" onBackground="brand-weak">
-                          {experience.role}
-                        </Text>
-                        <Text variant="body-default-s" onBackground="neutral-weak">
-                          {experience.timeframe}
-                        </Text>
-                      </Column>
-                      <Column data-reveal="" as="div" gap="16">
-                        {experience.achievements.map(
-                          (achievement: React.ReactNode, index: number) => (
-                            <Text
-                              as="div"
-                              variant="body-default-m"
-                              key={`${experience.company}-${index}`}
-                            >
-                              {achievement}
-                            </Text>
-                          ),
+                        {experience.tools && experience.tools.length > 0 && (
+                          <Row data-reveal="" wrap gap="8" paddingTop="16" paddingLeft="4">
+                            <ToolTags tools={experience.tools} size="l" />
+                          </Row>
                         )}
                       </Column>
-                      {experience.slug && (
-                        <ProjectScreens
-                          company={experience.company}
-                          images={screensFor(experience.slug)}
-                          caption={screenCaptions[experience.slug]}
-                          projectHref={projectHref}
-                        />
-                      )}
-                      {experience.tools && experience.tools.length > 0 && (
-                        <Row data-reveal="" wrap gap="8" paddingTop="16" paddingLeft="4">
-                          <ToolTags tools={experience.tools} size="l" />
-                        </Row>
-                      )}
-                    </Column>
+                    </div>
                   );
                 })}
               </Column>

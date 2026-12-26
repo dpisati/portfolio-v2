@@ -20,8 +20,8 @@
 .agentSkills {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem .75rem;
-  margin: 1rem 0 0;
+  gap: 2.5rem .75rem;
+  margin: 2rem 0 1rem;
   padding: 0;
 
   li {
@@ -47,9 +47,9 @@
 .developmentSkills {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
-  gap: 2rem .75rem;
+  gap: 2.5rem .75rem;
   width: 100%;
-  margin: 0;
+  margin: 1.5rem 0 2rem;
   padding: 0;
   li {
     display: flex;
@@ -123,5 +123,155 @@
   }
   @media (max-width: 400px) {
     > span { padding-inline: .5rem; font-size: .8rem; }
+  }
+}
+
+.timeline {
+  --axis: -4rem;
+  --mint: #00756b;
+  --sky: #006ab1;
+  --violet: #7041ad;
+  :global([data-theme="dark"]) & {
+    --mint: #75f5dc;
+    --sky: #82dfff;
+    --violet: #c9a4ff;
+  }
+  position: relative;
+  row-gap: 5rem;
+}
+
+.stop {
+  width: 100%;
+}
+
+.rail {
+  position: absolute;
+  left: var(--axis);
+  width: 2px;
+  background: var(--neutral-alpha-medium);
+  pointer-events: none;
+
+  &::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: linear-gradient(var(--mint), var(--sky), var(--violet), var(--sky), var(--mint)) 0 0 / 100% 32rem;
+    clip-path: inset(0 0 calc(100% - var(--progress, 0) * 100%));
+  }
+}
+
+.year {
+  position: absolute;
+  left: var(--axis);
+  padding-right: 1.2rem;
+  transform: translateX(-100%);
+  color: var(--neutral-on-background-medium);
+  font-size: .9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 2.25rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: calc(100% + 1px);
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    width: .75rem;
+    height: .75rem;
+    box-sizing: border-box;
+    background: var(--page-background);
+    border: 2px solid currentColor;
+  }
+  &[data-reached] {
+    color: var(--sky);
+    @media (forced-colors: none) {
+      > span {
+        background: linear-gradient(110deg, var(--mint), var(--sky), var(--violet));
+        background-clip: text;
+        color: transparent;
+      }
+    }
+    &::before {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--mint), var(--sky), var(--violet)) border-box;
+      box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 14%, transparent),
+                  0 0 13px color-mix(in srgb, currentColor 65%, transparent);
+      @media (prefers-reduced-motion: no-preference) {
+        animation: yearPulse .65s ease-out;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &, &::before { transition: color .2s, background-color .2s, box-shadow .2s; }
+  }
+}
+
+@media (max-width: 768px) {
+  .timeline {
+    --axis: .45rem;
+    --indent: 1.8rem;
+    row-gap: 3.25rem;
+  }
+  .stop {
+    padding-left: var(--indent);
+  }
+  .year {
+    display: block;
+    position: relative;
+    left: auto;
+    transform: none;
+    &::before { left: calc(var(--axis) + 1px); }
+    margin-left: calc(-1 * var(--indent));
+    padding-left: var(--indent);
+    margin-bottom: .5rem;
+    line-height: 1.5rem;
+  }
+}
+
+.milestone {
+  position: absolute;
+  left: calc(var(--axis) - 4.65rem);
+  transform: translateX(-100%);
+  width: min(13rem, 16vw);
+  margin: .45rem 0 0;
+  font-size: .875rem;
+  line-height: 1.5;
+  text-align: right;
+  text-wrap: pretty;
+  color: var(--neutral-on-background-medium);
+}
+
+@media (min-width: 769px) and (max-width: 1349px) {
+  .timeline { --axis: -2.25rem; }
+  .milestone {
+    left: calc(var(--axis) - 1.2rem);
+    width: clamp(7rem, 13vw, 10rem);
+    margin-top: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .milestone {
+    position: static;
+    transform: none;
+    width: auto;
+    margin: 0 0 1.4rem;
+    text-align: left;
+    font-size: .95rem;
+  }
+}
+
+@media (max-width: 1099px) {
+  .contents.contents { display: none; }
+}
+
+@keyframes yearPulse {
+  0% { transform: translate(-50%, -50%) scale(.8); box-shadow: none; }
+  38% {
+    transform: translate(-50%, -50%) scale(1.25);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--mint) 22%, transparent),
+                0 0 20px 3px color-mix(in srgb, var(--violet) 68%, transparent);
   }
 }

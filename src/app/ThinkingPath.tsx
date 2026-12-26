@@ -49,14 +49,13 @@ const ink = ["#15b9ad", "#26b4dd", "#a78bef"];
 // Keep the sparks in the SVG behind the cards, outside the hit area.
 function pulseCard(svg: SVGSVGElement, card: HTMLElement, index: number) {
   const colour = ink[index];
-  const layer = svg.querySelector("[data-sparks]")!;
-  layer.replaceChildren();
+  const layer = card.parentElement!.querySelector("[data-sparks]")!;
   const pulse = card.animate([
     { boxShadow: `0 0 0 1px ${colour}, 0 0 22px ${colour}77` },
     { boxShadow: `0 0 0 6px ${colour}00, 0 0 32px ${colour}00` },
   ], { duration: 520, easing: "ease-out" });
 
-  const bounds = card.getBoundingClientRect();
+  const bounds = card.parentElement!.parentElement!.getBoundingClientRect();
   const canvas = svg.getBoundingClientRect();
   const left = bounds.left - canvas.left;
   const top = bounds.top - canvas.top;
@@ -74,8 +73,8 @@ function pulseCard(svg: SVGSVGElement, card: HTMLElement, index: number) {
       // Mix scattered origins with loose spacing so each side still gets coverage.
       const fraction = .03 + .94 * (Math.random() < .35 ? Math.random() : (i + Math.random()) / count);
       const spark = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      const x = left + w * (vertical ? fraction : sign > 0 ? 1 : 0);
-      const y = top + h * (vertical ? sign > 0 ? 1 : 0 : fraction);
+      const x = w * (vertical ? fraction : sign > 0 ? 1 : 0);
+      const y = h * (vertical ? sign > 0 ? 1 : 0 : fraction);
       spark.setAttribute("cx", String(x));
       spark.setAttribute("cy", String(y));
       spark.setAttribute("r", String(5 + Math.random() * 7));
@@ -85,7 +84,7 @@ function pulseCard(svg: SVGSVGElement, card: HTMLElement, index: number) {
       const distance = sign * Math.max(3, reach * (.16 + Math.random() ** 1.35 * .84));
       const spread = (fraction - .5) * 36 + (Math.random() - .5) * 58;
       const drift = vertical
-        ? Math.max(6 - canvas.left - x, Math.min(innerWidth - canvas.left - x - 6, spread))
+        ? Math.max(6 - bounds.left - x, Math.min(innerWidth - bounds.left - x - 6, spread))
         : spread;
       const inset = -sign * (1 + Math.random() * 7);
       const flight = vertical ? [drift, distance] : [distance, drift];
@@ -145,7 +144,9 @@ function animateInk(svg: SVGSVGElement, paths: string[], route: string) {
   const cards = panel.querySelectorAll<HTMLElement>(".thinking-card");
   let activePulse: Animation | undefined;
   let lastHit = -1;
+  const clearSparks = () => panel.querySelectorAll("[data-sparks]").forEach(layer => layer.replaceChildren());
   const trigger = (index: number) => {
+    clearSparks();
     activePulse?.cancel();
     activePulse = pulseCard(svg, cards[index], index);
   };
@@ -212,7 +213,7 @@ function animateInk(svg: SVGSVGElement, paths: string[], route: string) {
       svg.pauseAnimations();
       leave();
       activePulse?.cancel();
-      svg.querySelector("[data-sparks]")?.replaceChildren();
+      clearSparks();
     }
     if (reduced.matches) {
       curves.forEach(({line, sketch, points, placeTips, path}) => {
@@ -236,7 +237,7 @@ function animateInk(svg: SVGSVGElement, paths: string[], route: string) {
     observer.disconnect();
     cancelAnimationFrame(frame);
     activePulse?.cancel();
-    svg.querySelector("[data-sparks]")?.replaceChildren();
+    clearSparks();
     panel.removeEventListener("click", launch);
     panel.removeEventListener("pointermove", move);
     panel.removeEventListener("pointerleave", leave);
@@ -302,7 +303,6 @@ export function ThinkingPath() {
         ))}
       </mask>
       <rect width="100%" height="100%" fill="url(#thinking-flow)" mask="url(#thinking-ink)" />
-      <g data-sparks="" />
       {paths.length > 0 && (
         <g className={styles.traveller}>
           <circle r="24" fill="url(#thinking-halo)">

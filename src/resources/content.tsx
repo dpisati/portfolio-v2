@@ -51,10 +51,10 @@ const social: Social = [
 
 const home: Home = {
   path: "/",
-  image: "/images/og/home.jpg",
+  image: "/images/og/daniel-pisati-hero.jpg",
   label: "Home",
   title: `${person.name} | UX Designer and Frontend Developer`,
-  description: `Explore Daniel Pisati’s UX design and frontend development work, from Figma prototypes to React and TypeScript applications for business teams.`,
+  description: `I design and build web apps for teams managing projects, customers and data. Explore my work from early sketches to working React and TypeScript interfaces.`,
   headline: <>UX Designer and Frontend Developer</>,
   subline: <>UX design, frontend development and AI-assisted implementation.</>,
   quickPitch: (
@@ -192,7 +192,7 @@ const about: About = {
   path: "/about",
   label: "About",
   title: `About – ${person.name}`,
-  description: `Meet ${person.name}, a UX designer and frontend developer with a background in industrial design. Explore my work history, education and technical skills.`,
+  description: `Meet ${person.name}, a UX designer and frontend developer with a background in product design. Explore my work history, education and technical skills.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -209,16 +209,15 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        <p>I’m a designer-turned-developer who loves the space where “how it looks” meets “how it works.”</p>
+        <p>I’m a <span className="mindset-highlight">designer-turned-developer</span> who loves the space where “how it looks” meets “how it works.”</p>
         <p>
-          After graduating in Industrial Design, I spent ten years working as a designer.
+          After graduating in Product Design, I spent <span className="mindset-highlight">ten years working as a designer</span>.
           While designing furniture, I wrote my first bit of JavaScript to help get order details
           from the showroom to the factory. That’s how I discovered another way to do what I love most
           — solve problems.
         </p>
         <p>
-          That little script led me into frontend development. These days, I combine UX design and
-          React to make everyday tasks easier for the people using the software I build.
+          That little script led to my first freelance projects. I’ve now worked as a developer for over five years. I combine <span className="mindset-highlight">UX design with development</span> to make everyday tasks easier for the people using the software I build.
         </p>
       </>
     ),
@@ -233,7 +232,7 @@ const about: About = {
     title: "Studies",
     institutions: [
       {
-        name: "Bachelor of Industrial Design",
+        name: "Bachelor of Product Design",
         logo: "/images/tools/mackenzie.png",
         description: <>Universidade Presbiteriana Mackenzie · São Paulo, Brazil (2007–2011)</>,
       },

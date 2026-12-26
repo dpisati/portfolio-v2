@@ -6,6 +6,7 @@ import { syncaidaExperience } from "./syncaida";
 
 export interface LegacyCareerEntry {
   year: string; // timeframe
+  milestone: string;
   slug: string;
   company: string;
   title: string; // role
@@ -29,6 +30,7 @@ export const careerHistory: LegacyCareerEntry[] = [
   {
     year: "Dec 2023 – Sep 2026",
     slug: "proworkflow",
+    milestone: "I helped long-time users make the move from Classic to Nexus.",
     company: "ProWorkflow",
     title: "UX Designer and Frontend Developer",
     description:
@@ -90,6 +92,7 @@ export const careerHistory: LegacyCareerEntry[] = [
   },
   {
     slug: "urban-intelligence",
+    milestone: "My work grew to include the APIs behind the screens I designed.",
     year: "Mar 2023 - Dec 2023",
     company: "Urban Intelligence",
     title: "UI/UX Designer and Fullstack Developer",
@@ -144,6 +147,7 @@ export const careerHistory: LegacyCareerEntry[] = [
   },
   {
     slug: "phocas",
+    milestone: "I moved into a full-time frontend role on a large React application.",
     year: "Oct 2021 - Mar 2023",
     company: "Phocas Software",
     title: "Software Developer",
@@ -161,6 +165,7 @@ export const careerHistory: LegacyCareerEntry[] = [
   },
   {
     slug: "tripod-digital",
+    milestone: "Freelancing gave me a chance to build an interface for people creating in AR.",
     year: "Mar 2021 - Sep 2021",
     company: "Tripod Digital",
     title: "Frontend Developer / UI/UX Designer",
@@ -178,6 +183,7 @@ export const careerHistory: LegacyCareerEntry[] = [
   },
   {
     slug: "motorly",
+    milestone: "While still designing furniture, I took on a freelance contract to try frontend work with a client.",
     year: "Mar 2021 - Sep 2021",
     company: "Motorly",
     title: "Frontend Developer / UI/UX Designer",
@@ -195,11 +201,12 @@ export const careerHistory: LegacyCareerEntry[] = [
   },
   {
     slug: "joinery-scene",
+    milestone: "My first JavaScript algorithm solved a problem on the factory floor and changed my career.",
     year: "Jan 2016 - Oct 2021",
     company: "Joinery Scene",
     title: "Product Designer",
     description:
-      "I was designing furniture when I wrote my first tool. It carried order details from Excel into our 3D software, saving the factory team a round of retyping. That’s what got me interested in development.",
+      "While designing furniture, I noticed the factory team had to retype every showroom order. I wrote a script that transferred the details from Excel into our 3D software.",
     tools: ["microvellum", "autocad", "excel", "photoshop", "javascript"],
     url: "https://www.joineryscene.co.nz/",
     color: "#ae9773",
@@ -212,6 +219,7 @@ export const careerHistory: LegacyCareerEntry[] = [
   },
   {
     slug: "promob",
+    milestone: "I moved from designing interiors to leading a team building design software.",
     year: "Aug 2012 - Dec 2015",
     company: "Promob",
     title: "Project Analyst",
@@ -229,6 +237,7 @@ export const careerHistory: LegacyCareerEntry[] = [
   },
   {
     slug: "intelligent-table",
+    milestone: "I went from design intern to leading a furniture design team.",
     year: "Nov 2009 - May 2012",
     company: "Intelligent Table",
     title: "Product Designer",
@@ -242,6 +251,7 @@ export const careerHistory: LegacyCareerEntry[] = [
   },
   {
     slug: "aecom",
+    milestone: "I learnt to turn engineering ideas into precise drawings.",
     year: "Nov 2008 - Dec 2009",
     company: "AECOM",
     title: "Drafter",
@@ -264,6 +274,7 @@ export const mappedCareerHistory = careerHistory.map((entry) => ({
   slug: entry.slug, // used to link to the /projects/[slug] case study when one exists
   company: entry.company,
   timeframe: entry.year,
+  milestone: entry.milestone,
   role: entry.title,
   achievements: [entry.description], // Single long description as one achievement; can be split later
   tools: entry.tools,

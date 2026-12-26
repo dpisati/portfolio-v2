@@ -52,17 +52,15 @@ export function ProjectPreviewCard({ project, priority, featured }: ProjectPrevi
       background="surface"
       overflow="hidden"
       transition="macro-medium"
-      className={featured ? `project-preview ${styles.featured}` : "project-preview"}
+      className={`project-preview ${styles.card}`}
     >
       <CursorGlow />
-      {featured ? (
-        <div className={styles.featuredCover}>
-          {cover}
-          <div aria-hidden="true" className={styles.overlay}>
-            <span>Read case study <span>→</span></span>
-          </div>
+      <div className={styles.cover}>
+        {cover}
+        <div aria-hidden="true" className={styles.overlay}>
+          <span>Read case study <span>→</span></span>
         </div>
-      ) : cover}
+      </div>
       <Column fillWidth gap="12" padding="24" className={featured ? styles.featuredBody : undefined}>
         <Row fillWidth gap="8" vertical="center" horizontal="between" wrap>
           <Heading as="h2" variant="heading-strong-l">
@@ -90,7 +88,7 @@ export function ProjectPreviewCard({ project, priority, featured }: ProjectPrevi
             <ToolTags tools={[...project.technologies, ...project.designTools]} size="s" />
           </Row>
         )}
-        <Row paddingTop="4" gap="8" vertical="center" className={featured ? styles.touchLink : undefined}>
+        <Row paddingTop="4" gap="8" vertical="center" className={styles.touchLink}>
           <Text variant="label-strong-s" onBackground="brand-medium">
             Read case study
           </Text>

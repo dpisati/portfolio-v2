@@ -127,6 +127,7 @@ export const syncaidaExperience = {
   company: syncaida.title,
   title: syncaida.role,
   year: syncaida.timeframe,
+  milestone: "I now guide AI agents as I take designs from a sketch to a working feature.",
   description: syncaida.summary,
   tools: syncaida.technologies,
   url: syncaida.url,

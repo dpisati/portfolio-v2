@@ -61,7 +61,7 @@
   }
 }
 
-.featuredCover {
+.cover {
   position: relative;
   width: 100%;
   flex: none;
@@ -106,10 +106,10 @@
   > span { translate: none; }
 }
 
-a:focus-visible .featured .overlay { @include showAction; }
+a:focus-visible .card .overlay { @include showAction; }
 
 @media (hover: hover) and (pointer: fine) {
-  .featured:hover .overlay {
+  .card:hover .overlay {
     @include showAction;
     > span {
       pointer-events: auto;
@@ -123,5 +123,5 @@ a:focus-visible .featured .overlay { @include showAction; }
       }
     }
   }
-  .featured .touchLink { display: none; }
+  .card .touchLink { display: none; }
 }

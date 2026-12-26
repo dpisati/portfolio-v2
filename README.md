@@ -11,7 +11,7 @@ I’m a designer turned developer who loves the space where how something looks 
 | [About](https://www.pisati.dev/about) | [Projects](https://www.pisati.dev/projects) | [Gallery](https://www.pisati.dev/gallery) |
 | --- | --- | --- |
 | [![Career timeline and skills](docs/images/about.webp)](https://www.pisati.dev/about) | [![Project cards for Syncaida and ProWorkflow](docs/images/projects.webp)](https://www.pisati.dev/projects) | [![A selection of marketing layouts](docs/images/gallery.webp)](https://www.pisati.dev/gallery) |
-| How I found my way from industrial design into frontend development. | What I worked on, who I worked with and how the designs changed. | A closer look at layouts, illustrations and visual details. |
+| How I found my way from product design into frontend development. | What I worked on, who I worked with and how the designs changed. | A closer look at layouts, illustrations and visual details. |
 
 ## Two projects to explore
 

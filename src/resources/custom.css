@@ -324,6 +324,15 @@ body {
   background: var(--brand-alpha-weak);
 }
 
+.thinking-plane { position: relative; width: 100%; }
+.thinking-plane > [data-sparks] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
 .thinking-card {
   background-color: var(--page-background);
   position: relative;
@@ -332,17 +341,31 @@ body {
   background-image: radial-gradient(ellipse at 0 0, var(--brand-alpha-weak), transparent 72%);
 }
 .thinking-card .cursor-glow { z-index: -1; }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .thinking-plane {
+    -webkit-user-select: none;
+    user-select: none;
+    transition: transform .28s ease;
+  }
+  .thinking-plane, .thinking-card { transform-style: preserve-3d; }
   .thinking-card {
-    transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+    transition: border-color .28s ease, box-shadow .28s ease;
   }
   .thinking-card .thinking-icon { transition: transform .35s cubic-bezier(.2,1.6,.45,1); }
+  .thinking-card .thinking-heading {
+    transition: transform .25s ease;
+    pointer-events: none;
+  }
+  .thinking-card:hover .thinking-heading { transform: translateZ(32px); }
+  .thinking-plane:hover {
+    transform: perspective(760px) translateY(-6px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition-duration: .14s;
+  }
   .thinking-card:hover {
-    transform: translateY(-4px);
     border-color: var(--brand-alpha-strong);
     box-shadow: 0 14px 34px -22px rgb(28 181 218 / 55%);
   }
-  .thinking-card:hover .thinking-icon { transform: rotate(-9deg) scale(1.18); }
+  .thinking-card:hover .thinking-icon { transform: rotate(-5deg) scale(1.08); }
 }
 
 @media (max-width: 768px) {

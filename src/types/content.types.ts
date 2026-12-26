@@ -202,6 +202,7 @@ export interface About extends BasePageConfig {
       company: string;
       /** Timeframe of employment */
       timeframe: string;
+      milestone: string;
       /** Role or job title */
       role: string;
       /** Achievements at the company */

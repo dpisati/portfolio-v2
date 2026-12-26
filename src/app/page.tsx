@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ThinkingPath, ThinkingSketch } from "./ThinkingPath";
 import { RevealSequence } from "./EntryReveal";
 import { ScrollCue } from "@/components/ScrollCue";
@@ -25,22 +26,40 @@ import {
   Heading,
   Icon,
   Line,
-  Meta,
   Row,
   Schema,
   Tag,
   Text,
 } from "@once-ui-system/core";
 
-export async function generateMetadata() {
-  return Meta.generate({
+const shareImage = {
+  url: new URL(home.image, baseURL).href,
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Daniel Pisati, UX Designer and Frontend Developer, with a 3D avatar and floating Figma, VS Code, Claude and Codex icons.",
+};
+
+export const metadata: Metadata = {
+  title: home.title,
+  description: home.description,
+  alternates: { canonical: baseURL },
+  openGraph: {
+    type: "website",
+    siteName: person.name,
+    locale: "en_NZ",
     title: home.title,
     description: home.description,
-    baseURL: baseURL,
-    path: home.path,
-    image: home.image,
-  });
-}
+    url: baseURL,
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: home.title,
+    description: home.description,
+    images: [shareImage],
+  },
+};
 
 export default function Home() {
   const featuredProjects = getProjects().slice(0, home.selectedWork?.count ?? 2);
@@ -54,7 +73,7 @@ export default function Home() {
         path={home.path}
         title={home.title}
         description={home.description}
-        image={`/api/og/generate?title=${encodeURIComponent(home.title)}`}
+        image={home.image}
         author={{
           name: person.name,
           url: `${baseURL}${about.path}`,
@@ -157,24 +176,27 @@ export default function Home() {
                   key={item.title}
                   className={styles.thinkingStep}
                 >
-                  <Column
-                    fillWidth
-                    radius="l"
-                    border="neutral-alpha-weak"
-                    background="surface"
-                    className="thinking-card"
-                  >
-                    <button type="button" data-step={index} className={styles.launchArrow}
-                      aria-label={`Start the arrow from ${item.title}`} />
-                    <CursorGlow />
-                    <Row gap="8" vertical="center">
-                      <ThinkingSketch step={index} />
-                      <Text variant="heading-strong-m">{item.title}</Text>
-                    </Row>
-                    <Text variant="body-default-s" onBackground="neutral-weak">
-                      {item.description}
-                    </Text>
-                  </Column>
+                  <div className="thinking-plane">
+                    <svg data-sparks="" aria-hidden="true" />
+                    <Column
+                      fillWidth
+                      radius="l"
+                      border="neutral-alpha-weak"
+                      background="surface"
+                      className="thinking-card"
+                    >
+                      <button type="button" data-step={index} className={styles.launchArrow}
+                        aria-label={`Start the arrow from ${item.title}`} />
+                      <CursorGlow tilt />
+                      <Row className="thinking-heading" gap="8" vertical="center">
+                        <ThinkingSketch step={index} />
+                        <Text variant="heading-strong-m">{item.title}</Text>
+                      </Row>
+                      <Text variant="body-default-s" onBackground="neutral-weak">
+                        {item.description}
+                      </Text>
+                    </Column>
+                  </div>
                 </Flex>
               ))}
             </div>
