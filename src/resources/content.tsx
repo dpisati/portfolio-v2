@@ -162,7 +162,8 @@ const home: Home = {
     ),
     paragraphs: [
       <div key="single">
-        Years of working in both design and frontend development have taught me when to sketch a flow in Figma and when to go straight to React. I make those calls independently and see the work through to testing and delivery.
+        Years of working in both design and frontend development have taught me when to sketch a flow in Figma and when to go straight to React.{" "}
+        <span className="mindset-delivery">I make those calls independently and see the work through to testing and delivery.</span>
       </div>,
     ],
     concepts: ["Component composition", "States", "Variants", "Responsiveness", "Accessibility"],
