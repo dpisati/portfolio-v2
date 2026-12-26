@@ -116,8 +116,8 @@ export default function Home() {
             </EntryReveal>
           </Column>
           <Grid className={styles.body} fillWidth columns="2" s={{ columns: 1 }} gap="32" paddingTop="24">
-            {featuredProjects.map((project) => (
-              <EntryReveal key={project.slug} fillWidth>
+            {featuredProjects.map((project, index) => (
+              <EntryReveal key={project.slug} delayMs={index * 100} fillWidth>
                 <ProjectPreviewCard project={project} />
               </EntryReveal>
             ))}

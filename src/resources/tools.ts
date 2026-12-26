@@ -193,7 +193,7 @@ export const tools: ToolMeta[] = [
     icon: "/images/tools/tailwindcss.svg",
   },
   {
-    title: "Go (Golang)",
+    title: "Go",
     id: "go",
     backgroundColor: "#003849",
     textColor: "#FFFFFF",
