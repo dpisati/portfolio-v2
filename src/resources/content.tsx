@@ -108,6 +108,7 @@ const home: Home = {
   collaboration: {
     display: true,
     title: "Good ideas grow together",
+    closing: "I like to share a rough sketch and ask, “What am I missing?” If a teammate’s idea works better, I’ll build on theirs.",
     items: [
       {
         icon: "book",
@@ -123,7 +124,7 @@ const home: Home = {
         title: "A clear point of view",
         description: (
           <>
-            I come to the team with a recommendation and explain the trade-offs. If someone sees a better way, I’m happy to change course and carry the idea through to release.
+            I come to the team with a recommendation and explain the trade-offs. Once we agree on a direction, I see it through to release.
           </>
         ),
       },

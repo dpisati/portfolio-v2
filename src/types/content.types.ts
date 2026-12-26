@@ -118,6 +118,7 @@ export interface Home extends BasePageConfig {
   };
   /** How the person works with teams */
   collaboration?: {
+    closing: string;
     display: boolean;
     title: string;
     items: Array<{

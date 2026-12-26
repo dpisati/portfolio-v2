@@ -274,6 +274,9 @@ export default function Home() {
                 ))}
               </Column>
             </div>
+            <p data-reveal="" className={styles.teamClosing}>
+              {home.collaboration.closing}
+            </p>
           </Column>
           <Row fillWidth paddingLeft="128" marginTop="80" horizontal="end">
             <Line maxWidth={48} />
