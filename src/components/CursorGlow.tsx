@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 
-export function CursorGlow({ page = false }: { page?: boolean } = {}) {
+export function CursorGlow({ page = false, children }: { page?: boolean; children?: ReactNode } = {}) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -50,5 +50,5 @@ export function CursorGlow({ page = false }: { page?: boolean } = {}) {
     };
   }, [page]);
 
-  return <span ref={ref} className={page ? "page-glow" : "cursor-glow"} aria-hidden="true" />;
+  return <span ref={ref} className={page ? "page-glow" : "cursor-glow"} aria-hidden="true">{children}</span>;
 }

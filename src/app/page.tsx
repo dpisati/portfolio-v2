@@ -237,7 +237,7 @@ export default function Home() {
               </Row>
               <Flex data-reveal="" fillWidth>
                 <Column fillWidth gap="20" padding="40" radius="l" className="mindset-closing">
-                  <CursorGlow />
+                  <CursorGlow><span className="edge-halo" /></CursorGlow>
                   <div className="mindset-bar" />
                   <Text variant="heading-default-xl" wrap="balance" onBackground="neutral-strong">
                     {home.designMindset.closing}
