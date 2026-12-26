@@ -36,7 +36,7 @@ export default function Work() {
         author={{
           name: person.name,
           url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
+          image: `${baseURL}${person.icon}`,
         }}
       />
       <Heading marginBottom="l" variant="display-default-m" align="center">

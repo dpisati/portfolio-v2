@@ -263,14 +263,7 @@
 }
 
 @media (max-width: 768px) {
-  .milestone {
-    position: static;
-    transform: none;
-    width: auto;
-    margin: 0 0 1.4rem;
-    text-align: left;
-    font-size: .95rem;
-  }
+  .milestone { display: none; }
 }
 
 @media (max-width: 1099px) {

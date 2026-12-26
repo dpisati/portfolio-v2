@@ -29,7 +29,7 @@ export default function Projects() {
         author={{
           name: person.name,
           url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
+          image: `${baseURL}${person.icon}`,
         }}
       />
       <Column maxWidth="s" horizontal="center" gap="16" marginBottom="xl">

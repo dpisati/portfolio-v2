@@ -168,7 +168,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     milestone: "Freelancing gave me a chance to build an interface for people creating in AR.",
     year: "Mar 2021 - Sep 2021",
     company: "Tripod Digital",
-    title: "Frontend Developer / UI/UX Designer",
+    title: "Frontend Developer / UX Designer",
     description:
       "I helped build Mixr, a tool for creating augmented reality experiences. I tried out the flow in Figma, then built the interface and connected it to Firebase.",
     tools: ["react", "typescript", "sass", "figma"],
@@ -186,7 +186,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     milestone: "While still designing furniture, I\u00a0took on a freelance contract to try frontend work with a client.",
     year: "Mar 2021 - Sep 2021",
     company: "Motorly",
-    title: "Frontend Developer / UI/UX Designer",
+    title: "Frontend Developer / UX Designer",
     description:
       "I worked on a simpler way to compare cars. I sketched the search journey in Figma and built the frontend so people could weigh up their options side by side.",
     tools: ["nextjs", "react", "css-modules", "firebase", "figma"],

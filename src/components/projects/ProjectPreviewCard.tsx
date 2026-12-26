@@ -1,3 +1,4 @@
+import { CaseStudyHint } from "./CaseStudyHint";
 import { CursorGlow } from "@/components/CursorGlow";
 import Image from "next/image";
 import styles from "./ProjectPreviewCard.module.scss";
@@ -57,9 +58,7 @@ export function ProjectPreviewCard({ project, priority, featured }: ProjectPrevi
       <CursorGlow />
       <div className={styles.cover}>
         {cover}
-        <div aria-hidden="true" className={styles.overlay}>
-          <span>Read case study <span>→</span></span>
-        </div>
+        <CaseStudyHint featured={featured} />
       </div>
       <Column fillWidth gap="12" padding="24" className={featured ? styles.featuredBody : undefined}>
         <Row fillWidth gap="8" vertical="center" horizontal="between" wrap>

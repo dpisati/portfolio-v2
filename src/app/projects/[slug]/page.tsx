@@ -104,7 +104,7 @@ export default async function ProjectCaseStudy({
         author={{
           name: person.name,
           url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
+          image: `${baseURL}${person.icon}`,
         }}
       />
 
@@ -351,7 +351,7 @@ export default async function ProjectCaseStudy({
                 <Column key={image.src} fillWidth gap="8">
                   {media}
                   <Text variant="body-default-s" onBackground="neutral-weak">
-                    {image.caption} · <SmartLink href={image.sourceUrl}>Phocas documentation</SmartLink>
+                    {image.caption} · <SmartLink href={image.sourceUrl}>{image.sourceLabel ?? "Phocas documentation"}</SmartLink>
                   </Text>
                 </Column>
               );

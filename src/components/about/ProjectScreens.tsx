@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 import s from "./ProjectScreens.module.scss";
 
-type Props = { company: string; caption?: string; projectHref?: string; images: { src: string; alt: string; sourceUrl?: string }[] };
+type Props = { company: string; caption?: string; projectHref?: string; images: { src: string; alt: string; sourceUrl?: string; sourceLabel?: string }[] };
 
 export function ProjectScreens({ company, images, caption, projectHref }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -83,7 +83,7 @@ export function ProjectScreens({ company, images, caption, projectHref }: Props)
             <span aria-live="polite" aria-atomic="true">
               {index !== null && `${index + 1} / ${total} · ${images[index].alt}`}
               {sourceUrl && (
-                <> · <a href={sourceUrl} target="_blank" rel="noopener noreferrer">Phocas documentation ↗</a></>
+                <> · <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{images[index!].sourceLabel ?? "Phocas documentation"} ↗</a></>
               )}
             </span>
             {total > 1 && <button type="button" aria-label="Next image" onClick={() => move(1)}><FiChevronRight /></button>}

@@ -18,6 +18,7 @@ const person: Person = {
   name: "Daniel Pisati",
   role: "Frontend Developer and UX Designer",
   avatar: "/images/avatar.png",
+  icon: "/icon.png",
   email: "daniel@pisati.dev",
   location: "Pacific/Auckland",
   languages: ["English", "Portuguese"],

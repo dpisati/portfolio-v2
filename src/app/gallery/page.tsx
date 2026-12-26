@@ -25,7 +25,7 @@ export default function Gallery() {
         author={{
           name: person.name,
           url: `${baseURL}${gallery.path}`,
-          image: `${baseURL}${person.avatar}`,
+          image: `${baseURL}${person.icon}`,
         }}
       />
       <div className="w-full flex flex-col justify-center items-center text-center">

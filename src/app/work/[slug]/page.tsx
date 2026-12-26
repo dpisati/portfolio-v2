@@ -116,7 +116,7 @@ export default async function Project({
           author={{
             name: person.name,
             url: `${baseURL}${about.path}`,
-            image: `${baseURL}${person.avatar}`,
+            image: `${baseURL}${person.icon}`,
           }}
         />
       )}
@@ -131,7 +131,7 @@ export default async function Project({
           author={{
             name: person.name,
             url: `${baseURL}${about.path}`,
-            image: `${baseURL}${person.avatar}`,
+            image: `${baseURL}${person.icon}`,
           }}
         />
       )}

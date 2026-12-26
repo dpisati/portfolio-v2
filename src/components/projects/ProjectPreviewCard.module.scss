@@ -125,3 +125,15 @@ a:focus-visible .card .overlay { @include showAction; }
   }
   .card .touchLink { display: none; }
 }
+
+@media (max-width: 768px) and (hover: none) and (prefers-reduced-motion: no-preference) {
+  .overlay[data-preview] {
+    animation: previewAction 2.4s ease-in-out;
+    > span { translate: none; }
+  }
+}
+
+@keyframes previewAction {
+  0%, 100% { opacity: 0; }
+  12%, 85% { opacity: 1; }
+}

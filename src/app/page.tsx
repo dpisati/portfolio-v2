@@ -77,7 +77,7 @@ export default function Home() {
         author={{
           name: person.name,
           url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
+          image: `${baseURL}${person.icon}`,
         }}
       />
       <Column fillWidth horizontal="center" gap="48" className="portfolio-intro">

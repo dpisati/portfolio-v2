@@ -50,6 +50,7 @@
 }
 .caption {
   display: block;
+  @media (max-width: 768px) { display: none; }
   padding-inline: 5px;
   color: var(--neutral-on-background-weak);
   line-height: 1.45;

@@ -11,6 +11,7 @@ import { syncaida } from "./syncaida";
 
 export interface ProjectImage {
   sourceUrl?: string;
+  sourceLabel?: string;
   featuredInGallery?: boolean;
   caption?: string;
   aspectRatio?: string;
@@ -411,7 +412,7 @@ export const projects: Project[] = [
     slug: "tripod-digital",
     title: "Tripod Digital",
     tagline: "Helping people create augmented reality experiences with Mixr",
-    role: "Frontend Developer & UI/UX Designer",
+    role: "Frontend Developer & UX Designer",
     timeframe: "Mar 2021 – Sep 2021",
     summary:
       "I helped build Mixr, a tool for creating augmented reality experiences. I tried out the flow in Figma, then built the interface and connected it to Firebase.",
@@ -470,7 +471,7 @@ export const projects: Project[] = [
     slug: "motorly",
     title: "Motorly",
     tagline: "Giving people a way to compare cars side by side",
-    role: "Frontend Developer & UI/UX Designer",
+    role: "Frontend Developer & UX Designer",
     timeframe: "Mar 2021 – Sep 2021",
     summary:
       "I worked on a simpler way to compare cars. I sketched the search journey in Figma and built the frontend so people could weigh up their options side by side.",
@@ -519,6 +520,23 @@ export const projects: Project[] = [
       "People can search for a car and then look at their options side by side.",
       "Shared layouts keep the details in familiar places.",
       "The search and comparison views draw from the same vehicle data.",
+    ],
+    galleryIntro: "These images from Motorly’s 2022 website show the mobile sign-in screen and how the team introduced car scanning.",
+    gallery: [
+      {
+        src: "/images/projects/motorly-login.webp",
+        alt: "Motorly mobile sign-in screen on a phone",
+        caption: "Mobile sign-in preview",
+        sourceUrl: "https://web.archive.org/web/20220122151916/https://www.motorly.co.nz/",
+        sourceLabel: "Motorly archive",
+      },
+      {
+        src: "/images/projects/motorly-scan.webp",
+        alt: "Motorly illustration of a person scanning a red car with a phone",
+        caption: "Car scanning illustration",
+        sourceUrl: "https://web.archive.org/web/20220122151916/https://www.motorly.co.nz/",
+        sourceLabel: "Motorly archive",
+      },
     ],
   },
   {

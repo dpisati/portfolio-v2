@@ -69,7 +69,7 @@ function screensFor(slug: string) {
     return [
       ...pairs.map(item => ({ src: item.after, alt: item.description + " — after" })),
       { src: project.coverImage, alt: project.title + " overview" },
-      ...(project.gallery ?? []).map(({ src, alt, sourceUrl }) => ({ src, alt, sourceUrl })),
+      ...(project.gallery ?? []).map(({ src, alt, sourceUrl, sourceLabel }) => ({ src, alt, sourceUrl, sourceLabel })),
     ].filter(({ src }) => {
       if (excluded.has(src)) return false;
       excluded.add(src);
@@ -130,7 +130,7 @@ export default function About() {
         author={{
           name: person.name,
           url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
+          image: `${baseURL}${person.icon}`,
         }}
       />
       {about.tableOfContent.display && (
