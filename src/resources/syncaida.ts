@@ -18,7 +18,7 @@ export const syncaida = {
   role: "UX Designer & Frontend Developer",
   timeframe: "Sep 2026 – Present",
   summary:
-    "Joining an AI-first team at Syncaida changed how I work. I sketch the flow, guide several Claude and Codex agents as they write the code, then try each screen myself.",
+    "I design how teams move from email to tasks and orders. I guide AI agents through implementation and review the code and interactions before release.",
   coverImage: "/images/projects/syncaida-now.webp",
   fullBleedCover: true,
   laptopPreview: true,
@@ -42,7 +42,7 @@ export const syncaida = {
       "Syncaida brings email, scheduling, projects, inventory and production into one workspace. A team can turn a customer email into a task, schedule the work and track the resulting order.",
   },
   overview:
-    "I start by thinking about what someone needs to do and what they’ll want to keep in view. I design the layout and interactions, then guide Anthropic’s Claude and OpenAI’s Codex as they write all the frontend code for my work. I review the code and try each screen before it ships.",
+    "At Syncaida, AI agents write all the frontend code for my features. I define the layouts and interactions, coordinate Claude and Codex, and review the result across the app. A key challenge is keeping the context of a customer request visible as it moves between teams.",
   objectives: [
     "Keep the information people need in view as they move between tasks, messages and orders.",
     "Give similar actions a consistent place across tables, calendars and visual editors.",
@@ -85,6 +85,7 @@ export const syncaida = {
     },
   ],
   outcomes: [
+    "Existing customers shared positive feedback on the redesign, and the updated product helped the team win new business.",
     "The task drawer brings the description, assignments and due date together. Teams can use headings, lists and links to make long briefs easier to scan.",
     "The new inbox keeps the message list visible while a reader opens an email, creates a task or schedules a meeting.",
     "The form and email builders put editing controls alongside the live design, so people can see the effect of a change as they make it.",

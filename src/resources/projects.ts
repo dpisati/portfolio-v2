@@ -92,7 +92,7 @@ export const projects: Project[] = [
     role: "UX Designer & Frontend Developer",
     timeframe: "Dec 2023 – Sep 2026",
     summary:
-      "I worked with the ProWorkflow team on the everyday details of planning projects, tracking time and sending invoices. We tried ideas in Figma, then I helped bring them to life in React.",
+      "I redesigned project planning for the move from ProWorkflow Classic to Nexus, taking the list, board and timeline from Figma to React.",
     coverImage: "/images/projects/proworkflow-main.png",
     accentColor: "#FF5733",
     url: "https://proworkflow.com/",
@@ -106,7 +106,7 @@ export const projects: Project[] = [
         "People in more than 100 countries use ProWorkflow, often as part of their daily routine.",
     },
     overview:
-      "If you’ve used the same project board for years, even moving a button can slow you down. As we refreshed the web and mobile apps, I wanted people to recognise their usual way of working.",
+      "ProWorkflow had been around for more than 15 years when we moved from Classic to Nexus. I wanted returning customers to find the tools they knew, even as we changed how the screens worked on desktop and mobile.",
     objectives: [
       "Keep familiar actions easy to find.",
       "Use the same patterns across the web and mobile apps.",
@@ -115,7 +115,7 @@ export const projects: Project[] = [
     ],
     contributions: [
       "I worked with the team on the UX and made Figma prototypes we could discuss before building.",
-      "I joined the frontend team in turning those ideas into React screens.",
+      "I built React and TypeScript screens with the frontend team and connected them to the shared component library.",
       "I helped maintain the components shared across the apps.",
       "I redesigned the project list, Kanban board, project details and Gantt chart.",
       "I wrote Playwright tests for the steps people rely on most.",
@@ -194,6 +194,7 @@ export const projects: Project[] = [
       },
     ],
     outcomes: [
+      "Customers who moved from Classic to Nexus told us the new experience was a big improvement.",
       "The web and mobile apps share a set of familiar controls.",
       "Teams can still plan work in a list, on a board or along a timeline.",
       "The Playwright tests give us a way to check everyday tasks when a shared component changes.",
@@ -317,7 +318,7 @@ export const projects: Project[] = [
     role: "Software Developer",
     timeframe: "Oct 2021 – Mar 2023",
     summary:
-      "I worked with the team on dashboards for people making sense of business data. I enjoyed figuring out which details belonged in a chart and which could wait for a closer look.",
+      "I built React dashboards and helped maintain micro-frontends for a business intelligence platform used by more than 30,000 people.",
     coverImage: "/images/projects/phocas-main.png",
     accentColor: "#07b8d6",
     url: "https://www.phocassoftware.com/",

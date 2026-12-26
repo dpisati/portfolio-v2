@@ -29,7 +29,7 @@ export const careerHistory: CareerHistoryEntry[] = [
     company: "ProWorkflow",
     title: "UX Designer and Frontend Developer",
     description:
-      "I worked with the ProWorkflow team on the everyday details of planning projects, tracking time and sending invoices. We tried ideas in Figma, then I helped bring them to life in React.",
+      "I redesigned project planning for the move from ProWorkflow Classic to Nexus, taking the list, board and timeline from Figma to React.",
     tools: ["claude", "react", "typescript", "graphql", "material-ui", "tailwind", "playwright", "figma"],
     url: "https://proworkflow.com/",
     color: "#FF5733",
@@ -145,7 +145,7 @@ export const careerHistory: CareerHistoryEntry[] = [
     company: "Phocas Software",
     title: "Software Developer",
     description:
-      "I worked with the team on dashboards for people making sense of business data. I enjoyed figuring out which details belonged in a chart and which could wait for a closer look.",
+      "I built React dashboards and helped maintain micro-frontends for a business intelligence platform used by more than 30,000 people.",
     tools: ["react", "typescript", "redux", "material-ui", "emotion-css", "storybook", "jest"],
     url: "https://www.phocassoftware.com/",
     color: "#07b8d6",

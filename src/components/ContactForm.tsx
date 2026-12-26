@@ -2,7 +2,7 @@
 
 import { DanielScene } from "@/components/DanielScene";
 import sceneStyles from "@/components/DanielScene.module.scss";
-import { mailchimp } from "@/resources";
+import { mailchimp, person } from "@/resources";
 import {
   Background,
   Button,
@@ -10,6 +10,7 @@ import {
   Heading,
   Input,
   type opacity as OpacityType,
+  SmartLink,
   Row,
   type SpacingToken,
   Text,
@@ -146,6 +147,12 @@ export function ContactForm({ ...flex }: ContactFormProps) {
           >
             Have a question or an idea you’d like to share? I’d love to hear from you.
           </Text>
+          <Column horizontal="center" gap="12" marginBottom="16">
+            <SmartLink href={`mailto:${person.email}`}>{person.email}</SmartLink>
+            <SmartLink href={`mailto:${person.email}?subject=CV%20request`} suffixIcon="arrowRight">
+              Request my CV
+            </SmartLink>
+          </Column>
           <DanielScene scene="contact" />
         </Column>
         <form

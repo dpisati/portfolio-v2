@@ -33,7 +33,7 @@ export async function generateMetadata({
   if (!project) return {};
 
   return Meta.generate({
-    title: `${project.title} — ${projectsPage.title}`,
+    title: `${project.title} | ${project.role} | ${person.name}`,
     description: project.summary,
     baseURL: baseURL,
     image: project.coverImage || `/api/og/generate?title=${encodeURIComponent(project.title)}`,

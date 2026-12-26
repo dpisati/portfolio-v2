@@ -1,11 +1,26 @@
+.section { scroll-margin-top: 6rem; }
+
 .toolkitDescription {
   max-width: 38rem;
   margin-top: -1.5rem;
 }
 
 @media (max-width: 768px) {
-  .section.section { row-gap: 1.5rem; }
-  .section > .heading { row-gap: .875rem; }
+  .profile.profile { row-gap: 2rem; }
+  .profile span[data-paragraph] { display: block; margin-top: 1rem; }
+  .section.section { row-gap: 2rem; }
+  .section > .heading { row-gap: 1.125rem; }
   .section > .body { padding-top: 0; }
-  .section > .toolkitDescription { margin-top: -.5rem; }
+  .section > .toolkitDescription { margin-top: -.75rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entered {
+    animation: arrive .55s cubic-bezier(.2,.7,.2,1);
+  }
+}
+
+@keyframes arrive {
+  from { opacity: .4; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
 }

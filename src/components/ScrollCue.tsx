@@ -2,12 +2,12 @@
 
 import styles from "./DanielScene.module.scss";
 
-export function ScrollCue() {
+export function ScrollCue({ label }: { label?: string }) {
   return (
     <a
-      href="#how-i-think"
-      className={styles.scrollCue}
-      aria-label="Scroll to How I think"
+      href="#selected-work"
+      className={label ? styles.workLink : styles.scrollCue}
+      aria-label={label ?? "Scroll to selected work"}
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const { hash } = event.currentTarget;
@@ -23,10 +23,10 @@ export function ScrollCue() {
         });
       }}
     >
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      {label ?? <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 4v15m-6-6 6 6 6-6" />
-      </svg>
+      </svg>}
     </a>
   );
 }

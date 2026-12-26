@@ -1,4 +1,4 @@
-import { baseURL, routes as routesConfig } from "@/resources";
+import { baseURL, getProjects, routes as routesConfig } from "@/resources";
 import { getPosts } from "@/utils/utils";
 
 export default async function sitemap() {
@@ -21,5 +21,6 @@ export default async function sitemap() {
     lastModified: new Date().toISOString().split("T")[0],
   }));
 
-  return [...routes, ...blogs, ...works];
+  const projects = getProjects().map(({ slug }) => ({ url: `${baseURL}/projects/${slug}` }));
+  return [...routes, ...projects, ...blogs, ...works];
 }

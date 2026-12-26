@@ -53,8 +53,8 @@ const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
   label: "Home",
-  title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
+  title: `${person.name} | UX Designer and Frontend Developer`,
+  description: `Explore Daniel Pisati’s UX design and frontend development work, from Figma prototypes to React and TypeScript applications for business teams.`,
   headline: <>UX Designer and Frontend Developer</>,
   featured: {
     display: false,
@@ -72,8 +72,8 @@ const home: Home = {
   subline: <>UX design, frontend development and AI-assisted implementation.</>,
   quickPitch: (
     <>
-      I have a bachelor’s degree in Industrial Design and over five years of experience building web interfaces.
-      These days, I use Claude and Codex to try ideas faster and spend more time refining how each interaction feels.
+      I design and build web apps for teams managing projects, customers and data.
+      <span data-paragraph>With over a decade in design and five years in frontend development, I take features from early sketches to tested React and TypeScript interfaces.</span>
     </>
   ),
   philosophy: {
@@ -91,10 +91,10 @@ const home: Home = {
       },
       {
         icon: "rocket",
-        title: "Work with AI agents",
+        title: "Build reusable components",
         description: (
           <>
-            I split the work between Claude from Anthropic and Codex from OpenAI. I show each agent which components to use and how the pieces should work together.
+            I look for patterns across screens. If a date picker works well on a project board, I want people to recognise it when they’re scheduling a meeting.
           </>
         ),
       },
@@ -157,7 +157,7 @@ const home: Home = {
     title: "Selected work",
     description: (
       <>
-        Here are two projects I’ve worked on lately. You can explore the screens and see how we got there.
+        See how I redesigned everyday workflows for two software teams, from the first email to the final invoice.
       </>
     ),
     cta: "View all projects",
@@ -191,7 +191,7 @@ const about: About = {
   path: "/about",
   label: "About",
   title: `About – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  description: `Meet ${person.name}, a UX designer and frontend developer with a background in industrial design. Explore my work history, education and technical skills.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -209,8 +209,8 @@ const about: About = {
     description: (
       <>
         I’m a designer-turned-developer who loves the space where “how it looks” meets “how it works.”
-        I started out designing furniture. My first bit of code helped get order details from the showroom to the factory.
-        I still love that feeling of making an everyday task a little easier for someone.
+        <span data-paragraph>I started out designing furniture. My first bit of code helped get order details from the showroom to the factory.
+        I still love that feeling of making an everyday task a little easier for someone.</span>
       </>
     ),
   },
@@ -311,7 +311,7 @@ const projects: Projects = {
   path: "/projects",
   label: "Projects",
   title: "Projects",
-  description: `In-depth case studies of design and dev projects by ${person.name}`,
+  description: `Explore ${person.name}’s UX and frontend case studies, including SaaS workflows, data visualisation and real-time video.`,
   // Add a new case study by appending to the `projects` array in resources/projects.ts
 };
 

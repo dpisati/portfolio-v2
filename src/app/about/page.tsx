@@ -111,7 +111,7 @@ export default function About() {
             <Avatar src={person.avatar} size="xl" />
             <Row gap="8" vertical="center">
               <Icon onBackground="accent-weak" name="globe" />
-              {person.location}
+              New Zealand time
             </Row>
             {person.languages && person.languages.length > 0 && (
               <Row wrap gap="8">
@@ -126,6 +126,7 @@ export default function About() {
         )}
         <Column className={styles.blockAlign} flex={9} maxWidth={40} paddingBottom="128">
           <Column
+            className={styles.identity}
             id={about.intro.title}
             fillWidth
             minHeight="160"
@@ -212,8 +213,8 @@ export default function About() {
           </Column>
 
           {about.intro.display && (
-            <Column textVariant="body-default-l" fillWidth gap="m" marginBottom="xl">
-              {about.intro.description}
+            <Column className={styles.bio} textVariant="body-default-l" fillWidth gap="m" marginBottom="xl">
+              <span>{about.intro.description}</span>
             </Column>
           )}
 
@@ -229,7 +230,7 @@ export default function About() {
                     fillWidth
                     marginTop={index === 0 ? undefined : "48"}
                   >
-                    <Row fillWidth horizontal="between" vertical="end">
+                    <Row className={styles.employer} fillWidth horizontal="between" vertical="end">
                       <Text id={experience.company} variant="heading-strong-l">
                         {experience.company}
                       </Text>

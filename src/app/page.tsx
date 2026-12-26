@@ -1,3 +1,4 @@
+import { EntryReveal } from "./EntryReveal";
 import { ScrollCue } from "@/components/ScrollCue";
 import { ToolSketch } from "@/components/ToolSketch";
 import { ToolTags } from "@/components/projects/ToolTags";
@@ -26,7 +27,6 @@ import {
   Icon,
   Line,
   Meta,
-  RevealFx,
   Row,
   Schema,
   Tag,
@@ -64,7 +64,7 @@ export default function Home() {
       <Column fillWidth horizontal="center" gap="48" className="portfolio-intro">
         <CursorGlow page />
         <div className={sceneStyles.split + " " + sceneStyles.intro}>
-          <Column gap="24" horizontal="start">
+          <Column className={styles.profile} gap="24" horizontal="start">
             <Text variant="heading-strong-m" onBackground="brand-medium">
               Hi, I’m {person.firstName}.
             </Text>
@@ -75,6 +75,7 @@ export default function Home() {
               {home.quickPitch}
             </Text>
             <div className={sceneStyles.heroActions}>
+              {home.selectedWork?.display && <ScrollCue label="View my work" />}
               <Button
                 id="about"
                 data-border="rounded"
@@ -86,7 +87,7 @@ export default function Home() {
               >
                 A little about me
               </Button>
-              {home.philosophy?.display && (
+              {home.selectedWork?.display && (
                 <ScrollCue />
               )}
             </div>
@@ -94,23 +95,66 @@ export default function Home() {
           <DanielScene scene="hero" />
         </div>
       </Column>
-      {home.philosophy?.display && (
-        <Column id="how-i-think" tabIndex={-1} fillWidth gap="48" marginBottom="80">
-          <Row fillWidth paddingRight="128">
+      {home.selectedWork?.display && (
+        <Column id="selected-work" tabIndex={-1} className={styles.section} fillWidth gap="48" marginBottom="80">
+          <Column className={styles.heading} fillWidth horizontal="center" gap="24">
+            <EntryReveal fillWidth horizontal="center">
+              <Heading as="h2" variant="display-strong-xs" wrap="balance" align="center">
+                {home.selectedWork.title}
+              </Heading>
+            </EntryReveal>
+            <EntryReveal fillWidth horizontal="center">
+              <Text
+                variant="body-default-l"
+                onBackground="neutral-weak"
+                align="center"
+                wrap="balance"
+                style={{ maxWidth: "var(--responsive-width-s)" }}
+              >
+                {home.selectedWork.description}
+              </Text>
+            </EntryReveal>
+          </Column>
+          <Grid className={styles.body} fillWidth columns="2" s={{ columns: 1 }} gap="32" paddingTop="24">
+            {featuredProjects.map((project) => (
+              <EntryReveal key={project.slug} fillWidth>
+                <ProjectPreviewCard project={project} />
+              </EntryReveal>
+            ))}
+          </Grid>
+          <EntryReveal horizontal="center">
+            <Button
+              id="view-all-projects"
+              data-border="rounded"
+              href={projectsPage.path}
+              variant="secondary"
+              size="m"
+              weight="default"
+              arrowIcon
+            >
+              <Row gap="8" vertical="center" paddingRight="4">
+                <Icon name="laptop" size="m" style={{ marginLeft: "-0.25rem" }} />
+                {home.selectedWork.cta}
+              </Row>
+            </Button>
+          </EntryReveal>
+          <Row fillWidth paddingRight="128" paddingTop="128">
             <Line maxWidth={48} />
           </Row>
+        </Column>
+      )}
+      {home.philosophy?.display && (
+        <Column id="how-i-think" tabIndex={-1} fillWidth gap="48" marginBottom="80">
           <Column className={styles.section} fillWidth horizontal="center" gap="48" paddingTop="48">
-            <RevealFx fillWidth horizontal="center">
+            <EntryReveal fillWidth horizontal="center">
               <Heading as="h2" variant="display-strong-xs" wrap="balance">
                 {home.philosophy.title}
               </Heading>
-            </RevealFx>
+            </EntryReveal>
             <Row className={styles.body} fillWidth gap="20" wrap paddingTop="48" s={{ direction: "column" }}>
-              {home.philosophy.items.map((item, index) => (
-                <RevealFx
+              {home.philosophy.items.map((item) => (
+                <EntryReveal
                   key={item.title}
-                  translateY="16"
-                  delay={0.1 * (index + 1)}
                   flex={1}
                   style={{ minWidth: "240px" }}
                 >
@@ -132,7 +176,7 @@ export default function Home() {
                       {item.description}
                     </Text>
                   </Column>
-                </RevealFx>
+                </EntryReveal>
               ))}
             </Row>
           </Column>
@@ -146,7 +190,7 @@ export default function Home() {
           {/* Scope this section's accent tokens to cyan (global accent is red). */}
           <Column fillWidth gap="48" marginBottom="80">
             <Column className={styles.section} fillWidth gap="56" paddingTop="0">
-              <RevealFx fillWidth>
+              <EntryReveal fillWidth>
                 <Column gap="16" maxWidth="s">
                   <Text
                     variant="label-default-s"
@@ -164,9 +208,9 @@ export default function Home() {
                     {home.designMindset.title}
                   </Heading>
                 </Column>
-              </RevealFx>
+              </EntryReveal>
               <Row fillWidth gap="64" s={{ direction: "column" }}>
-                <RevealFx translateY="12" delay={0.1} flex={5} style={{ minWidth: "260px" }}>
+                <EntryReveal flex={5} style={{ minWidth: "260px" }}>
                   <Column gap="32">
                     <Text
                       variant="heading-default-l"
@@ -184,8 +228,8 @@ export default function Home() {
                       ))}
                     </Row>
                   </Column>
-                </RevealFx>
-                <RevealFx translateY="12" delay={0.2} flex={7} style={{ minWidth: "280px" }}>
+                </EntryReveal>
+                <EntryReveal flex={7} style={{ minWidth: "280px" }}>
                   <Column gap="24">
                     {home.designMindset.paragraphs.map((paragraph, index) => (
                       <Text key={index} variant="body-default-l" onBackground="neutral-weak">
@@ -193,9 +237,9 @@ export default function Home() {
                       </Text>
                     ))}
                   </Column>
-                </RevealFx>
+                </EntryReveal>
               </Row>
-              <RevealFx translateY="16" delay={0.3} fillWidth>
+              <EntryReveal fillWidth>
                 <Column fillWidth gap="20" padding="40" radius="l" className="mindset-closing">
                   <CursorGlow />
                   <div className="mindset-bar" />
@@ -203,7 +247,7 @@ export default function Home() {
                     {home.designMindset.closing}
                   </Text>
                 </Column>
-              </RevealFx>
+              </EntryReveal>
             </Column>
             <Row fillWidth paddingLeft="128" horizontal="end" paddingTop="128">
               <Line maxWidth={48} />
@@ -211,74 +255,26 @@ export default function Home() {
           </Column>
         </div>
       )}
-      {home.selectedWork?.display && (
-        <Column className={styles.section} fillWidth gap="48" marginBottom="80">
-          <Column className={styles.heading} fillWidth horizontal="center" gap="24">
-            <RevealFx fillWidth horizontal="center">
-              <Heading as="h2" variant="display-strong-xs" wrap="balance" align="center">
-                {home.selectedWork.title}
-              </Heading>
-            </RevealFx>
-            <RevealFx fillWidth horizontal="center" delay={0.1}>
-              <Text
-                variant="body-default-l"
-                onBackground="neutral-weak"
-                align="center"
-                wrap="balance"
-                style={{ maxWidth: "var(--responsive-width-s)" }}
-              >
-                {home.selectedWork.description}
-              </Text>
-            </RevealFx>
-          </Column>
-          <Grid className={styles.body} fillWidth columns="2" s={{ columns: 1 }} gap="32" paddingTop="24">
-            {featuredProjects.map((project, index) => (
-              <RevealFx key={project.slug} translateY="16" delay={0.1 * (index + 1)} fillWidth>
-                <ProjectPreviewCard project={project} />
-              </RevealFx>
-            ))}
-          </Grid>
-          <RevealFx horizontal="center" delay={0.3}>
-            <Button
-              id="view-all-projects"
-              data-border="rounded"
-              href={projectsPage.path}
-              variant="secondary"
-              size="m"
-              weight="default"
-              arrowIcon
-            >
-              <Row gap="8" vertical="center" paddingRight="4">
-                <Icon name="laptop" size="m" style={{ marginLeft: "-0.25rem" }} />
-                {home.selectedWork.cta}
-              </Row>
-            </Button>
-          </RevealFx>
-          <Row fillWidth paddingRight="128" paddingTop="128">
-            <Line maxWidth={48} />
-          </Row>
-        </Column>
-      )}
       {home.collaboration?.display && (
         <Column fillWidth gap="48" marginBottom="80">
           <Column className={styles.section} fillWidth horizontal="center" gap="48">
-            <RevealFx fillWidth horizontal="center">
+            <EntryReveal fillWidth horizontal="center">
               <Heading as="h2" variant="display-strong-xs" wrap="balance">
                 {home.collaboration.title}
               </Heading>
-            </RevealFx>
+            </EntryReveal>
             <div className={sceneStyles.split + " " + sceneStyles.team}>
               <DanielScene scene="design" />
               <Column fillWidth gap="40">
-                {home.collaboration.items.map((item, index) => (
-                  <RevealFx key={item.title} translateY="12" delay={0.1 * (index + 1)} fillWidth>
+                {home.collaboration.items.map((item) => (
+                  <EntryReveal key={item.title} fillWidth>
                     <Column gap="8">
                       <Text variant="heading-strong-m">{item.title}</Text>
                       <Text variant="body-default-s" onBackground="neutral-weak">
                         {item.description}
                       </Text>
                     </Column>
-                  </RevealFx>
+                  </EntryReveal>
                 ))}
               </Column>
             </div>
@@ -292,20 +288,18 @@ export default function Home() {
       {home.toolkit?.display && (
         <Column fillWidth gap="48" marginBottom="0">
           <Column className={styles.section} fillWidth horizontal="center" gap="48">
-            <RevealFx fillWidth horizontal="center">
+            <EntryReveal fillWidth horizontal="center">
               <Heading as="h2" variant="display-strong-xs" wrap="balance">
                 {home.toolkit.title}
               </Heading>
-            </RevealFx>
+            </EntryReveal>
             <Text align="center" variant="body-default-m" onBackground="neutral-weak" className={styles.toolkitDescription}>
               {home.toolkit.description}
             </Text>
             <Row fillWidth gap="20" wrap s={{ direction: "column" }}>
               {home.toolkit.categories.map((category, index) => (
-                <RevealFx
+                <EntryReveal
                   key={category.title}
-                  translateY="16"
-                  delay={0.1 * (index + 1)}
                   flex={1}
                   style={{ minWidth: "min(100%, 265px)" }}
                 >
@@ -315,7 +309,7 @@ export default function Home() {
                     <Text variant="body-default-s" onBackground="neutral-weak">{category.description}</Text>
                     <ToolTags tools={category.items} neutral />
                   </Column>
-                </RevealFx>
+                </EntryReveal>
               ))}
             </Row>
           </Column>
@@ -324,13 +318,15 @@ export default function Home() {
           </Row>
         </Column>
       )}
-      {/* <RevealFx translateY="16" delay={0.6}>
+      {/* <EntryReveal>
         <Projects range={[1, 1]} />
-      </RevealFx> */}
+      </EntryReveal> */}
 
       {/* <Projects range={[2]} /> */}
       {/* <Mailchimp /> */}
-      <ContactForm />
+      <EntryReveal>
+        <ContactForm />
+      </EntryReveal>
     </Column>
   );
 }

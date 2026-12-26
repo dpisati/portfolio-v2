@@ -59,3 +59,15 @@
     color: var(--neutral-on-background-strong);
   }
 }
+
+@media (max-width: 768px) {
+  .identity.identity { row-gap: .75rem; }
+  .bio.bio { line-height: 1.65; margin-bottom: 3rem; }
+  .bio span[data-paragraph] { display: block; margin-top: 1.25rem; }
+  .employer.employer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+    margin-bottom: .75rem;
+  }
+}
