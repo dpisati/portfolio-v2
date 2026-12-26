@@ -15,6 +15,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .waiting {
+    opacity: .4;
+    translate: 0 30px;
+  }
+
   .entered {
     animation: arrive 800ms cubic-bezier(.2,.7,.2,1) backwards;
   }

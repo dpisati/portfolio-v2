@@ -16,11 +16,20 @@ export function EntryReveal({ delayMs = 0, ...props }: RevealProps) {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches || element.matches(":focus-within")) return;
 
-    // Wait until the block is comfortably inside the viewport, even for tall cards.
-    const inset = Math.min(128, Math.round(window.innerHeight * .16));
+    // On phones, stage the starting frame offscreen. A delayed reset after
+    // the user has already read the first lines makes the content jump.
+    const mobile = window.matchMedia("(max-width: 768px)");
+    if (mobile.matches) {
+      if (element.getBoundingClientRect().top < window.innerHeight) return;
+      element.classList.add(styles.waiting);
+    }
+
+    // The staged translation itself moves the mobile trigger down by 30px.
+    const inset = mobile.matches ? 0 : Math.min(128, Math.round(window.innerHeight * .16));
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
+      element.classList.remove(styles.waiting);
       if (!element.matches(":focus-within") && !motion.matches) {
         element.classList.add(styles.entered);
       }
@@ -28,16 +37,18 @@ export function EntryReveal({ delayMs = 0, ...props }: RevealProps) {
 
     function finish() {
       observer.disconnect();
-      element?.classList.remove(styles.entered);
+      element?.classList.remove(styles.waiting, styles.entered);
     }
 
     observer.observe(element);
     element.addEventListener("focusin", finish);
     motion.addEventListener("change", finish);
+    mobile.addEventListener("change", finish);
     return () => {
       finish();
       element.removeEventListener("focusin", finish);
       motion.removeEventListener("change", finish);
+      mobile.removeEventListener("change", finish);
     };
   }, []);
 
