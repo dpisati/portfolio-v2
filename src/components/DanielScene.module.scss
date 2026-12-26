@@ -187,7 +187,8 @@ a.cvRequest {
   border: 1px solid #126781;
   &:hover { background: #a4f4fa; }
 }
-a.cvRequest {
+.contact a.cvRequest:any-link {
+  color: #082737;
   gap: .65rem;
   min-height: 44px;
   padding: .65rem 1.25rem;
@@ -195,6 +196,13 @@ a.cvRequest {
     outline: 3px solid var(--neutral-on-background-strong);
     outline-offset: 3px;
   }
+}
+.contact button[type="submit"]:focus-visible {
+  outline: 3px solid var(--neutral-on-background-strong);
+  outline-offset: 3px;
+}
+:global([data-theme="light"]) .contact button[type="submit"]:disabled {
+  color: #595959;
 }
 .aboutLink svg { width: .9rem; height: .9rem; }
 @media (prefers-reduced-motion: no-preference) {

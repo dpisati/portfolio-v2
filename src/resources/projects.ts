@@ -10,6 +10,7 @@ import { syncaida } from "./syncaida";
 // with the matching brand colour and label.
 
 export interface ProjectImage {
+  sourceUrl?: string;
   featuredInGallery?: boolean;
   caption?: string;
   aspectRatio?: string;
@@ -371,6 +372,33 @@ export const projects: Project[] = [
         title: "Working with larger datasets",
         description:
           "I worked on how the charts responded as the amount of data grew, looking for ways to keep them quick to use.",
+      },
+    ],
+    galleryIntro: "These examples from Phocas Software’s documentation show how teams explore sales data. They illustrate the product and may differ from the version I worked on.",
+    gallery: [
+      {
+        src: "/images/projects/phocas/sales-summary.png",
+        alt: "Phocas sales dashboard with monthly trends and performance gauges",
+        caption: "Tracking sales against budget",
+        sourceUrl: "https://docs.phocassoftware.com/basics/dashboards/understand-the-dashboards-changes",
+      },
+      {
+        src: "/images/projects/phocas/company-performance.png",
+        alt: "Phocas company dashboard comparing sales by customer and product",
+        caption: "Comparing customer and product groups",
+        sourceUrl: "https://docs.phocassoftware.com/basics/dashboards/understand-the-dashboards-changes",
+      },
+      {
+        src: "/images/projects/phocas/chart-settings.png",
+        alt: "Phocas chart settings beside a stacked bar chart and sales grid",
+        caption: "Turning a sales table into a chart",
+        sourceUrl: "https://docs.phocassoftware.com/analytics/explore-your-data/see-your-data-in-a-chart",
+      },
+      {
+        src: "/images/projects/phocas/conditional-formatting.png",
+        alt: "Phocas table with colour rules for positive and negative variances",
+        caption: "Highlighting changes in sales",
+        sourceUrl: "https://docs.phocassoftware.com/analytics/customize-the-grid/apply-conditional-formatting",
       },
     ],
     outcomes: [

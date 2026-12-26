@@ -46,8 +46,15 @@ export async function generateMetadata() {
 // Lead each carousel with four distinct views for the inline previews.
 const featuredScreens: Record<string, string[]> = {
   syncaida: ["current-workboard-table.webp", "current-task.webp", "current-builder.webp", "syncaida-now.webp"],
+  phocas: ["sales-summary.png", "company-performance.png", "chart-settings.png", "conditional-formatting.png"],
   proworkflow: ["File8.png", "File9.png", "File10.png", "nexus-mobile.png"],
   "urban-intelligence": ["01_A.png", "02_A.png", "03_A.png", "03.png"],
+};
+
+const screenCaptions: Record<string, string> = {
+  "intelligent-table": "Desk assembly · AI-generated illustration",
+  aecom: "AutoCAD drafting · AI-generated illustration",
+  phocas: "Product examples from Phocas Software’s documentation",
 };
 
 function screensFor(slug: string) {
@@ -60,7 +67,7 @@ function screensFor(slug: string) {
     return [
       ...pairs.map(item => ({ src: item.after, alt: item.description + " — after" })),
       { src: project.coverImage, alt: project.title + " overview" },
-      ...(project.gallery ?? []).map(({ src, alt }) => ({ src, alt })),
+      ...(project.gallery ?? []).map(({ src, alt, sourceUrl }) => ({ src, alt, sourceUrl })),
     ].filter(({ src }) => {
       if (excluded.has(src)) return false;
       excluded.add(src);
@@ -74,6 +81,10 @@ function screensFor(slug: string) {
   if (slug === "intelligent-table") return [{
     src: "/images/projects/intelligent-table-illustration.webp",
     alt: "Illustrative reconstruction of a desk assembly in an Autodesk Inventor-style workspace, with the oak top lifted above the frame and drawer.",
+  }];
+  if (slug === "aecom") return [{
+    src: "/images/projects/aecom-drafting-illustration.webp",
+    alt: "AI-generated illustration of a geological cross-section with rock layers and boreholes in an AutoCAD-style workspace.",
   }];
   if (slug === "promob") return [
     { src: "/images/projects/promob-main.png", alt: "Kitchen plan and interior render" },
@@ -309,7 +320,7 @@ export default function About() {
                       <ProjectScreens
                         company={experience.company}
                         images={screensFor(experience.slug)}
-                        caption={experience.slug === "intelligent-table" ? "Desk assembly · AI-generated illustration" : undefined}
+                        caption={screenCaptions[experience.slug]}
                         projectHref={getProject(experience.slug) ? `/projects/${experience.slug}` : undefined}
                       />
                     )}

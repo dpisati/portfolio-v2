@@ -340,6 +340,14 @@ export default async function ProjectCaseStudy({
                   src={image.src}
                 />
               );
+              if (image.sourceUrl) return (
+                <Column key={image.src} fillWidth gap="8">
+                  {media}
+                  <Text variant="body-default-s" onBackground="neutral-weak">
+                    {image.caption} · <SmartLink href={image.sourceUrl}>Phocas documentation</SmartLink>
+                  </Text>
+                </Column>
+              );
               if (!image.caption) return media;
               return (
                 <Column key={image.src} gap="16" fillWidth style={{ maxWidth: "21rem", justifySelf: "center" }}>
