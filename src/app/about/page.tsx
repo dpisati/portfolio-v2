@@ -47,12 +47,16 @@ function screensFor(slug: string) {
   const project = getProject(slug);
   if (project) {
     const pairs = project.beforeAfter ?? [];
+    const excluded = new Set(pairs.map(item => item.before));
     return [
       ...pairs.map(item => ({ src: item.after, alt: item.description + " — after" })),
       { src: project.coverImage, alt: project.title + " overview" },
-      ...pairs.map(item => ({ src: item.before, alt: item.description + " — before" })),
       ...(project.gallery ?? []).map(({ src, alt }) => ({ src, alt })),
-    ];
+    ].filter(({ src }) => {
+      if (excluded.has(src)) return false;
+      excluded.add(src);
+      return true;
+    });
   }
   if (slug === "joinery-scene") return [
     { src: "/images/projects/joinery-scene-main.png", alt: "Cabinet design in CAD" },
