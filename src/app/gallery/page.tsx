@@ -46,13 +46,7 @@ export default function Gallery() {
           {gallery.description}
         </p>
 
-        <hr
-          style={{
-            width: "100%",
-            borderColor: "rgba(0, 0, 0, 0.1)",
-            margin: "48px 0",
-          }}
-        />
+        <hr className="section-divider" style={{ marginBlock: "48px" }} />
 
         <GalleryView />
       </div>

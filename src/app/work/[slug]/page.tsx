@@ -9,7 +9,6 @@ import {
   AvatarGroup,
   Column,
   Heading,
-  Line,
   Media,
   Meta,
   Row,
@@ -184,7 +183,7 @@ export default async function Project({
             <CustomMDX source={post.content} />
           </Column>
           <Column fillWidth gap="40" horizontal="center" marginTop="40">
-            <Line maxWidth="40" />
+            <hr className="section-divider" />
             <Heading as="h2" variant="heading-strong-xl" marginBottom="24">
               Related projects
             </Heading>

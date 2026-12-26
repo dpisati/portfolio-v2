@@ -25,7 +25,6 @@ import {
   Grid,
   Heading,
   Icon,
-  Line,
   Row,
   Schema,
   Tag,
@@ -201,8 +200,8 @@ export default function Home() {
               ))}
             </div>
           </Column>
-          <Row fillWidth paddingLeft="128" horizontal="end" paddingTop="128">
-            <Line maxWidth={48} />
+          <Row fillWidth horizontal="center" paddingTop="128">
+            <hr className="section-divider" />
           </Row>
         </Column>
       )}
@@ -261,8 +260,8 @@ export default function Home() {
                 </Column>
               </Flex>
             </Column>
-            <Row fillWidth paddingLeft="128" horizontal="end" paddingTop="128">
-              <Line maxWidth={48} />
+            <Row fillWidth horizontal="center" paddingTop="128">
+              <hr className="section-divider" />
             </Row>
           </Column>
         </div>
@@ -294,8 +293,8 @@ export default function Home() {
               {home.collaboration.closing}
             </p>
           </Column>
-          <Row fillWidth paddingLeft="128" marginTop="80" horizontal="end">
-            <Line maxWidth={48} />
+          <Row fillWidth marginTop="80" horizontal="center">
+            <hr className="section-divider" />
           </Row>
         </Column>
       )}
@@ -335,8 +334,8 @@ export default function Home() {
               ))}
             </Row>
           </Column>
-          <Row fillWidth paddingRight="128" paddingTop="48">
-            <Line maxWidth={48} />
+          <Row fillWidth horizontal="center" paddingTop="48">
+            <hr className="section-divider" />
           </Row>
         </Column>
       )}

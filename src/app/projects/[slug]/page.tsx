@@ -6,7 +6,6 @@ import {
   Flex,
   Grid,
   Heading,
-  Line,
   Media,
   Meta,
   Row,
@@ -181,7 +180,7 @@ export default async function ProjectCaseStudy({
         )}
       </Column>
 
-      <Line maxWidth="s" background="neutral-alpha-weak" />
+      <hr className="section-divider" />
 
       {/* Company overview */}
       <Section title={project.personal ? "Why I started" : "About the company"}>
@@ -369,7 +368,7 @@ export default async function ProjectCaseStudy({
 
       {/* Footer nav */}
       <Column maxWidth="s" fillWidth horizontal="center" gap="24" paddingTop="24">
-        <Line background="neutral-alpha-weak" />
+        <hr className="section-divider" />
         <SmartLink href={projectsPage.path}>
           <Text variant="label-strong-m">← Back to all projects</Text>
         </SmartLink>

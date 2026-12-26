@@ -17,7 +17,6 @@ import {
   HeadingLink,
   Icon,
   InlineCode,
-  Line,
   List,
   ListItem,
   Media,
@@ -166,7 +165,7 @@ function createListItem({ children }: { children: ReactNode }) {
 function createHR() {
   return (
     <Row fillWidth horizontal="center">
-      <Line maxWidth="40" />
+      <hr className="section-divider" />
     </Row>
   );
 }
