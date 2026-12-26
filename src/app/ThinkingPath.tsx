@@ -8,13 +8,8 @@ function connections(cards: HTMLElement[], width: number) {
   const x = (card: HTMLElement, fraction = .5) => card.offsetLeft + card.offsetWidth * fraction;
   const bottom = (card: HTMLElement) => card.offsetTop + card.offsetHeight;
 
-  if (build.offsetTop !== design.offsetTop) {
-    // Two downward strokes. A move command skips the card between them.
-    const paths = [design, build].map((card, i) =>
-      `M ${x(card)} ${bottom(card)} L ${x(card)} ${cards[i + 1].offsetTop}`
-    );
-    return { paths, route: paths.join(" ") };
-  }
+  // Stacked cards have no connecting path or animation loop.
+  if (build.offsetTop !== design.offsetTop) return { paths: [], route: "" };
 
   const y = design.offsetTop;
   const base = bottom(design);
@@ -112,7 +107,6 @@ function animateInk(svg: SVGSVGElement, paths: string[], route: string) {
   const motion = svg.querySelector("animateMotion")!;
   const groups = svg.querySelectorAll("mask > g");
   const width = svg.clientWidth;
-  const stacked = paths.length === 2;
   const curves = paths.map((path, i) => {
     const [line, sketch, ...tips] = groups[i].querySelectorAll("path");
     tips.forEach(tip => tip.removeAttribute("d"));
@@ -128,7 +122,7 @@ function animateInk(svg: SVGSVGElement, paths: string[], route: string) {
       return {x, y, nx: (a.y - b.y) * weight / 2, ny: (b.x - a.x) * weight / 2,
         phase: distance / 68 + i * 2, bend: 0};
     });
-    const markers = stacked ? [.5] : i === 2
+    const markers = i === 2
       ? [.15, .39, .67, .87]
       : length < 290 ? [.29, .73] : [.19, .54, .82];
     const placeTips = (coords: string[]) => {
@@ -157,8 +151,7 @@ function animateInk(svg: SVGSVGElement, paths: string[], route: string) {
   };
   const draw = (time: number) => {
     frame = requestAnimationFrame(draw);
-    // On the straight mobile route only the card hit test needs polling.
-    if (time - last < (stacked ? 64 : 16)) return;
+    if (time - last < 16) return;
     const ease = 1 - Math.exp(-Math.min(time - last, 50) / 90);
     last = time;
     // The arrow tip reaches the card 12px before its centre, even on a bent path.
@@ -171,7 +164,6 @@ function animateInk(svg: SVGSVGElement, paths: string[], route: string) {
       if (hit >= 0 && hit !== lastHit) trigger((hit + 1) % cards.length);
       lastHit = hit;
     }
-    if (stacked) return;
     const rect = pointer && svg.getBoundingClientRect();
     const px = pointer && rect ? pointer.clientX - rect.left : -1000;
     const py = pointer && rect ? pointer.clientY - rect.top : -1000;
@@ -200,11 +192,6 @@ function animateInk(svg: SVGSVGElement, paths: string[], route: string) {
     if (!button || reduced.matches) return;
     const index = Number(button.getAttribute("data-step"));
     trigger(index);
-    if (stacked) {
-      // The last step restarts the sequence without drawing a return rail.
-      svg.setCurrentTime(index === 1 ? motion.getSimpleDuration() / 2 + .08 : .08);
-      return;
-    }
     const track = motion.getAttribute("path")!;
     const segment = curves[index].line.getAttribute("d")!.slice(1);
     const start = track.indexOf(segment);
@@ -227,7 +214,7 @@ function animateInk(svg: SVGSVGElement, paths: string[], route: string) {
       activePulse?.cancel();
       svg.querySelector("[data-sparks]")?.replaceChildren();
     }
-    if (stacked || reduced.matches) {
+    if (reduced.matches) {
       curves.forEach(({line, sketch, points, placeTips, path}) => {
         line.setAttribute("d", path);
         sketch.setAttribute("d", path);
@@ -286,7 +273,7 @@ export function ThinkingPath() {
             <stop offset="1" stopColor={colour} stopOpacity="0" />
           </radialGradient>
         ))}
-        <linearGradient id="thinking-flow" gradientUnits="userSpaceOnUse" x2={paths.length === 2 ? "0%" : "100%"} y2={paths.length === 2 ? "100%" : "30%"}>
+        <linearGradient id="thinking-flow" gradientUnits="userSpaceOnUse" x2="100%" y2="30%">
           <stop stopColor="#15b9ad" />
           <stop offset=".5" stopColor="#26b4dd" />
           <stop offset="1" stopColor="#a78bef" />
@@ -323,7 +310,7 @@ export function ThinkingPath() {
             <animate attributeName="opacity" values=".23;.72;.23" dur="2.6s" repeatCount="indefinite" />
           </circle>
           <path d="M-10 -9 Q1 -7 12 0 Q1 4 -9 10 L-4 0Z" fill="currentColor" stroke="var(--page-background)" strokeWidth="1" />
-          <animateMotion path={route} rotate="auto" dur={paths.length === 2 ? "3.4s" : "10.3s"} repeatCount="indefinite" />
+          <animateMotion path={route} rotate="auto" dur="10.3s" repeatCount="indefinite" />
         </g>
       )}
     </svg>
