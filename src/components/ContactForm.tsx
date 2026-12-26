@@ -149,9 +149,9 @@ export function ContactForm({ ...flex }: ContactFormProps) {
           </Text>
           <Column data-reveal="" horizontal="center" gap="12" marginBottom="16">
             <SmartLink href={`mailto:${person.email}`}>{person.email}</SmartLink>
-            <SmartLink href={`mailto:${person.email}?subject=CV%20request`} suffixIcon="arrowRight">
-              Request my CV
-            </SmartLink>
+            <a className={sceneStyles.cvRequest} href={`mailto:${person.email}?subject=CV%20request`}>
+              Request my CV <span aria-hidden="true">→</span>
+            </a>
           </Column>
           <DanielScene scene="contact" />
         </Column>

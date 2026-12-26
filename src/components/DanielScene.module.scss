@@ -171,7 +171,8 @@
   gap: .75rem;
   @media (max-width: 768px) { justify-content: center; }
 }
-.heroActions a.workLink {
+.heroActions a.workLink,
+a.cvRequest {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -185,6 +186,15 @@
   text-decoration: none;
   border: 1px solid #126781;
   &:hover { background: #a4f4fa; }
+}
+a.cvRequest {
+  gap: .65rem;
+  min-height: 44px;
+  padding: .65rem 1.25rem;
+  &:focus-visible {
+    outline: 3px solid var(--neutral-on-background-strong);
+    outline-offset: 3px;
+  }
 }
 .aboutLink svg { width: .9rem; height: .9rem; }
 @media (prefers-reduced-motion: no-preference) {

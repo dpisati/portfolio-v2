@@ -98,11 +98,11 @@ const home: Home = {
   toolkit: {
     display: true,
     title: "What I work with",
-    description: "A filter on a busy table looks simple. Here’s how I take it from a sketch to a tested React component.",
+    description: "I often start with a question. Can someone find one task in a long list and keep it in view while they work?",
     categories: [
-      { title: "Design & prototyping", description: "I compare layouts in Figma and choose one that makes it easy to see which filters are active and clear them individually.", items: ["figma", "affinity", "canva", "photoshop", "autocad", "inventor", "microvellum"] },
-      { title: "Frontend", description: "I build a reusable filter in React and try it with long labels, a small screen and just a keyboard.", items: ["react", "nextjs", "typescript", "javascript", "tailwind", "css-modules"] },
-      { title: "Development & testing", description: "I ask Claude and Codex to help with repetitive code, then review the changes and use Playwright to check the flow.", items: ["claude", "codex", "graphql", "playwright", "docker"] },
+      { title: "Design & prototyping", description: "At ProWorkflow, I used clickable Figma prototypes so the team could compare layouts for the project list before we built it.", items: ["figma", "affinity", "canva", "photoshop", "autocad", "inventor", "microvellum"] },
+      { title: "Frontend", description: "In Syncaida’s React tables, I made it possible to pin the task name so it stays visible as you scroll across dates and details.", items: ["react", "nextjs", "typescript", "javascript", "tailwind", "css-modules"] },
+      { title: "Development & testing", description: "I review the code Claude and Codex write and try it in the browser. I use Playwright to check that shared controls work across screens.", items: ["claude", "codex", "graphql", "playwright", "docker"] },
     ],
   },
   collaboration: {
