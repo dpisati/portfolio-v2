@@ -659,7 +659,7 @@ export const projects: Project[] = [
     role: "UX design & frontend development",
     summary:
       "I built MealMate to answer two questions in the kitchen. What am I eating this week, and how much of each ingredient do I need to buy?",
-    coverImage: "/images/projects/mealmate/cover.webp",
+    coverImage: "/images/projects/mealmate/daily-plan.webp",
     fullBleedCover: true,
     laptopPreview: true,
     accentColor: "#BCE2D4",
@@ -702,7 +702,7 @@ export const projects: Project[] = [
         src: "/images/projects/mealmate/day.webp",
         alt: "A day of four meals with calories and coloured macro labels",
         aspectRatio: "390 / 844",
-        caption: "A snack can be as simple as a banana. It counts towards the daily total just like a cooked meal.",
+        caption: "Breakfast, lunch, a smoothie and dinner all count towards the same daily total.",
       },
     ],
   },
