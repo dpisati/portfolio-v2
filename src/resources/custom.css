@@ -390,7 +390,15 @@ body {
   #contact-message-hint { min-height: 1.5em; }
 }
 
-@media screen and (min-width: 600px) and (max-width: 1100px) {
+@media screen and (max-width: 768px) {
+  body {
+    --gallery-inset: 0px;
+    --page-gutter: max(5vw, clamp(20px, 6.4vw, 24px));
+  }
+  body .portfolio-content { padding-inline: var(--page-gutter); }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1100px) {
   body .portfolio-content { padding-inline: clamp(1.75rem, 5vw, 3rem); }
 }
 

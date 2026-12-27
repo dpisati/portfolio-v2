@@ -1,5 +1,14 @@
 @use "../breakpoints.scss" as breakpoints;
 
+.aboutContent {
+    max-width: 40rem;
+    @media (max-width: breakpoints.$s) {
+        align-self: center;
+        width: 100%;
+        max-width: none;
+    }
+}
+
 .hover {
     transition: var(--transition-micro-medium);
 

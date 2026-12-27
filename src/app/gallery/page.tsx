@@ -40,7 +40,7 @@ export default function Gallery() {
             marginBottom: "48px",
             marginTop: "24px",
             lineHeight: 1.8,
-            padding: "0 16px",
+            paddingInline: "var(--gallery-inset, 16px)",
           }}
         >
           {gallery.description}

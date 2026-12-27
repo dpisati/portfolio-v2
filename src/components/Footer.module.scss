@@ -1,7 +1,9 @@
 @use "./breakpoints.scss" as breakpoints;
 
 @media (max-width: breakpoints.$s) {
+    footer:has(> .mobile) { padding-inline: 0; }
     footer .mobile {
+        padding-inline: var(--page-gutter);
         text-align: center;
         padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
     }
