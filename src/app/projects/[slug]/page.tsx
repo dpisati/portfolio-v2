@@ -108,7 +108,7 @@ export default async function ProjectCaseStudy({
       />
 
       {/* Header */}
-      <Column maxWidth="s" horizontal="center" align="center" gap="16">
+      <Column fillWidth horizontal="center" align="center" gap="16">
         <div className={styles.projectNav}>
           <Link href={projectsPage.path} className={styles.backButton}>
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
@@ -121,12 +121,14 @@ export default async function ProjectCaseStudy({
             {project.timeframe}
           </Text>
         </div>
-        <Heading variant="display-strong-m" align="center" wrap="balance">
-          {project.title}
-        </Heading>
-        <Text variant="body-default-l" onBackground="neutral-weak" align="center" wrap="balance">
-          {project.tagline}
-        </Text>
+        <Column maxWidth="s" horizontal="center" align="center" gap="16">
+          <Heading variant="display-strong-m" align="center" wrap="balance">
+            {project.title}
+          </Heading>
+          <Text variant="body-default-l" onBackground="neutral-weak" align="center" wrap="balance">
+            {project.tagline}
+          </Text>
+        </Column>
       </Column>
 
       {/* Hero */}
