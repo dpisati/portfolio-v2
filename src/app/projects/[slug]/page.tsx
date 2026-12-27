@@ -156,11 +156,16 @@ export default async function ProjectCaseStudy({
           {project.url && (
             <Column gap="8">
               <Text variant="label-strong-s" onBackground="neutral-strong">
-                {project.personal ? "Source" : "Live"}
+                {project.liveUrl ? "Links" : project.personal ? "Source" : "Live"}
               </Text>
               <SmartLink href={project.url} suffixIcon="arrowUpRightFromSquare">
                 <Text variant="body-default-m">{project.personal ? "View on GitHub" : "Visit website"}</Text>
               </SmartLink>
+              {project.liveUrl && (
+                <SmartLink href={project.liveUrl} suffixIcon="arrowUpRightFromSquare">
+                  <Text variant="body-default-m">Open {project.title}</Text>
+                </SmartLink>
+              )}
             </Column>
           )}
         </Grid>

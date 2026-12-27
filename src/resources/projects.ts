@@ -58,6 +58,7 @@ export interface Project {
   accentColor: string;
   /** Link to the live product / company site. */
   url?: string;
+  liveUrl?: string;
   /** Development technology ids (see tools.ts). */
   technologies: string[];
   /** Design tool ids (see tools.ts). */
@@ -646,6 +647,62 @@ export const projects: Project[] = [
         alt: "Bark history grouped by day with episode times, duration and peak level",
         aspectRatio: "390 / 844",
         caption: "If I missed something, I can look back by day or just at the time I was away. Each episode shows its estimated duration and peak microphone level.",
+      },
+    ],
+  },
+  {
+    slug: "mealmate",
+    personal: true,
+    title: "MealMate",
+    tagline: "From a weekly meal plan to a shopping list.",
+    timeframe: "Personal project",
+    role: "UX design & frontend development",
+    summary:
+      "I built MealMate to answer two questions in the kitchen. What am I eating this week, and how much of each ingredient do I need to buy?",
+    coverImage: "/images/projects/mealmate/cover.webp",
+    fullBleedCover: true,
+    laptopPreview: true,
+    accentColor: "#BCE2D4",
+    url: "https://github.com/dpisati/macroprato",
+    liveUrl: "https://meal.pisati.dev/",
+    technologies: ["nextjs", "react", "typescript", "css", "playwright"],
+    designTools: [],
+    company: {
+      industry: "Personal project · Meal planning",
+      about:
+        "A recipe usually tells me what to buy for a fixed number of servings. I wanted to pick meals for different days, change the portions and get one shopping list that reflected those decisions.",
+    },
+    overview:
+      "I can plan the week on a larger screen and use the same layout on my phone. The daily view keeps the estimated target, planned calories and meals marked as eaten together. If I add a banana in the afternoon, I can see what changes before deciding whether to adjust dinner.",
+    objectives: [
+      "Compare the week at a glance and tap a meal to check its ingredients.",
+      "Change portions while keeping meals already eaten intact.",
+      "Combine ingredients across the selected days for shopping and batch cooking.",
+    ],
+    contributions: [
+      "I designed day and week views that share one calendar and built the interface in English and Brazilian Portuguese.",
+      "I connected ingredient quantities to estimated macros, serving adjustments and shopping totals. Liquids display in millilitres and common items include approximate counts.",
+      "I made the planner installable and cached recipes and photos for offline use. Plans stay in the browser on each device.",
+    ],
+    galleryIntro: "A sample week on a phone, from choosing a recipe to checking the day’s portions.",
+    gallery: [
+      {
+        src: "/images/projects/mealmate/recipes.webp",
+        alt: "Recipe search with meal filters and protein per serving",
+        aspectRatio: "390 / 844",
+        caption: "Search by ingredient, save a favourite or add a recipe to a specific date.",
+      },
+      {
+        src: "/images/projects/mealmate/week.webp",
+        alt: "Seven-day meal grid with banana pancake ingredients below",
+        aspectRatio: "390 / 844",
+        caption: "Selecting a cell reveals the dish and its adjusted quantities below the week.",
+      },
+      {
+        src: "/images/projects/mealmate/day.webp",
+        alt: "A day of four meals with calories and coloured macro labels",
+        aspectRatio: "390 / 844",
+        caption: "A snack can be as simple as a banana. It counts towards the daily total just like a cooked meal.",
       },
     ],
   },

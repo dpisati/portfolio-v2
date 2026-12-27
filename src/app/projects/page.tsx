@@ -39,7 +39,7 @@ export default function Projects() {
           {projectsPage.title}
         </Heading>
         <Text variant="body-default-l" onBackground="neutral-weak" align="center" wrap="balance">
-          Here’s a mix of work I’ve shared with different teams and a little something I built at home for my dogs. Pick a project to see how it came together.
+          Here’s a mix of work I’ve shared with different teams and two personal projects for keeping an eye on my dogs and planning meals. Pick a project to see how it came together.
         </Text>
       </Column>
       <Grid fillWidth columns="2" s={{ columns: 1 }} marginBottom="40" className={styles.grid}>
