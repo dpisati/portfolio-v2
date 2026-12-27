@@ -660,7 +660,7 @@ export const projects: Project[] = [
     role: "UX design & frontend development",
     summary:
       "I built MealMate to plan a week around the food I actually eat. I can mix my own meals with recipe suggestions and take one shopping list to the supermarket.",
-    coverImage: "/images/projects/mealmate/desktop/daily-progress.webp",
+    coverImage: "/images/projects/mealmate/desktop/day-toolbar.webp",
     fullBleedCover: true,
     laptopPreview: true,
     accentColor: "#BCE2D4",
@@ -687,7 +687,7 @@ export const projects: Project[] = [
     ],
     galleryFeatures: [
       {
-        src: "/images/projects/mealmate/desktop/weekly.webp",
+        src: "/images/projects/mealmate/desktop/week-toolbar.webp",
         alt: "Desktop week with Fruit selected, matching meals outlined and seven daily nutrition charts",
         aspectRatio: "1440 / 880",
         caption: "Selecting Fruit highlights matching meals across all seven days. I can still see the rest of the week and compare daily totals.",
