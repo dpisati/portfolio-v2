@@ -681,7 +681,7 @@ export const projects: Project[] = [
       "Combine ingredients across the selected days for shopping and batch cooking.",
     ],
     contributions: [
-      "I paired a pie chart for each day’s calorie split with three bars showing progress towards the daily targets. I kept the same colours and order on phones and desktops.",
+      "On desktop, I kept the progress bars visible so I could compare days and switch between Planned and Eaten. On phones, I tucked the bars behind each day’s pie to keep all seven days in view.",
       "I built a meal editor for everyday combinations like fruit and yogurt. Entering a piece or a weight updates the estimated nutrition for one serving.",
       "I made recipes and photos available offline. Plans stay in the browser, so I added a way to review and import a backup on another device.",
     ],
@@ -726,16 +726,16 @@ export const projects: Project[] = [
         caption: "For a snack I make often, I can enter one banana and 170 g of yogurt, check the totals and save it as a meal.",
       },
       {
-        src: "/images/projects/mealmate/mobile/week-plan.webp",
-        alt: "Mobile week plan with seven daily charts and Monday’s banana pancakes selected",
+        src: "/images/projects/mealmate/mobile/planned-progress.webp",
+        alt: "Mobile week with Thursday’s planned protein at 88%, fat at 80% and carbs at 78% of their targets",
         aspectRatio: "390 / 900",
-        caption: "On my phone, I can tap a meal to see its ingredients below the grid without losing my place.",
+        caption: "Each pie shows how much of each daily target I’ve planned. Pale wedges show what’s left. Tapping a pie reveals the bars, grams and percentages.",
       },
       {
-        src: "/images/projects/mealmate/mobile/daily-meals.webp",
+        src: "/images/projects/mealmate/mobile/today-meals.webp",
         alt: "A day of four meals with calories and coloured macro labels",
         aspectRatio: "390 / 900",
-        caption: "Each meal shows its calories and grams of protein, fat and carbs. I can swap a dish or add another meal here.",
+        caption: "Today brings me back to the current day. The extra space between meals helps me match each dish with its calories and macros.",
       },
       {
         src: "/images/projects/mealmate/mobile/shopping-list.webp",
