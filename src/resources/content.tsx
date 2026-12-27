@@ -60,8 +60,8 @@ const home: Home = {
   subline: <>UX design, frontend development and AI-assisted implementation.</>,
   quickPitch: (
     <>
-      I’ve spent over a decade designing interfaces and the past five years building them, too.{" "}
-      <span data-paragraph>I work in React and TypeScript, refining the details that make everyday tasks feel simpler.</span>
+      I like to start by listening.{" "}
+      <span data-paragraph>With over 10 years in design and 5 years of programming, I turn what I learn from people into software that makes their day a little easier.</span>
     </>
   ),
   philosophy: {
