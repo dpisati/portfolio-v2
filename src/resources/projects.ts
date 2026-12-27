@@ -80,6 +80,7 @@ export interface Project {
   beforeAfter?: BeforeAfter[];
   /** Gallery of designs, UI screens, mockups and other assets. */
   galleryIntro?: string;
+  galleryFeature?: ProjectImage;
   gallery?: ProjectImage[];
   /** Challenges encountered and how they were solved. */
   challenges?: Challenge[];
@@ -684,6 +685,12 @@ export const projects: Project[] = [
       "I connected ingredient quantities to estimated macros, serving adjustments and shopping totals. Liquids display in millilitres and common items include approximate counts.",
       "I made the planner installable and cached recipes and photos for offline use. Plans stay in the browser on each device.",
     ],
+    galleryFeature: {
+      src: "/images/projects/mealmate/nutrition-wide.webp",
+      alt: "Desktop nutrition profile with daily targets beside the form and an editable protein percentage",
+      aspectRatio: "992 / 812",
+      caption: "On desktop, the estimates stay beside the profile fields so I can compare changes without scrolling between them.",
+    },
     galleryIntro: "From daily targets to a weekly shopping list and batch cooking.",
     gallery: [
       {

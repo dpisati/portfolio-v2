@@ -339,6 +339,19 @@ export default async function ProjectCaseStudy({
               </Text>
             </Column>
           )}
+          {project.galleryFeature && (
+            <Column fillWidth gap="16" style={{ maxWidth: "44rem" }}>
+              <EnlargeableMedia
+                radius="m"
+                objectFit="contain"
+                sizes="(max-width: 768px) 100vw, 704px"
+                aspectRatio={project.galleryFeature.aspectRatio ?? "16 / 9"}
+                alt={project.galleryFeature.alt}
+                src={project.galleryFeature.src}
+              />
+              <Text variant="body-default-s" onBackground="neutral-weak">{project.galleryFeature.caption}</Text>
+            </Column>
+          )}
           <Grid columns="2" s={{ columns: 1 }} gap="16" fillWidth
             style={project.personal ? { maxWidth: "44rem", rowGap: "2.5rem" } : undefined}>
             {project.gallery.map((image) => {
