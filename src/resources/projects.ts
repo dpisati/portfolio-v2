@@ -732,7 +732,7 @@ export const projects: Project[] = [
         caption: "On my phone, I can tap a meal to see its ingredients below the grid without losing my place.",
       },
       {
-        src: "/images/projects/mealmate/mobile/day-plan.webp",
+        src: "/images/projects/mealmate/mobile/daily-meals.webp",
         alt: "A day of four meals with calories and coloured macro labels",
         aspectRatio: "390 / 900",
         caption: "Each meal shows its calories and grams of protein, fat and carbs. I can swap a dish or add another meal here.",
