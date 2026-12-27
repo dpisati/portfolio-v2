@@ -684,7 +684,7 @@ export const projects: Project[] = [
       "I connected ingredient quantities to estimated macros, serving adjustments and shopping totals. Liquids display in millilitres and common items include approximate counts.",
       "I made the planner installable and cached recipes and photos for offline use. Plans stay in the browser on each device.",
     ],
-    galleryIntro: "From setting daily targets to choosing meals and checking portions for the week.",
+    galleryIntro: "From daily targets to a weekly shopping list and batch cooking.",
     gallery: [
       {
         src: "/images/projects/mealmate/nutrition.webp",
@@ -709,6 +709,18 @@ export const projects: Project[] = [
         alt: "A day of four meals with calories and coloured macro labels",
         aspectRatio: "390 / 844",
         caption: "Breakfast, lunch, a smoothie and dinner all count towards the same daily total.",
+      },
+      {
+        src: "/images/projects/mealmate/shopping.webp",
+        alt: "Shopping list grouped by aisle with two items checked off and quantities in pieces and grams",
+        aspectRatio: "390 / 844",
+        caption: "The shopping list combines ingredients across meals. I can check off groceries by aisle and see only what’s left.",
+      },
+      {
+        src: "/images/projects/mealmate/prep.webp",
+        alt: "Meal prep for 28 servings with shared ingredients grouped for batch cooking",
+        aspectRatio: "390 / 844",
+        caption: "For the selected meals, I can see how much to cook in one batch before dividing it into portions.",
       },
     ],
   },
