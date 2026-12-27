@@ -83,7 +83,7 @@ export interface Project {
   galleryPairs?: {
     title: string;
     caption: string;
-    desktop: Pick<ProjectImage, "src" | "alt">;
+    desktop: Pick<ProjectImage, "src" | "alt"> & { width: number; height: number };
     mobile: Pick<ProjectImage, "src" | "alt">;
   }[];
   gallery?: ProjectImage[];
@@ -665,7 +665,7 @@ export const projects: Project[] = [
     role: "UX design & frontend development",
     summary:
       "I built MealMate to plan a week around the food I actually eat. I can mix my own meals with recipe suggestions and take one shopping list to the supermarket.",
-    coverImage: "/images/projects/mealmate/desktop/day.webp",
+    coverImage: "/images/projects/mealmate/desktop/day-full.webp",
     fullBleedCover: true,
     laptopPreview: true,
     accentColor: "#BCE2D4",
@@ -686,7 +686,7 @@ export const projects: Project[] = [
       "Combine ingredients across the selected days for shopping and batch cooking.",
     ],
     contributions: [
-      "On desktop, I kept the progress bars visible so I could compare days and switch between Planned and Eaten. On phones, I tucked the bars behind each day’s pie to keep all seven days in view.",
+      "I used two shades for each nutrient so I could see what was left to plan across seven days. Hovering over a pie or tapping it reveals the exact amounts and progress bars.",
       "I built a meal editor for everyday combinations like fruit and yogurt. Entering a piece or a weight updates the estimated nutrition for one serving.",
       "I made recipes and photos available offline. Plans stay in the browser, so I added a way to review and import a backup on another device.",
     ],
@@ -694,13 +694,15 @@ export const projects: Project[] = [
     galleryPairs: [
       {
         title: "Compare the week",
-        caption: "Selecting Fruit highlights matching meals across the week. On a phone, pale wedges show what’s left to plan. Tap a pie to see grams and percentages.",
+        caption: "Selecting Fruit highlights matching meals across the week. I can check the ingredients and watch the recipe video without leaving the plan.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/week.webp",
-          alt: "Desktop · Seven days of meals with Fruit highlighted and daily macro bars",
+          src: "/images/projects/mealmate/desktop/week-full.webp",
+          width: 1440,
+          height: 1440,
+          alt: "Desktop · Seven days with Fruit highlighted, progress pies and a pancake video beside the ingredients",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/week.webp",
+          src: "/images/projects/mealmate/mobile/week-summary.webp",
           alt: "Mobile · Thursday’s planned protein at 88%, fat at 80% and carbs at 78% of target",
         },
       },
@@ -708,11 +710,13 @@ export const projects: Project[] = [
         title: "Plan the day",
         caption: "I can switch between what I planned and what I ate. Each meal shows its calories and grams of protein, fat and carbs.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/day.webp",
+          src: "/images/projects/mealmate/desktop/day-full.webp",
+          width: 3072,
+          height: 1728,
           alt: "Desktop · Daily targets and the actions available for lunch",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/day.webp",
+          src: "/images/projects/mealmate/mobile/day-summary.webp",
           alt: "Mobile · Four meals with colour-coded nutrition labels and a Today button",
         },
       },
@@ -721,6 +725,8 @@ export const projects: Project[] = [
         caption: "I can move lunch into an empty slot or swap it with dinner. Portions move with the food. Times and reminders stay with the slot.",
         desktop: {
           src: "/images/projects/mealmate/desktop/reorder.webp",
+          width: 3072,
+          height: 1728,
           alt: "Desktop · Reorder meal dialog for quinoa, chickpea and tofu salad",
         },
         mobile: {
@@ -732,11 +738,13 @@ export const projects: Project[] = [
         title: "Start with an empty plan",
         caption: "Suggested calories give me a starting point for each meal. I can choose dishes myself or use Fill for me to get suggestions.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/empty.webp",
+          src: "/images/projects/mealmate/desktop/empty-full.webp",
+          width: 3072,
+          height: 1728,
           alt: "Desktop · An empty day with a 2,370 kcal target and four suggested amounts",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/empty.webp",
+          src: "/images/projects/mealmate/mobile/empty-summary.webp",
           alt: "Mobile · Fill for me above empty breakfast, lunch, snack and dinner slots",
         },
       },
@@ -745,6 +753,8 @@ export const projects: Project[] = [
         caption: "Valid profile changes save automatically. When I adjust a percentage, I can preview the new split before choosing Save or Cancel.",
         desktop: {
           src: "/images/projects/mealmate/desktop/nutrition.webp",
+          width: 3072,
+          height: 1728,
           alt: "Desktop · Nutrition profile with the protein editor open beside the calorie chart",
         },
         mobile: {
@@ -756,7 +766,9 @@ export const projects: Project[] = [
         title: "Find a recipe",
         caption: "I can search by ingredient, compare protein per serving and save favourites for another day.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/recipes.webp",
+          src: "/images/projects/mealmate/desktop/recipes-full.webp",
+          width: 1536,
+          height: 6216,
           alt: "Desktop · Three columns of recipes with cooking times and protein per serving",
         },
         mobile: {
@@ -768,7 +780,9 @@ export const projects: Project[] = [
         title: "Check a portion",
         caption: "Opening breakfast shows the adjusted quantities, the contribution of each ingredient and the cooking steps.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/details.webp",
+          src: "/images/projects/mealmate/desktop/details-full.webp",
+          width: 1536,
+          height: 1710,
           alt: "Desktop · Banana pancakes with a serving breakdown and ingredient quantities",
         },
         mobile: {
@@ -780,7 +794,9 @@ export const projects: Project[] = [
         title: "Save a personal meal",
         caption: "For a snack I make often, I can enter one banana and 170 g of yogurt, check the totals and save it as a meal.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/create.webp",
+          src: "/images/projects/mealmate/desktop/create-full.webp",
+          width: 1536,
+          height: 1010,
           alt: "Desktop · Create meal editor with two ingredients and an estimated 220 kcal per serving",
         },
         mobile: {
@@ -792,7 +808,9 @@ export const projects: Project[] = [
         title: "Shop by aisle",
         caption: "The shopping list combines ingredients across meals. I can check off groceries by aisle and see only what’s left.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/shopping.webp",
+          src: "/images/projects/mealmate/desktop/shopping-full.webp",
+          width: 1536,
+          height: 1425,
           alt: "Desktop · A weekly shopping list grouped into aisles with two items checked off",
         },
         mobile: {
@@ -804,7 +822,9 @@ export const projects: Project[] = [
         title: "Cook in batches",
         caption: "I can see how much to cook together, then check the amounts for each portion.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/prep.webp",
+          src: "/images/projects/mealmate/desktop/prep-full.webp",
+          width: 1536,
+          height: 4117,
           alt: "Desktop · Shared ingredients and individual portions side by side",
         },
         mobile: {
@@ -816,7 +836,9 @@ export const projects: Project[] = [
         title: "Take the plan with me",
         caption: "Language and unit changes save as I go. To move my plan to another device, I export a file here and import it there.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/settings.webp",
+          src: "/images/projects/mealmate/desktop/settings-full.webp",
+          width: 1536,
+          height: 980,
           alt: "Desktop · Language, units and instructions for transferring a local backup",
         },
         mobile: {

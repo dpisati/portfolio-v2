@@ -56,8 +56,8 @@
   max-width: 60rem;
   margin: 0;
   gap: 1rem;
-  // Give the 16:9 and 390:900 screenshots the same rendered height.
-  grid-template-columns: minmax(0, 160fr) minmax(0, 39fr);
+  // Share a common height using each screenshot’s native width-to-height ratio.
+  grid-template-columns: minmax(0, var(--desktop-share)) minmax(0, 390fr);
   grid-template-areas:
     "title title"
     "desktop mobile"
@@ -68,11 +68,15 @@
   .desktopShot { grid-area: desktop; }
   .mobileShot { grid-area: mobile; }
 
+  &[data-tall="true"] { max-width: 42rem; }
+
   @media (max-width: 640px) {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    grid-template-areas:
-      "title title"
-      "desktop desktop"
-      "mobile caption";
+    &:not([data-tall="true"]) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      grid-template-areas:
+        "title title"
+        "desktop desktop"
+        "mobile caption";
+    }
   }
 }

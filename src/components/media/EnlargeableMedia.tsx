@@ -9,6 +9,8 @@ import styles from "./EnlargeableMedia.module.scss";
 interface EnlargeableMediaProps extends Omit<MediaProps, "enlarge"> {
   /** Quality of the full screen image. Higher than the grid thumbnails on purpose. */
   enlargedQuality?: number;
+  /** Show long page captures at reading width with vertical scrolling. */
+  fullPage?: { width: number; height: number };
 }
 
 const isYouTube = (src: string) => /youtube\.com|youtu\.be/.test(src);
@@ -25,6 +27,7 @@ export function EnlargeableMedia({
   src,
   alt = "",
   enlargedQuality = 90,
+  fullPage,
   ...rest
 }: EnlargeableMediaProps) {
   const [isEnlarged, setIsEnlarged] = useState(false);
@@ -100,16 +103,22 @@ export function EnlargeableMedia({
               aria-label="Close image"
               onClick={close}
             />
-            <Image
-              src={src}
-              alt={alt}
-              width={1920}
-              height={1080}
-              priority
-              sizes="100vw"
-              quality={enlargedQuality}
-              className={styles.image}
-            />
+            {fullPage ? (
+              <div className={styles.scrollArea} tabIndex={0} role="region" aria-label={alt}>
+                <Image src={src} alt={alt} width={fullPage.width} height={fullPage.height} unoptimized className={styles.fullPage} />
+              </div>
+            ) : (
+              <Image
+                src={src}
+                alt={alt}
+                width={1920}
+                height={1080}
+                priority
+                sizes="100vw"
+                quality={enlargedQuality}
+                className={styles.image}
+              />
+            )}
           </dialog>,
           document.body,
         )}
