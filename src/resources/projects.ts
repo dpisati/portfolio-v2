@@ -660,7 +660,7 @@ export const projects: Project[] = [
     role: "UX design & frontend development",
     summary:
       "I built MealMate to answer two questions in the kitchen. What am I eating this week, and how much of each ingredient do I need to buy?",
-    coverImage: "/images/projects/mealmate/daily-plan.webp",
+    coverImage: "/images/projects/mealmate/day-overview.webp",
     fullBleedCover: true,
     laptopPreview: true,
     accentColor: "#BCE2D4",
@@ -686,9 +686,9 @@ export const projects: Project[] = [
       "I made the planner installable and cached recipes and photos for offline use. Plans stay in the browser on each device.",
     ],
     galleryFeature: {
-      src: "/images/projects/mealmate/profile-desktop.webp",
+      src: "/images/projects/mealmate/macro-editor.webp",
       alt: "Desktop nutrition profile with daily targets beside the form and an editable protein percentage",
-      aspectRatio: "992 / 802",
+      aspectRatio: "992 / 848",
       caption: "On desktop, the estimates stay beside the profile fields so I can compare changes without scrolling between them.",
     },
     galleryIntro: "From daily targets to a weekly shopping list and batch cooking.",
