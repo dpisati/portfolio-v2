@@ -708,13 +708,13 @@ export const projects: Project[] = [
         caption: "On a phone, the chart sits below the profile fields. I can start with the estimates without setting percentages myself.",
       },
       {
-        src: "/images/projects/mealmate/mobile/settings.webp",
+        src: "/images/projects/mealmate/mobile/general-settings.webp",
         alt: "Settings with English and Portuguese, appearance, units, export and import controls",
         aspectRatio: "390 / 900",
         caption: "Language and unit changes save as I go. To move my plan to another device, I export a file here and import it there.",
       },
       {
-        src: "/images/projects/mealmate/mobile/recipe-search.webp",
+        src: "/images/projects/mealmate/mobile/recipes.webp",
         alt: "Recipe search with meal filters and protein per serving",
         aspectRatio: "390 / 900",
         caption: "I can search by ingredient and compare recipes by protein per serving.",
@@ -726,7 +726,7 @@ export const projects: Project[] = [
         caption: "For a snack I make often, I can enter one banana and 170 g of yogurt, check the totals and save it as a meal.",
       },
       {
-        src: "/images/projects/mealmate/mobile/planned-progress.webp",
+        src: "/images/projects/mealmate/mobile/week-progress.webp",
         alt: "Mobile week with Thursday’s planned protein at 88%, fat at 80% and carbs at 78% of their targets",
         aspectRatio: "390 / 900",
         caption: "Each pie shows how much of each daily target I’ve planned. Pale wedges show what’s left. Tapping a pie reveals the bars, grams and percentages.",
