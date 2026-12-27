@@ -684,8 +684,14 @@ export const projects: Project[] = [
       "I connected ingredient quantities to estimated macros, serving adjustments and shopping totals. Liquids display in millilitres and common items include approximate counts.",
       "I made the planner installable and cached recipes and photos for offline use. Plans stay in the browser on each device.",
     ],
-    galleryIntro: "A sample week on a phone, from choosing a recipe to checking the day’s portions.",
+    galleryIntro: "From setting daily targets to choosing meals and checking portions for the week.",
     gallery: [
+      {
+        src: "/images/projects/mealmate/nutrition.webp",
+        alt: "Nutrition profile with a 2,370 kcal daily estimate and a chart showing the calorie share of protein, carbs and fat",
+        aspectRatio: "390 / 844",
+        caption: "As I adjust the profile, the chart shows how the estimated daily calories break down into protein, carbs and fat.",
+      },
       {
         src: "/images/projects/mealmate/recipes.webp",
         alt: "Recipe search with meal filters and protein per serving",
