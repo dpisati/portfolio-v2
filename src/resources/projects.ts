@@ -686,15 +686,15 @@ export const projects: Project[] = [
       "I made the planner installable and cached recipes and photos for offline use. Plans stay in the browser on each device.",
     ],
     galleryFeature: {
-      src: "/images/projects/mealmate/nutrition-editor.webp",
+      src: "/images/projects/mealmate/profile-desktop.webp",
       alt: "Desktop nutrition profile with daily targets beside the form and an editable protein percentage",
-      aspectRatio: "992 / 720",
+      aspectRatio: "992 / 802",
       caption: "On desktop, the estimates stay beside the profile fields so I can compare changes without scrolling between them.",
     },
     galleryIntro: "From daily targets to a weekly shopping list and batch cooking.",
     gallery: [
       {
-        src: "/images/projects/mealmate/nutrition-mobile.webp",
+        src: "/images/projects/mealmate/profile-mobile.webp",
         alt: "Nutrition profile with a 2,370 kcal daily estimate and a chart showing the calorie share of protein, carbs and fat",
         aspectRatio: "390 / 844",
         caption: "I can select a slice to change the macro split. The chart updates the grams while keeping the same daily calories.",
