@@ -327,7 +327,7 @@ export default async function ProjectCaseStudy({
       )}
 
       {/* Gallery */}
-      {project.gallery && project.gallery.length > 0 && (
+      {(project.gallery?.length || project.galleryPairs?.length) ? (
         <Column id="gallery" fillWidth horizontal="center" gap="40" style={{ scrollMarginTop: "6rem" }}>
           <Heading as="h2" variant="heading-strong-l" align="center">
             Gallery
@@ -339,19 +339,33 @@ export default async function ProjectCaseStudy({
               </Text>
             </Column>
           )}
-          {project.galleryFeatures?.map((image) => (
-            <Column key={image.src} fillWidth gap="16" style={{ maxWidth: "44rem" }}>
-              <EnlargeableMedia
-                radius="m"
-                objectFit="contain"
-                sizes="(max-width: 768px) 100vw, 704px"
-                aspectRatio={image.aspectRatio ?? "16 / 9"}
-                alt={image.alt}
-                src={image.src}
-              />
-              <Text variant="body-default-s" onBackground="neutral-weak">{image.caption}</Text>
-            </Column>
+          {project.galleryPairs?.map(({ title, caption, desktop, mobile }) => (
+            <figure className={styles.screenPair} key={desktop.src}>
+              <Heading as="h3" variant="heading-strong-m">{title}</Heading>
+              <div className={styles.desktopShot}>
+                <EnlargeableMedia
+                  radius="m"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1200px) 75vw, 750px"
+                  aspectRatio="16 / 9"
+                  alt={desktop.alt}
+                  src={desktop.src}
+                />
+              </div>
+              <div className={styles.mobileShot}>
+                <EnlargeableMedia
+                  radius="m"
+                  sizes="(max-width: 640px) 40vw, 184px"
+                  aspectRatio="390 / 900"
+                  alt={mobile.alt}
+                  src={mobile.src}
+                />
+              </div>
+              <figcaption>
+                <Text variant="body-default-s" onBackground="neutral-weak">{caption}</Text>
+              </figcaption>
+            </figure>
           ))}
+          {project.gallery && (
           <Grid columns="2" s={{ columns: 1 }} gap="16" fillWidth
             style={project.personal ? { maxWidth: "44rem", rowGap: "2.5rem" } : undefined}>
             {project.gallery.map((image) => {
@@ -383,8 +397,9 @@ export default async function ProjectCaseStudy({
               );
             })}
           </Grid>
+          )}
         </Column>
-      )}
+      ) : null}
 
       {/* Footer nav */}
       <Column maxWidth="s" fillWidth horizontal="center" gap="24" paddingTop="24">

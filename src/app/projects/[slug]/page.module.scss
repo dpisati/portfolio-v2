@@ -49,3 +49,30 @@
     &:hover svg { transform: translateX(-3px); }
   }
 }
+
+.screenPair {
+  display: grid;
+  width: 100%;
+  max-width: 60rem;
+  margin: 0;
+  gap: 1rem;
+  // Give the 16:9 and 390:900 screenshots the same rendered height.
+  grid-template-columns: minmax(0, 160fr) minmax(0, 39fr);
+  grid-template-areas:
+    "title title"
+    "desktop mobile"
+    "caption caption";
+
+  h3 { grid-area: title; }
+  figcaption { grid-area: caption; }
+  .desktopShot { grid-area: desktop; }
+  .mobileShot { grid-area: mobile; }
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas:
+      "title title"
+      "desktop desktop"
+      "mobile caption";
+  }
+}

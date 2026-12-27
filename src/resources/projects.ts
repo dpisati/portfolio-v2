@@ -80,7 +80,12 @@ export interface Project {
   beforeAfter?: BeforeAfter[];
   /** Gallery of designs, UI screens, mockups and other assets. */
   galleryIntro?: string;
-  galleryFeatures?: ProjectImage[];
+  galleryPairs?: {
+    title: string;
+    caption: string;
+    desktop: Pick<ProjectImage, "src" | "alt">;
+    mobile: Pick<ProjectImage, "src" | "alt">;
+  }[];
   gallery?: ProjectImage[];
   /** Challenges encountered and how they were solved. */
   challenges?: Challenge[];
@@ -660,7 +665,7 @@ export const projects: Project[] = [
     role: "UX design & frontend development",
     summary:
       "I built MealMate to plan a week around the food I actually eat. I can mix my own meals with recipe suggestions and take one shopping list to the supermarket.",
-    coverImage: "/images/projects/mealmate/desktop/day-toolbar.webp",
+    coverImage: "/images/projects/mealmate/desktop/day.webp",
     fullBleedCover: true,
     laptopPreview: true,
     accentColor: "#BCE2D4",
@@ -685,69 +690,139 @@ export const projects: Project[] = [
       "I built a meal editor for everyday combinations like fruit and yogurt. Entering a piece or a weight updates the estimated nutrition for one serving.",
       "I made recipes and photos available offline. Plans stay in the browser, so I added a way to review and import a backup on another device.",
     ],
-    galleryFeatures: [
+    galleryIntro: "Desktop and mobile views of the same week. Select any screenshot to enlarge it.",
+    galleryPairs: [
       {
-        src: "/images/projects/mealmate/desktop/week-toolbar.webp",
-        alt: "Desktop week with Fruit selected, matching meals outlined and seven daily nutrition charts",
-        aspectRatio: "1440 / 880",
-        caption: "Selecting Fruit highlights matching meals across all seven days. I can still see the rest of the week and compare daily totals.",
+        title: "Compare the week",
+        caption: "Selecting Fruit highlights matching meals across the week. On a phone, pale wedges show what’s left to plan. Tap a pie to see grams and percentages.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/week.webp",
+          alt: "Desktop · Seven days of meals with Fruit highlighted and daily macro bars",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/week.webp",
+          alt: "Mobile · Thursday’s planned protein at 88%, fat at 80% and carbs at 78% of target",
+        },
       },
       {
-        src: "/images/projects/mealmate/desktop/profile-split.webp",
-        alt: "Nutrition profile with the protein editor open beside a 2,370 kcal daily estimate",
-        aspectRatio: "992 / 638",
+        title: "Plan the day",
+        caption: "I can switch between what I planned and what I ate. Each meal shows its calories and grams of protein, fat and carbs.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/day.webp",
+          alt: "Desktop · Daily targets and the actions available for lunch",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/day.webp",
+          alt: "Mobile · Four meals with colour-coded nutrition labels and a Today button",
+        },
+      },
+      {
+        title: "Move or swap a meal",
+        caption: "I can move lunch into an empty slot or swap it with dinner. Portions move with the food. Times and reminders stay with the slot.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/reorder.webp",
+          alt: "Desktop · Reorder meal dialog for quinoa, chickpea and tofu salad",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/reorder.webp",
+          alt: "Mobile · Lunch swap options for breakfast, afternoon snack and dinner",
+        },
+      },
+      {
+        title: "Start with an empty plan",
+        caption: "Suggested calories give me a starting point for each meal. I can choose dishes myself or use Fill for me to get suggestions.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/empty.webp",
+          alt: "Desktop · An empty day with a 2,370 kcal target and four suggested amounts",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/empty.webp",
+          alt: "Mobile · Fill for me above empty breakfast, lunch, snack and dinner slots",
+        },
+      },
+      {
+        title: "Set daily targets",
         caption: "Valid profile changes save automatically. When I adjust a percentage, I can preview the new split before choosing Save or Cancel.",
-      },
-    ],
-    galleryIntro: "The same week on a laptop and a phone, from the first estimate to the shopping list.",
-    gallery: [
-      {
-        src: "/images/projects/mealmate/mobile/profile-mobile.webp",
-        alt: "Mobile nutrition profile with a 2,370 kcal estimate and protein, fat and carb amounts",
-        aspectRatio: "390 / 900",
-        caption: "On a phone, the chart sits below the profile fields. I can start with the estimates without setting percentages myself.",
-      },
-      {
-        src: "/images/projects/mealmate/mobile/general-settings.webp",
-        alt: "Settings with English and Portuguese, appearance, units, export and import controls",
-        aspectRatio: "390 / 900",
-        caption: "Language and unit changes save as I go. To move my plan to another device, I export a file here and import it there.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/nutrition.webp",
+          alt: "Desktop · Nutrition profile with the protein editor open beside the calorie chart",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/nutrition.webp",
+          alt: "Mobile · Nutrition profile with a 2,370 kcal estimate and a breakdown in grams",
+        },
       },
       {
-        src: "/images/projects/mealmate/mobile/recipes.webp",
-        alt: "Recipe search with meal filters and protein per serving",
-        aspectRatio: "390 / 900",
-        caption: "I can search by ingredient and compare recipes by protein per serving.",
+        title: "Find a recipe",
+        caption: "I can search by ingredient, compare protein per serving and save favourites for another day.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/recipes.webp",
+          alt: "Desktop · Three columns of recipes with cooking times and protein per serving",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/recipes.webp",
+          alt: "Mobile · Recipe search, filters and a list sorted by protein per serving",
+        },
       },
       {
-        src: "/images/projects/mealmate/mobile/custom-meal.webp",
-        alt: "Create meal beta showing one banana and 170 g of Greek yogurt with estimated nutrition per serving",
-        aspectRatio: "390 / 900",
+        title: "Check a portion",
+        caption: "Opening breakfast shows the adjusted quantities, the contribution of each ingredient and the cooking steps.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/details.webp",
+          alt: "Desktop · Banana pancakes with a serving breakdown and ingredient quantities",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/details.webp",
+          alt: "Mobile · Banana pancake ingredients and step-by-step directions",
+        },
+      },
+      {
+        title: "Save a personal meal",
         caption: "For a snack I make often, I can enter one banana and 170 g of yogurt, check the totals and save it as a meal.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/create.webp",
+          alt: "Desktop · Create meal editor with two ingredients and an estimated 220 kcal per serving",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/create.webp",
+          alt: "Mobile · Banana and Greek yogurt entered in pieces and grams",
+        },
       },
       {
-        src: "/images/projects/mealmate/mobile/week-progress.webp",
-        alt: "Mobile week with Thursday’s planned protein at 88%, fat at 80% and carbs at 78% of their targets",
-        aspectRatio: "390 / 900",
-        caption: "Each pie shows how much of each daily target I’ve planned. Pale wedges show what’s left. Tapping a pie reveals the bars, grams and percentages.",
-      },
-      {
-        src: "/images/projects/mealmate/mobile/today-meals.webp",
-        alt: "A day of four meals with calories and coloured macro labels",
-        aspectRatio: "390 / 900",
-        caption: "Today brings me back to the current day. The extra space between meals helps me match each dish with its calories and macros.",
-      },
-      {
-        src: "/images/projects/mealmate/mobile/shopping-list.webp",
-        alt: "Shopping list grouped by aisle with two items checked off and quantities in pieces and grams",
-        aspectRatio: "390 / 900",
+        title: "Shop by aisle",
         caption: "The shopping list combines ingredients across meals. I can check off groceries by aisle and see only what’s left.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/shopping.webp",
+          alt: "Desktop · A weekly shopping list grouped into aisles with two items checked off",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/shopping.webp",
+          alt: "Mobile · Produce checklist with quantities in pieces and grams",
+        },
       },
       {
-        src: "/images/projects/mealmate/mobile/meal-prep.webp",
-        alt: "Meal prep for 28 servings with shared ingredients grouped for batch cooking",
-        aspectRatio: "390 / 900",
-        caption: "For the selected meals, I can see how much to cook in one batch before dividing it into portions.",
+        title: "Cook in batches",
+        caption: "I can see how much to cook together, then check the amounts for each portion.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/prep.webp",
+          alt: "Desktop · Shared ingredients and individual portions side by side",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/prep.webp",
+          alt: "Mobile · Batch quantities for potatoes, chickpeas, lentils and other ingredients",
+        },
+      },
+      {
+        title: "Take the plan with me",
+        caption: "Language and unit changes save as I go. To move my plan to another device, I export a file here and import it there.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/settings.webp",
+          alt: "Desktop · Language, units and instructions for transferring a local backup",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/settings.webp",
+          alt: "Mobile · Settings with a Nutrition shortcut and Export and Import buttons",
+        },
       },
     ],
   },
