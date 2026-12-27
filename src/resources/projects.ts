@@ -80,7 +80,7 @@ export interface Project {
   beforeAfter?: BeforeAfter[];
   /** Gallery of designs, UI screens, mockups and other assets. */
   galleryIntro?: string;
-  galleryFeature?: ProjectImage;
+  galleryFeatures?: ProjectImage[];
   gallery?: ProjectImage[];
   /** Challenges encountered and how they were solved. */
   challenges?: Challenge[];
@@ -655,7 +655,7 @@ export const projects: Project[] = [
     slug: "mealmate",
     personal: true,
     title: "MealMate",
-    tagline: "From a weekly meal plan to a shopping list.",
+    tagline: "Set your diet and macro goals, then plan a week of meals that helps you stay on track. MealMate turns your plan into a shopping list and step-by-step meal prep.",
     timeframe: "Personal project",
     role: "UX design & frontend development",
     summary:
@@ -674,48 +674,56 @@ export const projects: Project[] = [
         "A recipe usually tells me what to buy for a fixed number of servings. I wanted to pick meals for different days, change the portions and get one shopping list that reflected those decisions.",
     },
     overview:
-      "I can plan the week on a larger screen and use the same layout on my phone. The daily view keeps the estimated target, planned calories and meals marked as eaten together. If I add a banana in the afternoon, I can see what changes before deciding whether to adjust dinner.",
+      "I designed the week around a question I kept asking at lunchtime. If I swap this meal, what changes for the rest of the day? I can compare seven days side by side, open one day to swap lunch and switch between what I planned and what I ate.",
     objectives: [
-      "Compare the week at a glance and tap a meal to check its ingredients.",
+      "Compare protein, fat and carbs against daily targets without opening each day.",
       "Fill a day or week using my diet, food preferences and favourites while keeping the meals I chose or already ate.",
       "Combine ingredients across the selected days for shopping and batch cooking.",
     ],
     contributions: [
-      "I designed day and week views that share one calendar and built the interface in English and Brazilian Portuguese.",
+      "I paired a pie chart for each day’s calorie split with three bars showing progress towards the daily targets. I kept the same colours and order on phones and desktops.",
       "I connected ingredient quantities to estimated macros, serving adjustments and shopping totals. Liquids display in millilitres and common items include approximate counts.",
       "I made the planner installable and cached recipes and photos for offline use. Plans stay in the browser on each device.",
     ],
-    galleryFeature: {
-      src: "/images/projects/mealmate/profile-split.webp",
-      alt: "Desktop nutrition profile with daily targets beside the form and an editable protein percentage",
-      aspectRatio: "992 / 656",
-      caption: "I can edit a macro percentage beside the chart and see how the grams change before saving my profile.",
-    },
-    galleryIntro: "From daily targets to a weekly shopping list and batch cooking.",
-    gallery: [
+    galleryFeatures: [
       {
-        src: "/images/projects/mealmate/profile-mobile.webp",
-        alt: "Nutrition profile with a 2,370 kcal daily estimate and a chart showing the calorie share of protein, carbs and fat",
-        aspectRatio: "390 / 844",
-        caption: "I can select a slice to change the macro split. The chart updates the grams while keeping the same daily calories.",
+        src: "/images/projects/mealmate/weekly.webp",
+        alt: "Seven columns of meals with a calorie pie chart and protein, fat and carb progress for each day",
+        aspectRatio: "1440 / 880",
+        caption: "Each pie shows how protein, fat and carbs contribute to the day’s calories. The bars show how close each one comes to its target.",
       },
+      {
+        src: "/images/projects/mealmate/profile-split.webp",
+        alt: "Nutrition profile with the protein editor open beside a 2,370 kcal daily estimate",
+        aspectRatio: "992 / 656",
+        caption: "I can start with the estimated targets or select a slice to change the percentages. The grams update while daily calories stay the same.",
+      },
+    ],
+    galleryIntro: "One week of meals, from setting targets to shopping and cooking.",
+    gallery: [
       {
         src: "/images/projects/mealmate/recipe-search.webp",
         alt: "Recipe search with meal filters and protein per serving",
         aspectRatio: "390 / 844",
-        caption: "Search by ingredient, save a favourite or add a recipe to a specific date.",
+        caption: "I can search by ingredient and compare recipes by protein per serving.",
+      },
+      {
+        src: "/images/projects/mealmate/custom-meal.webp",
+        alt: "Create meal beta showing one banana and 170 g of Greek yogurt with estimated nutrition per serving",
+        aspectRatio: "390 / 844",
+        caption: "For a snack I make often, I can enter one banana and 170 g of yogurt, check the totals and save it as a meal.",
       },
       {
         src: "/images/projects/mealmate/week-plan.webp",
-        alt: "Seven-day meal grid with banana pancake ingredients below",
+        alt: "Mobile week plan with seven daily charts and Monday’s banana pancakes selected",
         aspectRatio: "390 / 844",
-        caption: "Selecting a cell reveals the dish and its adjusted quantities below the week.",
+        caption: "On my phone, I can tap a meal to see its ingredients below the grid without losing my place.",
       },
       {
         src: "/images/projects/mealmate/day-plan.webp",
         alt: "A day of four meals with calories and coloured macro labels",
         aspectRatio: "390 / 844",
-        caption: "Breakfast, lunch, a smoothie and dinner all count towards the same daily total.",
+        caption: "Each meal shows its calories and grams of protein, fat and carbs. I can swap a dish or add another meal here.",
       },
       {
         src: "/images/projects/mealmate/shopping-list.webp",
