@@ -47,7 +47,7 @@ function connections(cards: HTMLElement[], width: number) {
 const ink = ["#15b9ad", "#26b4dd", "#a78bef"];
 
 // Keep the sparks in the SVG behind the cards, outside the hit area.
-function pulseCard(svg: SVGSVGElement, card: HTMLElement, index: number) {
+function pulseCard(svg: SVGSVGElement, card: HTMLElement, index: number, speed = 1) {
   const colour = ink[index];
   const layer = card.parentElement!.querySelector("[data-sparks]")!;
   const pulse = card.animate([
@@ -93,9 +93,11 @@ function pulseCard(svg: SVGSVGElement, card: HTMLElement, index: number) {
         { opacity: .55 + Math.random() * .45, offset: .25 + Math.random() * .25 },
         { transform: `translate(${flight[0]}px, ${flight[1]}px)`, opacity: 0 },
       ], { duration: 460 + Math.random() * 400, delay: Math.random() * 110, easing: "ease-out", fill: "both" });
+      animation.playbackRate = speed;
       animation.onfinish = () => spark.remove();
     }
   }
+  pulse.playbackRate = speed;
   return pulse;
 }
 
@@ -259,9 +261,9 @@ function previewSteps(svg: SVGSVGElement) {
       const card = cards[index];
       const plane = card.parentElement!;
       const icon = card.querySelector(".thinking-icon")!;
-      const timing = { duration: 900, easing: "ease-in-out" };
+      const timing = { duration: 640, easing: "ease-in-out" };
       animations = [
-        pulseCard(svg, card, index),
+        pulseCard(svg, card, index, 1.4),
         plane.animate([
           { transform: "none" },
           { transform: "perspective(760px) translateY(-4px) rotateX(5deg) rotateY(-4deg)" },
@@ -270,10 +272,10 @@ function previewSteps(svg: SVGSVGElement) {
         icon.animate([{ transform: "none" }, { transform: "rotate(-5deg) scale(1.1)" }, { transform: "none" }], timing),
       ];
       observer.disconnect();
-      nextTime = performance.now() + 1250;
+      nextTime = performance.now() + 720;
       index++;
       if (cards[index]) observer.observe(cards[index]);
-    }, Math.max(450, nextTime - performance.now()));
+    }, Math.max(250, nextTime - performance.now()));
   }, { threshold: .4, rootMargin: "0px 0px -88px" });
 
   function stop() {

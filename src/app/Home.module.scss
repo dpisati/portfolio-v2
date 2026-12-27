@@ -98,10 +98,6 @@
     padding-top: 0;
   }
   .toolGrid.toolGrid { row-gap: 2rem; }
-  .toolGrid > [data-active-card] > div {
-    border-color: var(--brand-alpha-strong);
-    box-shadow: 0 12px 32px -18px rgb(28 181 218 / 55%);
-  }
   .profile.profile { row-gap: 2rem; }
   .profile span[data-paragraph] { display: block; margin-top: 1rem; }
   .section.section { row-gap: 2rem; }

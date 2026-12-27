@@ -12,7 +12,7 @@ export const ThemeToggle = () => {
       className={styles.themeToggle}
       prefixIcon="light"
       suffixIcon="dark"
-      aria-label="Toggle light and dark mode"
+      aria-label="Theme: toggle light and dark mode"
       onClick={() => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark")}
     />
   );

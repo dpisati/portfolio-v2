@@ -76,20 +76,24 @@
     background: color-mix(in srgb, var(--page-background) 68%, transparent);
     border-color: color-mix(in srgb, var(--brand-on-background-medium) 42%, transparent);
     box-shadow: 0 4px 20px #0003, inset 0 1px 0 #ffffff26;
-    border-radius: 1.6rem;
+    // The controls sit inside a 1px border and 4px padding.
+    --nav-radius: 1.6rem;
+    --control-radius: calc(var(--nav-radius) - 5px);
+    border-radius: var(--nav-radius);
 
     &::before {
-      border-radius: 1.3rem;
+      border-radius: var(--control-radius);
       background: color-mix(in srgb, var(--brand-on-background-medium) 20%, transparent);
     }
 
-    a[aria-label] {
+    a[aria-label], button.themeToggle {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       width: clamp(55px, 16vw, 68px);
       height: 52px;
+      border-radius: var(--control-radius);
       padding: 0;
       gap: 3px;
       color: var(--neutral-on-background-strong);
@@ -101,6 +105,12 @@
         line-height: 1.1;
       }
 
+      &:focus-visible {
+        outline: 2px solid var(--brand-on-background-strong);
+        outline-offset: -3px;
+      }
+
+      &.themeToggle::after { content: "Theme"; }
       &[aria-current="page"] { color: var(--brand-on-background-strong); }
     }
   }

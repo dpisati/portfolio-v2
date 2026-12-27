@@ -315,7 +315,7 @@ export default function Home() {
             <Row className={styles.toolGrid} fillWidth gap="20" wrap s={{ direction: "column" }}>
               {home.toolkit.categories.map((category, index) => (
                 <Flex data-reveal="" fillWidth
-                  key={category.title} data-mobile-card=""
+                  key={category.title}
                   flex={1}
                   style={{ minWidth: "min(100%, 265px)" }}
                 >

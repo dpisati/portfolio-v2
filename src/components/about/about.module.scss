@@ -123,13 +123,17 @@
     background: var(--brand-alpha-weak);
     white-space: nowrap;
   }
-  &:hover, &:focus-visible, .experience[data-active-card] & {
+  @mixin highlight {
     &::after {
       background: var(--neutral-alpha-weak);
       border-color: var(--neutral-alpha-medium);
     }
     > span { background: var(--brand-alpha-medium); }
   }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { @include highlight; }
+  }
+  &:focus-visible { @include highlight; }
   &:focus-visible::after { outline: 2px solid currentColor; }
   @media (prefers-reduced-motion: no-preference) {
     &::after, > span { transition: background-color .18s, border-color .18s; }
