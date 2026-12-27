@@ -59,10 +59,7 @@ const home: Home = {
   headline: <>UX Designer and Frontend Developer</>,
   subline: <>UX design, frontend development and AI-assisted implementation.</>,
   quickPitch: (
-    <>
-      I like to start by listening.{" "}
-      <span data-paragraph>With over 10 years in design and 5 years of programming, I turn what I learn from people into software that makes their day a little easier.</span>
-    </>
+    <>With over 10 years in design and 5 years of programming, I turn what I learn from people into software that makes their day a little easier.</>
   ),
   philosophy: {
     display: true,
