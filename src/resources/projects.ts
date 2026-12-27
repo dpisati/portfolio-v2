@@ -687,10 +687,10 @@ export const projects: Project[] = [
     galleryIntro: "From daily targets to a weekly shopping list and batch cooking.",
     gallery: [
       {
-        src: "/images/projects/mealmate/nutrition.webp",
+        src: "/images/projects/mealmate/nutrition-split.webp",
         alt: "Nutrition profile with a 2,370 kcal daily estimate and a chart showing the calorie share of protein, carbs and fat",
         aspectRatio: "390 / 844",
-        caption: "As I adjust the profile, the chart shows how the estimated daily calories break down into protein, carbs and fat.",
+        caption: "I can select a slice to change the macro split. The chart updates the grams while keeping the same daily calories.",
       },
       {
         src: "/images/projects/mealmate/recipes.webp",
