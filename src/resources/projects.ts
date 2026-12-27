@@ -677,7 +677,7 @@ export const projects: Project[] = [
       "I can plan the week on a larger screen and use the same layout on my phone. The daily view keeps the estimated target, planned calories and meals marked as eaten together. If I add a banana in the afternoon, I can see what changes before deciding whether to adjust dinner.",
     objectives: [
       "Compare the week at a glance and tap a meal to check its ingredients.",
-      "Change portions while keeping meals already eaten intact.",
+      "Fill a day or week using my diet, food preferences and favourites while keeping the meals I chose or already ate.",
       "Combine ingredients across the selected days for shopping and batch cooking.",
     ],
     contributions: [
@@ -686,10 +686,10 @@ export const projects: Project[] = [
       "I made the planner installable and cached recipes and photos for offline use. Plans stay in the browser on each device.",
     ],
     galleryFeature: {
-      src: "/images/projects/mealmate/macro-editor.webp",
+      src: "/images/projects/mealmate/profile-split.webp",
       alt: "Desktop nutrition profile with daily targets beside the form and an editable protein percentage",
-      aspectRatio: "992 / 848",
-      caption: "On desktop, the estimates stay beside the profile fields so I can compare changes without scrolling between them.",
+      aspectRatio: "992 / 656",
+      caption: "I can edit a macro percentage beside the chart and see how the grams change before saving my profile.",
     },
     galleryIntro: "From daily targets to a weekly shopping list and batch cooking.",
     gallery: [
