@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script src="/pawwatch-assets/locale.js" defer></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>PawWatch · Daniel Pisati</title>
@@ -324,12 +325,58 @@
       html[lang="pt-BR"] span[lang="en"] {
         display: none;
       }
+      .language {
+        display: inline-grid;
+        grid-template-columns: repeat(2, 1fr);
+        padding: 3px;
+        gap: 3px;
+        background: var(--panel);
+        border-radius: 13px;
+      }
+      .language a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 38px;
+        padding-inline: 10px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 750;
+      }
+      .language svg {
+        width: 21px;
+        border-radius: 3px;
+        box-shadow: 0 0 0 1px #0001;
+      }
+      .language a:hover {
+        background: var(--glow);
+      }
+      .language a[aria-current] {
+        background: var(--accent);
+        color: var(--button);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .language a {
+          transition:
+            background-color 0.16s,
+            color 0.16s;
+        }
+      }
+      @media (max-width: 560px) {
+        nav .cta {
+          display: none;
+        }
+      }
+      @media (max-width: 370px) {
+        .language a {
+          padding-inline: 7px;
+          gap: 4px;
+        }
+      }
     </style>
-    <script>
-      const lang =
-        new URLSearchParams(location.search).get("lang") || navigator.language;
-      if (lang.startsWith("pt")) document.documentElement.lang = "pt-BR";
-    </script>
+    <link rel="stylesheet" href="/pawwatch-assets/tour.css" />
   </head>
   <body class="paw">
     <nav>
@@ -337,9 +384,45 @@
         <img src="/pawwatch-assets/logo.png" alt="" />PawWatch
       </div>
       <div class="links">
-        <span lang="en"><a href="?lang=pt">Português</a></span
-        ><span lang="pt-BR"><a href="?lang=en">English</a></span
-        ><a href="/pawwatch/install" class="cta"
+        <div class="language" role="group" aria-label="Idioma / Language">
+          <a
+            href="?lang=pt"
+            lang="pt-BR"
+            hreflang="pt-BR"
+            aria-label="Português do Brasil"
+            ><svg viewBox="0 0 28 20" aria-hidden="true">
+              <rect width="28" height="20" fill="#009739" />
+              <path d="M2 10 14 2 26 10 14 18Z" fill="#ffdf00" />
+              <circle cx="14" cy="10" r="5" fill="#002776" />
+              <path
+                d="M9.3 8.5Q15 8.2 18.5 12"
+                stroke="white"
+                fill="none"
+              /></svg
+            >PT</a
+          >
+          <a
+            href="?lang=en"
+            lang="en-US"
+            hreflang="en"
+            aria-label="English (US)"
+            ><svg viewBox="0 0 28 20" aria-hidden="true">
+              <rect width="28" height="20" fill="white" />
+              <path
+                d="M0 0.77H28M0 3.85H28M0 6.92H28M0 10H28M0 13.08H28M0 16.15H28M0 19.23H28"
+                stroke="#b22234"
+                stroke-width="1.54"
+              />
+              <rect width="12" height="10.77" fill="#3c3b6e" />
+              <path
+                d="M1 2H11M1 5H11M1 8H11"
+                stroke="white"
+                stroke-dasharray="1 2"
+              /></svg
+            >EN</a
+          >
+        </div>
+        <a href="/pawwatch/install" class="cta"
           ><span lang="en">Host PawWatch</span
           ><span lang="pt-BR">Hospede o PawWatch</span> ↗</a
         >
@@ -370,19 +453,38 @@
               ><span lang="en">Host PawWatch</span
               ><span lang="pt-BR">Hospede o PawWatch</span> ↗</a
             ><a href="#guide"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-circle-play"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"
+                ></path>
+                <circle cx="12" cy="12" r="10"></circle></svg
               ><span lang="en">How it works</span
               ><span lang="pt-BR">Como funciona</span></a
             >
           </div>
         </div>
         <figure>
-          <img
-            src="/pawwatch-assets/live-viewer.webp"
-            alt="PawWatch · Live"
-          /><img
-            src="/pawwatch-assets/camera-activity.webp"
-            alt="PawWatch · Activity"
-          />
+          <span class="phone"
+            ><img
+              src="/pawwatch-assets/live-viewer.webp"
+              alt="PawWatch · Live" /></span
+          ><span class="phone"
+            ><img
+              src="/pawwatch-assets/camera-activity.webp"
+              alt="PawWatch · Activity"
+          /></span>
         </figure>
       </header>
       <section>
@@ -403,7 +505,26 @@
         </p>
         <div class="cards">
           <article>
-            <small>01</small>
+            <small
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-camera"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"
+                ></path>
+                <circle cx="12" cy="13" r="3"></circle></svg
+              >01</small
+            >
             <h3>
               <span lang="en">Set up a camera</span
               ><span lang="pt-BR">Configure a câmera</span>
@@ -420,7 +541,25 @@
             </p>
           </article>
           <article>
-            <small>02</small>
+            <small
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-mic"
+                aria-hidden="true"
+              >
+                <path d="M12 19v3"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <rect x="9" y="2" width="6" height="13" rx="3"></rect></svg
+              >02</small
+            >
             <h3>
               <span lang="en">Say hello</span><span lang="pt-BR">Dê um oi</span>
             </h3>
@@ -435,7 +574,28 @@
             </p>
           </article>
           <article>
-            <small>03</small>
+            <small
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-audio-lines"
+                aria-hidden="true"
+              >
+                <path d="M2 10v3"></path>
+                <path d="M6 6v11"></path>
+                <path d="M10 3v18"></path>
+                <path d="M14 8v7"></path>
+                <path d="M18 5v13"></path>
+                <path d="M22 10v3"></path></svg
+              >03</small
+            >
             <h3>
               <span lang="en">Catch up</span
               ><span lang="pt-BR">Confira o histórico</span>
@@ -451,6 +611,252 @@
             </p>
           </article>
         </div>
+      </section>
+      <section class="tour">
+        <h2>
+          <span lang="en">From the sofa to your phone</span
+          ><span lang="pt-BR">Do sofá para o celular</span>
+        </h2>
+        <p>
+          <span lang="en"
+            >Explore the desktop controls and phone views. Tap to enlarge.
+            Sample activity and simulated video.</span
+          ><span lang="pt-BR"
+            >Veja os controles no computador e as telas no celular. Toque para
+            ampliar. Atividade de exemplo e vídeo simulado.</span
+          >
+        </p>
+        <div class="deck">
+          <button
+            type="button"
+            aria-pressed="true"
+            data-desktop="/pawwatch-assets/welcome.webp"
+            data-mobile="/pawwatch-assets/welmob.webp"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-house"
+              aria-hidden="true"
+            >
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+              <path
+                d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+              ></path></svg
+            ><span lang="en">Home</span><span lang="pt-BR">Início</span></button
+          ><button
+            type="button"
+            aria-pressed="false"
+            data-desktop="/pawwatch-assets/watch.webp"
+            data-mobile="/pawwatch-assets/live-viewer.webp"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-video"
+              aria-hidden="true"
+            >
+              <path
+                d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"
+              ></path>
+              <rect x="2" y="6" width="14" height="12" rx="2"></rect></svg
+            ><span lang="en">Watch</span
+            ><span lang="pt-BR">Assistir</span></button
+          ><button
+            type="button"
+            aria-pressed="false"
+            data-desktop="/pawwatch-assets/setup.webp"
+            data-mobile="/pawwatch-assets/camera-host.webp"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-camera"
+              aria-hidden="true"
+            >
+              <path
+                d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"
+              ></path>
+              <circle cx="12" cy="13" r="3"></circle></svg
+            ><span lang="en">Camera</span
+            ><span lang="pt-BR">Câmera</span></button
+          ><button
+            type="button"
+            aria-pressed="false"
+            data-desktop="/pawwatch-assets/watch.webp"
+            data-mobile="/pawwatch-assets/camera-activity.webp"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-history"
+              aria-hidden="true"
+            >
+              <path
+                d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
+              ></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M12 7v5l4 2"></path></svg
+            ><span lang="en">Activity</span
+            ><span lang="pt-BR">Atividade</span></button
+          ><button
+            type="button"
+            aria-pressed="false"
+            data-desktop="/pawwatch-assets/setup.webp"
+            data-mobile="/pawwatch-assets/bark-settings.webp"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-audio-lines"
+              aria-hidden="true"
+            >
+              <path d="M2 10v3"></path>
+              <path d="M6 6v11"></path>
+              <path d="M10 3v18"></path>
+              <path d="M14 8v7"></path>
+              <path d="M18 5v13"></path>
+              <path d="M22 10v3"></path></svg
+            ><span lang="en">Detection</span
+            ><span lang="pt-BR">Detecção</span></button
+          ><button
+            type="button"
+            aria-pressed="false"
+            data-desktop="/pawwatch-assets/watch.webp"
+            data-mobile="/pawwatch-assets/low-light.webp"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-moon"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+              ></path></svg
+            ><span lang="en">Low light</span><span lang="pt-BR">Pouca luz</span>
+          </button>
+        </div>
+        <div class="stage">
+          <button class="desktop">
+            <img
+              loading="lazy"
+              src="/pawwatch-assets/welcome.webp"
+              alt="Desktop · Home"
+            /><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-maximize2 lucide-maximize-2"
+              aria-hidden="true"
+            >
+              <path d="M15 3h6v6"></path>
+              <path d="m21 3-7 7"></path>
+              <path d="m3 21 7-7"></path>
+              <path d="M9 21H3v-6"></path>
+            </svg>
+          </button>
+          <button class="mobile">
+            <span class="phone"
+              ><img
+                loading="lazy"
+                src="/pawwatch-assets/welmob.webp"
+                alt="Mobile · Home" /></span
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-maximize2 lucide-maximize-2"
+              aria-hidden="true"
+            >
+              <path d="M15 3h6v6"></path>
+              <path d="m21 3-7 7"></path>
+              <path d="m3 21 7-7"></path>
+              <path d="M9 21H3v-6"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="tour-error" role="alert" hidden>
+          <span lang="en">Could not load this view. Please try again.</span
+          ><span lang="pt-BR">Não foi possível carregar. Tente novamente.</span>
+        </p>
+        <dialog aria-label="Preview">
+          <header>
+            <button class="close-shot" aria-label="Close / Fechar">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-x"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+          </header>
+          <div class="zoom"></div>
+        </dialog>
       </section>
       <section id="guide" class="split">
         <div>
@@ -556,17 +962,9 @@
         ><span lang="en">Host PawWatch</span
         ><span lang="pt-BR">Hospede o PawWatch</span> ↗</a
       >
+      <a href="/pawwatch-assets/lucide-license.txt">Lucide</a>
     </footer>
-    <script>
-      if (document.documentElement.lang === "pt-BR") {
-        document
-          .querySelectorAll('a[href$="/pawwatch/install"]')
-          .forEach((a) => {
-            const link = new URL(a.href);
-            link.searchParams.set("lang", "pt");
-            a.href = link.href;
-          });
-      }
-    </script>
+
+    <script src="/pawwatch-assets/tour.js"></script>
   </body>
 </html>

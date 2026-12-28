@@ -476,27 +476,53 @@
         </h2>
         <p>
           <span lang="en"
-            >Create a private plain text file named pawwatch.env in your working
-            folder. Add these two lines with your email and a unique password.
-            Keep it out of shared folders.</span
+            >Paste the whole block into your terminal. Enter your email and a
+            unique password of at least 12 characters when prompted. Docker
+            passes both to PawWatch on first launch.</span
           ><span lang="pt-BR"
-            >Crie um arquivo de texto privado chamado pawwatch.env na pasta de
-            trabalho. Complete as duas linhas com seu e-mail e uma senha
-            exclusiva. Mantenha o arquivo fora das pastas compartilhadas.</span
+            >Cole o bloco completo no terminal. Quando solicitado, informe seu
+            e-mail e uma senha exclusiva de pelo menos 12 caracteres. O Docker
+            envia os dois ao PawWatch no primeiro acesso.</span
           >
         </p>
-        <pre><code>ADMIN_EMAIL=
-ADMIN_PASSWORD=</code></pre>
+        <h3 style="margin-top: 24px">macOS / Linux · Bash / Zsh</h3>
+        <pre><code>(
+  printf &#x27;Admin email: &#x27;
+  IFS= read -r ADMIN_EMAIL
+  printf &#x27;Admin password: &#x27;
+  IFS= read -rs ADMIN_PASSWORD
+  printf &#x27;\n&#x27;
+  export ADMIN_EMAIL ADMIN_PASSWORD
+  if [[ &quot;$ADMIN_EMAIL&quot; == *@* &amp;&amp; ${#ADMIN_PASSWORD} -ge 12 ]]; then
+    docker run -d --name pawwatch --restart unless-stopped -e ADMIN_EMAIL -e ADMIN_PASSWORD -p 127.0.0.1:3000:3000 -v pawwatch-data:/app/backend/data ghcr.io/dpisati/pawwatch:latest
+  else
+    echo &#x27;Check email and use a password of 12+ characters.&#x27;
+  fi
+)</code></pre>
+        <details>
+          <summary style="cursor: pointer">Windows · PowerShell 7.1+</summary>
+          <pre><code>$env:ADMIN_EMAIL = Read-Host &quot;Admin email&quot;
+try {
+  $env:ADMIN_PASSWORD = Read-Host &quot;Admin password&quot; -MaskInput
+  if ($env:ADMIN_EMAIL -notlike &quot;*@*&quot; -or $env:ADMIN_PASSWORD.Length -lt 12) { throw &quot;Check email and use a password of 12+ characters.&quot; }
+  docker run -d --name pawwatch --restart unless-stopped -e ADMIN_EMAIL -e ADMIN_PASSWORD -p 127.0.0.1:3000:3000 -v pawwatch-data:/app/backend/data ghcr.io/dpisati/pawwatch:latest
+} finally {
+  Remove-Item Env:ADMIN_EMAIL, Env:ADMIN_PASSWORD -ErrorAction SilentlyContinue
+}</code></pre>
+        </details>
         <p>
           <span lang="en"
-            >Save the file and run this command. The named volume keeps your
-            account and history between restarts.</span
+            >Docker administrators can inspect container environment variables.
+            Change your password after signing in. The volume retains your
+            account and history. Changing these variables later won’t reset your
+            password.</span
           ><span lang="pt-BR"
-            >Salve o arquivo e execute este comando. O volume mantém a conta e o
-            histórico entre reinicializações.</span
+            >Administradores do Docker podem consultar as variáveis do
+            contêiner. Mude a senha após entrar. O volume preserva sua conta e o
+            histórico. Alterar essas variáveis depois não redefine a
+            senha.</span
           >
         </p>
-        <pre><code>docker run -d --name pawwatch --restart unless-stopped --env-file pawwatch.env -p 127.0.0.1:3000:3000 -v pawwatch-data:/app/backend/data ghcr.io/dpisati/pawwatch:latest</code></pre>
       </section>
       <section>
         <small>04</small>
