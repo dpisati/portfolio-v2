@@ -8,7 +8,7 @@
       name="description"
       content="Turn a phone into a pet camera. Check in live, say hello and see when your dog barked while you were out."
     />
-    <link rel="icon" href="/pawwatch-assets/logo.png" />
+    <link rel="icon" href="/pawwatch-assets/paw-camera.svg" />
     <style>
       * {
         box-sizing: border-box;
@@ -355,18 +355,45 @@
         padding: 50px 0;
       }
     </style>
-    <script>
-      const lang =
-        new URLSearchParams(location.search).get("lang") || navigator.language;
-      if (lang.startsWith("pt")) document.documentElement.lang = "pt-BR";
-    </script>
+    <script src="/pawwatch-assets/locale.js" defer></script>
+
+    <link rel="stylesheet" href="/pawwatch-assets/home.css" />
   </head>
   <body class="paw">
     <nav>
       <a href="/pawwatch" class="brand"
-        ><img src="/pawwatch-assets/logo.png" alt="" />PawWatch</a
-      ><span lang="en"><a href="?lang=pt">Português</a></span
-      ><span lang="pt-BR"><a href="?lang=en">English</a></span>
+        ><img src="/pawwatch-assets/paw-camera.svg" alt="" />PawWatch</a
+      >
+      <div class="language" role="group" aria-label="Idioma / Language">
+        <a
+          href="?lang=pt"
+          lang="pt-BR"
+          hreflang="pt-BR"
+          aria-label="Português do Brasil"
+          ><svg viewBox="0 0 28 20" aria-hidden="true">
+            <rect width="28" height="20" fill="#009739" />
+            <path d="M2 10 14 2 26 10 14 18Z" fill="#ffdf00" />
+            <circle cx="14" cy="10" r="5" fill="#002776" />
+            <path d="M9.3 8.5Q15 8.2 18.5 12" stroke="white" fill="none" /></svg
+          >PT</a
+        >
+        <a href="?lang=en" lang="en-US" hreflang="en" aria-label="English (US)"
+          ><svg viewBox="0 0 28 20" aria-hidden="true">
+            <rect width="28" height="20" fill="white" />
+            <path
+              d="M0 0.77H28M0 3.85H28M0 6.92H28M0 10H28M0 13.08H28M0 16.15H28M0 19.23H28"
+              stroke="#b22234"
+              stroke-width="1.54"
+            />
+            <rect width="12" height="10.77" fill="#3c3b6e" />
+            <path
+              d="M1 2H11M1 5H11M1 8H11"
+              stroke="white"
+              stroke-dasharray="1 2"
+            /></svg
+          >EN</a
+        >
+      </div>
     </nav>
     <main>
       <header>
