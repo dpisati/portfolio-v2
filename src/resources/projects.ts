@@ -815,30 +815,32 @@ export const projects: Project[] = [
       },
       {
         title: "Check a portion",
-        caption: "Opening breakfast shows the adjusted quantities, the contribution of each ingredient and the cooking steps.",
+        caption: "For banana pancakes, I can compare household measures with grams, see what each ingredient contributes and follow the steps below.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/details-full.webp",
+          src: "/images/projects/mealmate/desktop/portions-plan.webp",
           width: 1536,
-          height: 1710,
+          height: 980,
           alt: "Desktop · Banana pancakes with a serving breakdown and ingredient quantities",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/details.webp",
+          src: "/images/projects/mealmate/mobile/portions-plan.webp",
+          aspectRatio: "390 / 844",
           alt: "Mobile · Banana pancake ingredients and step-by-step directions",
         },
       },
       {
         title: "Save a personal meal",
-        caption: "For a snack I make often, I can enter one banana and 170 g of yogurt, check the totals and save it as a meal.",
+        caption: "I built a bowl with banana, Greek yogurt and granola, then set the yield to two. Switching between one serving and the whole recipe shows how the calories and macros add up.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/create-full.webp",
+          src: "/images/projects/mealmate/desktop/composer-plan.webp",
           width: 1536,
-          height: 1010,
-          alt: "Desktop · Create meal editor with two ingredients and an estimated 220 kcal per serving",
+          height: 980,
+          alt: "Desktop · Create meal editor with three ingredients and an estimated 291 kcal per serving",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/create.webp",
-          alt: "Mobile · Banana and Greek yogurt entered in pieces and grams",
+          src: "/images/projects/mealmate/mobile/composer-plan.webp",
+          aspectRatio: "390 / 844",
+          alt: "Mobile · Ingredients and calorie distribution per serving",
         },
       },
       {
