@@ -80,3 +80,41 @@
     }
   }
 }
+
+.linkGroup {
+  container-type: inline-size;
+}
+
+.projectLinks {
+  gap: 1.5rem;
+  white-space: nowrap;
+}
+
+@container (max-width: 22rem) {
+  .projectLinks {
+    gap: 1rem;
+  }
+
+  .projectLinks a:last-child svg {
+    display: none;
+  }
+}
+
+@container (max-width: 19rem) {
+  .projectLinks {
+    gap: .75rem;
+  }
+
+  .projectLinks a:first-child {
+    padding-inline: .5rem;
+    gap: 0;
+  }
+
+  .projectLinks a:first-child svg {
+    display: none;
+  }
+
+  .projectLinks a, .projectLinks a span {
+    font-size: .85rem;
+  }
+}

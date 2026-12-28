@@ -158,18 +158,18 @@ export default async function ProjectCaseStudy({
             </Text>
           </Column>
           {project.url && (
-            <Column gap="8">
+            <Column gap="8" className={project.liveUrl ? styles.linkGroup : undefined}>
               <Text variant="label-strong-s" onBackground="neutral-strong">
                 {project.liveUrl ? "Links" : project.personal ? "Source" : "Live"}
               </Text>
-              {project.liveUrl && (
-                <Row paddingBottom="4">
+              <Row vertical="center" className={project.liveUrl ? styles.projectLinks : undefined}>
+                {project.liveUrl && (
                   <ArrowButton href={project.liveUrl}>{`Explore ${project.title}`}</ArrowButton>
-                </Row>
-              )}
-              <SmartLink href={project.url} suffixIcon="arrowUpRightFromSquare">
-                <Text variant="body-default-m">{project.personal ? "View on GitHub" : "Visit website"}</Text>
-              </SmartLink>
+                )}
+                <SmartLink href={project.url} suffixIcon="arrowUpRightFromSquare">
+                  <Text variant="body-default-m">{project.personal ? "View on GitHub" : "Visit website"}</Text>
+                </SmartLink>
+              </Row>
             </Column>
           )}
         </Grid>
