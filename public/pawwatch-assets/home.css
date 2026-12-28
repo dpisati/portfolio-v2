@@ -390,7 +390,7 @@ body.paw {
 .shots {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 44px 20px;
+  gap: clamp(72px, 7vw, 104px) 24px;
 }
 .explanation {
   font:
@@ -400,6 +400,9 @@ body.paw {
   max-width: 32ch;
   text-wrap: pretty;
   margin-bottom: 12px;
+}
+.explanation .pair {
+  align-items: start;
 }
 .shot {
   font: inherit;
@@ -426,13 +429,15 @@ body.paw {
 .caption {
   display: flex;
   align-items: center;
-  gap: 9px;
-  font-size: 16px;
-  font-weight: 650;
+  gap: 12px;
+  font: 700 clamp(21px, 2vw, 26px)/1.18 Georgia, serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  color: var(--ink);
 }
 .caption svg {
-  width: 21px;
-  height: 21px;
+  width: 26px;
+  height: 26px;
   color: var(--accent);
   flex: none;
 }
@@ -440,31 +445,22 @@ body.paw {
   outline: 3px solid var(--accent);
   outline-offset: 6px;
 }
-@media (max-width: 820px) {
+@media (max-width: 940px) {
   .shots {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px 14px;
+    gap: 72px 20px;
   }
   .shot .phone {
-    width: 92%;
-  }
-  .caption {
-    font-size: 14px;
+    width: min(92%, 248px);
   }
   .album {
     padding: 34px 4%;
   }
 }
-@media (max-width: 510px) {
-  .caption {
-    font-size: 13px;
-  }
+@media (max-width: 570px) {
   .shots {
     grid-template-columns: 1fr;
-    row-gap: 36px;
-  }
-  .caption {
-    font-size: 18px;
+    row-gap: 60px;
   }
   .shot .phone {
     max-width: 224px;
@@ -696,6 +692,8 @@ html[lang="pt-BR"] .pair > span[lang="en"] {
   line-height: 1.7;
 }
 .platforms {
+  --icon-size: 40px;
+  --step-gap: 16px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 28px;
@@ -707,7 +705,6 @@ html[lang="pt-BR"] .pair > span[lang="en"] {
   border-radius: 30px;
   padding: clamp(24px, 3vw, 44px);
 }
-.platforms h3,
 .platforms small,
 .footrow strong {
   display: flex;
@@ -715,13 +712,21 @@ html[lang="pt-BR"] .pair > span[lang="en"] {
   gap: 12px;
 }
 .platforms h3 {
+  display: grid;
+  grid-template-columns: var(--icon-size) 1fr auto;
+  align-items: center;
+  gap: var(--step-gap);
   font-size: 26px;
-  flex-wrap: wrap;
   margin: 0;
 }
+.platforms h3 > svg,
+.platforms li > svg {
+  box-sizing: border-box;
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
 .platforms h3 > svg {
-  width: 30px;
-  height: 30px;
+  padding: 5px;
 }
 .platforms small {
   margin-left: auto;
@@ -739,8 +744,8 @@ html[lang="pt-BR"] .pair > span[lang="en"] {
 }
 .platforms li {
   display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 16px;
+  grid-template-columns: var(--icon-size) 1fr;
+  gap: var(--step-gap);
   align-items: center;
   padding: 0;
   line-height: 1.55;
@@ -749,7 +754,6 @@ html[lang="pt-BR"] .pair > span[lang="en"] {
   border-radius: 12px;
   background: #e5f2eb;
   padding: 9px;
-  box-sizing: content-box;
 }
 .platforms article + article li svg {
   background: #fff1ce;
@@ -803,6 +807,7 @@ html[lang="pt-BR"] .pair > span[lang="en"] {
 }
 @media (max-width: 800px) {
   .platforms {
+    --step-gap: 12px;
     grid-template-columns: 1fr;
   }
   .paw .install > div:first-child {
@@ -811,21 +816,20 @@ html[lang="pt-BR"] .pair > span[lang="en"] {
   .footrow strong {
     width: 100%;
   }
-  .platforms small {
-    margin-left: 0;
-  }
-  .platforms h3 {
-    justify-content: space-between;
-  }
   .platforms li {
     font-size: 16px;
-    gap: 12px;
   }
-  .platforms h3 > svg {
-    margin-right: -4px;
+  .platforms h3 {
+    font-size: 22px;
   }
-  .platforms small {
-    margin-left: auto;
+}
+@media (max-width: 370px) {
+  .platforms article {
+    padding-inline: 16px;
+  }
+  .platforms h3 small {
+    font-size: 13px;
+    gap: 5px;
   }
 }
 .platforms h3 small {
