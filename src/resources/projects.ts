@@ -553,6 +553,7 @@ export const projects: Project[] = [
     fullBleedCover: true,
     laptopPreview: true,
     url: "https://github.com/dpisati/PawWatch",
+    liveUrl: "https://www.pisati.dev/pawwatch",
     technologies: ["react", "javascript", "tailwind", "node", "express", "docker"],
     designTools: [],
     company: {
@@ -670,7 +671,7 @@ export const projects: Project[] = [
     laptopPreview: true,
     accentColor: "#BCE2D4",
     url: "https://github.com/dpisati/macroprato",
-    liveUrl: "https://meal.pisati.dev/",
+    liveUrl: "https://meal.pisati.dev/about",
     technologies: ["nextjs", "react", "typescript", "css", "playwright"],
     designTools: [],
     company: {

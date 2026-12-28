@@ -8,7 +8,10 @@ const withMDX = mdx({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async rewrites() {
-    return [{ source: "/pawwatch", destination: "/pawwatch.html" }];
+    return [
+      { source: "/pawwatch", destination: "/pawwatch.html" },
+      { source: "/pawwatch/install", destination: "/pawwatch-install.html" },
+    ];
   },
   outputFileTracingIncludes: { "/cv": ["./src/app/cv/*.html", "./src/app/cv/*.css"] },
   pageExtensions: ["ts", "tsx", "md", "mdx"],

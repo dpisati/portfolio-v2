@@ -166,7 +166,7 @@ export default async function ProjectCaseStudy({
               </SmartLink>
               {project.liveUrl && (
                 <SmartLink href={project.liveUrl} suffixIcon="arrowUpRightFromSquare">
-                  <Text variant="body-default-m">Open {project.title}</Text>
+                  <Text variant="body-default-m">Explore {project.title}</Text>
                 </SmartLink>
               )}
             </Column>

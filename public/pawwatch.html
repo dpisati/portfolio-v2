@@ -339,9 +339,9 @@
       <div class="links">
         <span lang="en"><a href="?lang=pt">Português</a></span
         ><span lang="pt-BR"><a href="?lang=en">English</a></span
-        ><a href="https://github.com/dpisati/PawWatch" class="cta"
-          ><span lang="en">Get PawWatch</span
-          ><span lang="pt-BR">Baixar PawWatch</span> ↗</a
+        ><a href="/pawwatch/install" class="cta"
+          ><span lang="en">Host PawWatch</span
+          ><span lang="pt-BR">Hospede o PawWatch</span> ↗</a
         >
       </div>
     </nav>
@@ -366,12 +366,12 @@
             >
           </p>
           <div class="links">
-            <a href="https://github.com/dpisati/PawWatch" class="cta"
-              ><span lang="en">Get PawWatch</span
-              ><span lang="pt-BR">Baixar PawWatch</span> ↗</a
+            <a href="/pawwatch/install" class="cta"
+              ><span lang="en">Host PawWatch</span
+              ><span lang="pt-BR">Hospede o PawWatch</span> ↗</a
             ><a href="#guide"
-              ><span lang="en">Install with Docker</span
-              ><span lang="pt-BR">Instalar com Docker</span></a
+              ><span lang="en">How it works</span
+              ><span lang="pt-BR">Como funciona</span></a
             >
           </div>
         </div>
@@ -472,44 +472,27 @@
             >
           </p>
         </div>
-        <ol>
-          <li>
-            <a
-              href="https://github.com/dpisati/PawWatch/archive/refs/heads/main.zip"
-              ><span lang="en">Download the project</span
-              ><span lang="pt-BR">Baixe o projeto</span></a
-            ><span lang="en">
-              and extract it on a computer with Docker Compose.</span
-            ><span lang="pt-BR">
-              e descompacte em um computador com Docker Compose.</span
-            >
-          </li>
-          <li>
+        <div>
+          <h3>
+            <span lang="en">One image, both parts</span
+            ><span lang="pt-BR">Uma imagem para o app inteiro</span>
+          </h3>
+          <p>
             <span lang="en"
-              >Copy .env.example to .env and set ADMIN_EMAIL and ADMIN_PASSWORD
-              for the first sign-in.</span
+              >The server and web app run together. Download a ready-to-run
+              Docker image and set up your first account.</span
             ><span lang="pt-BR"
-              >Copie .env.example para .env e configure ADMIN_EMAIL e
-              ADMIN_PASSWORD para o primeiro acesso.</span
+              >O servidor e o app rodam juntos. Baixe a imagem Docker pronta e
+              configure sua primeira conta.</span
             >
-          </li>
-          <li>
-            <span lang="en">In the project folder run </span
-            ><span lang="pt-BR">Na pasta do projeto, execute </span
-            ><code>docker compose up --build -d</code>.
-          </li>
-          <li>
-            <span lang="en"
-              >Serve port 3000 through HTTPS for camera access on phones. </span
-            ><span lang="pt-BR"
-              >Disponibilize a porta 3000 via HTTPS para acessar a câmera no
-              celular. </span
-            ><a href="https://github.com/dpisati/PawWatch#readme"
-              ><span lang="en">Installation guide</span
-              ><span lang="pt-BR">Guia de instalação</span></a
+          </p>
+          <p>
+            <a class="cta" href="/pawwatch/install"
+              ><span lang="en">Set up with Docker</span
+              ><span lang="pt-BR">Instalar com Docker</span> ↗</a
             >
-          </li>
-        </ol>
+          </p>
+        </div>
       </section>
       <section class="creator">
         <img
@@ -569,10 +552,21 @@
     </main>
     <footer>
       <strong>PawWatch</strong
-      ><a href="https://github.com/dpisati/PawWatch" class="cta"
-        ><span lang="en">Get PawWatch</span
-        ><span lang="pt-BR">Baixar PawWatch</span> ↗</a
+      ><a href="/pawwatch/install" class="cta"
+        ><span lang="en">Host PawWatch</span
+        ><span lang="pt-BR">Hospede o PawWatch</span> ↗</a
       >
     </footer>
+    <script>
+      if (document.documentElement.lang === "pt-BR") {
+        document
+          .querySelectorAll('a[href$="/pawwatch/install"]')
+          .forEach((a) => {
+            const link = new URL(a.href);
+            link.searchParams.set("lang", "pt");
+            a.href = link.href;
+          });
+      }
+    </script>
   </body>
 </html>
