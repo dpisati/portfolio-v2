@@ -1,0 +1,28 @@
+@media (prefers-color-scheme: dark) {
+  body.paw {
+    --bg: #102521;
+    --ink: #fff5df;
+    --accent: #9adbc1;
+    --button: #122e26;
+    --muted: #c3d5c9;
+    --line: #415d52;
+    --panel: #1e3831;
+    --glow: #364f41;
+  }
+  .paw nav .brand img { content: url("terrier-outlined.svg"); }
+  .paw .hero { background: radial-gradient(ellipse at 50% 100%, #56462f, transparent 70%), #233b32; }
+  .paw em, .paw .hero .doodle, .paw .hero .spark { color: #ffab84; }
+  .paw .hero .extra:not(.spark) { color: #a4dec2; }
+  .paw .album, .paw .platforms article, .paw main details,
+  .paw .command, .paw .links a:not(.cta,.language a) {
+    background: var(--panel);
+    border-color: var(--line);
+  }
+  .paw .links a:not(.cta,.language a):hover,
+  .paw .command .tools { background: var(--glow); }
+  .paw .features article > svg, .paw .platforms li svg { color: #163f33; }
+  .paw code, .paw pre { color: var(--ink); background: #0b201b; }
+  .paw .command button { color: var(--button); }
+  .paw .command button:hover { background: #bfefd9; }
+  .paw #guide, .paw footer.credits { background: #0b302a; }
+}

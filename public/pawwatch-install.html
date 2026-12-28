@@ -2,6 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3ec" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#102521" />
+    <style>
+      html { color-scheme: light dark; background: #f6f3ec; }
+      @media (prefers-color-scheme: dark) { html { background: #102521; } }
+    </style>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Install PawWatch · Docker</title>
     <meta
@@ -416,6 +423,7 @@
       }
     </style>
     <script src="/pawwatch-assets/copy.js" defer></script>
+    <link rel="stylesheet" href="/pawwatch-assets/theme.css" />
   </head>
   <body class="paw">
     <nav>
