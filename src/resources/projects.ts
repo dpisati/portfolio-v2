@@ -548,7 +548,7 @@ export const projects: Project[] = [
     role: "UX design & full-stack development",
     summary:
       "I built PawWatch in my spare time to check in on my two Scotties. An old phone lets me see how they’re doing, say hello and catch up on any barking I missed.",
-    coverImage: "/images/projects/pawwatch/terriers-hero.webp",
+    coverImage: "/images/projects/pawwatch/terriers-hero-scottie.webp",
     accentColor: "#F3D397",
     fullBleedCover: true,
     laptopPreview: true,
@@ -605,13 +605,13 @@ export const projects: Project[] = [
     galleryIntro: "Here’s how I use PawWatch, from setting up the phone at home to checking in while I’m out. These screens use a simulated feed and sample events.",
     gallery: [
       {
-        src: "/images/projects/pawwatch/welmob.webp",
+        src: "/images/projects/pawwatch/welmob-scottie.webp",
         alt: "PawWatch sign-in with two illustrated Scottish Terriers",
         aspectRatio: "390 / 844",
         caption: "I gave my two Scotties a spot on the welcome screen. The blue and red collars are a little nod to them.",
       },
       {
-        src: "/images/projects/pawwatch/saved-room.webp",
+        src: "/images/projects/pawwatch/saved-room-scottie.webp",
         alt: "Watch tab with the living room saved and the passcode hidden",
         aspectRatio: "390 / 844",
         caption: "On my own phone, I can rejoin the living room without typing the code again. If I’ve borrowed a device, I can forget the room when I’m done.",
