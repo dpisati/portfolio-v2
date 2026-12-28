@@ -79,7 +79,8 @@ body.paw {
   white-space: nowrap;
 }
 .paw .brand img {
-  border-radius: 30%;
+  width: clamp(38px, 4vw, 50px);
+  border-radius: 24%;
 }
 .paw .hero {
   display: flex;
@@ -112,7 +113,7 @@ body.paw {
   gap: 18px 32px;
 }
 .paw .hero .links .cta {
-  box-shadow: 0 5px 0 #093e34;
+  box-shadow: 0 2px 4px #093e3426;
 }
 .paw .hero .dogs {
   display: block;
@@ -500,7 +501,7 @@ html[lang="pt-BR"] .pair > span[lang="en"] {
   align-items: center;
 }
 .paw .hero h1 {
-  font-size: clamp(38px, min(5.3vw, 8svh), 78px);
+  font-size: clamp(38px, min(4.9vw, 8svh), 78px);
 }
 .paw .hero h1 em {
   display: block;
@@ -514,57 +515,65 @@ html[lang="pt-BR"] .pair > span[lang="en"] {
   width: min(70%, 49svh, 458px);
   margin: 22px auto 10px;
 }
-.paw .doodle {
-  width: 8%;
-  bottom: 14%;
-  left: 17%;
+
+.paw .hero .doodle {
+  width: 7.6%;
+  top: 48%;
+  left: 7%;
+  bottom: auto;
   z-index: -1;
 }
-.paw .doodle.right {
-  right: 19%;
-  bottom: 23%;
+.paw .hero .right {
+  left: auto;
+  right: 7%;
+  top: 44%;
 }
-.paw .extra {
-  width: 5%;
+.paw .hero .extra {
+  width: 4.8%;
   color: #206557;
 }
-.paw .pawprint {
-  left: 8%;
-  top: 24%;
+.paw .hero .pawprint {
+  left: 18%;
+  top: 12%;
   transform: rotate(-23deg);
 }
-.paw .ball {
-  left: 82%;
-  bottom: 6%;
-  width: 4.4%;
+.paw .hero .ball {
+  left: 73%;
+  top: 79%;
+  width: 4.9%;
 }
-.paw .bone {
-  left: 87%;
-  top: 14%;
+.paw .hero .bone {
+  left: 78%;
+  top: 13%;
   transform: rotate(-73deg);
 }
-.paw .spark {
-  left: 28%;
-  bottom: 32%;
-  width: 4%;
+.paw .hero .spark {
+  left: 23%;
+  top: 77%;
+  width: 5.3%;
   color: #b44f2c;
 }
-@media (min-width: 651px) and (max-width: 1020px) {
+@media (min-width: 651px) and (max-width: 1050px) {
   .paw .hero p {
-    max-width: 75%;
+    max-width: 74%;
   }
-  .paw .spark {
-    left: 17%;
-    bottom: 36%;
+  .paw .hero .doodle:not(.extra):not(.right) {
+    left: 3%;
   }
-  .paw .doodle.right {
-    right: 9%;
+  .paw .hero .right {
+    right: 3%;
   }
-  .paw .doodle:not(.extra):not(.right) {
+  .paw .hero .spark {
+    left: 15%;
+  }
+  .paw .hero .ball {
+    left: 80%;
+  }
+  .paw .hero .bone {
+    left: 86%;
+  }
+  .paw .hero .pawprint {
     left: 9%;
-  }
-  .paw .pawprint {
-    left: 4%;
   }
 }
 @media (max-width: 650px) {
@@ -572,13 +581,13 @@ html[lang="pt-BR"] .pair > span[lang="en"] {
     display: block;
     width: 9%;
     top: auto;
-    bottom: 15%;
+    bottom: 23%;
     left: 5%;
   }
   .paw .hero .right {
     left: auto;
     right: 5%;
-    bottom: 17%;
+    bottom: 22%;
   }
   .paw .hero .extra {
     display: none;
@@ -593,37 +602,55 @@ html[lang="pt-BR"] .pair > span[lang="en"] {
     bottom: 4%;
   }
   .paw .hero h1 {
-    font-size: clamp(27px, 8.6vw, 42px);
+    font-size: clamp(22px, 7.35vw, 44px);
   }
   .paw .hero .links {
     flex-direction: column;
     gap: 20px;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .paw .doodle {
-    animation: float-mark 5.8s ease-in-out infinite alternate;
+
+.paw .links a:not(.language a, .cta),
+.paw .cta,
+.paw .hero .links .cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  gap: 7px;
+}
+.paw .links a:not(.cta, .language a) {
+  background: #fff9;
+  box-shadow: inset 0 0 0 1px #12584c30;
+}
+.paw .links a:not(.cta, .language a):hover {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.paw .cta:hover {
+  filter: brightness(1.12);
+}
+.paw a:focus-visible {
+  outline: 3px solid #ad472a;
+  outline-offset: 4px;
+}
+.paw .hero .links,
+.paw .creator .links {
+  gap: 16px;
+}
+@media (max-width: 650px) {
+  .paw nav .links .cta {
+    display: none;
   }
-  .paw .doodle:nth-of-type(even) {
-    animation-duration: 4.6s;
-    animation-delay: -3s;
-  }
-  .paw .extra:nth-of-type(3n) {
-    animation-duration: 6.6s;
-    animation-delay: -5s;
-  }
-  @keyframes float-mark {
-    0% {
-      translate: -4px 5px;
-      scale: 0.95;
-    }
-    50% {
-      translate: 5px -6px;
-      scale: 1.06;
-    }
-    100% {
-      translate: -3px -10px;
-      scale: 1;
-    }
+}
+@media (max-width: 410px) {
+  .paw .creator .links {
+    gap: 12px;
   }
 }
