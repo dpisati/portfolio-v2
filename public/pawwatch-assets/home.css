@@ -232,8 +232,33 @@ body.paw {
 .paw .creator {
   margin: 28px auto 48px;
   background: none;
-  max-width: 850px;
-  gap: 48px;
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: 39fr 61fr;
+  gap: clamp(26px, 4vw, 56px);
+  padding: 4% 2%;
+}
+.paw .creator img {
+  display: block;
+  width: 100%;
+  max-height: none;
+  height: auto;
+  margin: 0 auto;
+}
+.paw .creator > div {
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  .paw .creator {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .paw .creator .links {
+    justify-content: center;
+  }
+  .paw .creator img {
+    width: min(80%, 310px);
+  }
 }
 .paw .notes {
   border-top: 1px solid var(--line);
@@ -303,9 +328,7 @@ body.paw {
   .paw #guide {
     padding: 34px 20px;
   }
-  .paw .creator img {
-    width: 170px;
-  }
+
   .paw nav .cta {
     display: none;
   }
