@@ -10,17 +10,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 38px;
-  padding-inline: 10px;
-  border-radius: 10px;
+  gap: 5px;
+  min-height: 32px;
+  padding-inline: 8px;
+  border-radius: 8px;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 750;
 }
 .language svg {
-  width: 21px;
-  border-radius: 3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
   box-shadow: 0 0 0 1px #0001;
 }
 .language a:hover {
@@ -367,11 +368,24 @@ body.paw {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 44px 20px;
 }
+.explanation {
+  font:
+    400 15px/1.45 system-ui,
+    sans-serif;
+  color: var(--muted);
+  max-width: 32ch;
+  text-wrap: pretty;
+  margin-bottom: 12px;
+}
 .shot {
+  font: inherit;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  min-width: 0;
   border: 0;
   display: grid;
   justify-items: center;
-  gap: 20px;
+  gap: 10px;
   background: transparent;
   color: var(--ink);
   padding: 0;
@@ -422,8 +436,15 @@ body.paw {
   .caption {
     font-size: 13px;
   }
-  .shot {
-    gap: 13px;
+  .shots {
+    grid-template-columns: 1fr;
+    row-gap: 36px;
+  }
+  .caption {
+    font-size: 18px;
+  }
+  .shot .phone {
+    max-width: 224px;
   }
   .shot .phone {
     border-width: 3px;
@@ -443,5 +464,166 @@ body.paw {
   .shot:hover .phone,
   .shot:focus-visible .phone {
     transform: translateY(-7px) rotate(-1.5deg);
+  }
+}
+
+.pair {
+  display: inline-grid;
+  min-width: 0;
+  vertical-align: middle;
+  align-items: center;
+}
+.pair > span {
+  grid-area: 1/1;
+  min-width: 0;
+}
+html[lang="en"] .pair > span[lang="pt-BR"],
+html[lang="pt-BR"] .pair > span[lang="en"] {
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+}
+.paw .cta,
+.paw .hero .links a {
+  justify-content: center;
+  align-items: center;
+  line-height: 1.3;
+  text-align: center;
+  gap: 9px;
+}
+.paw nav {
+  padding-block: 14px;
+}
+.paw .hero {
+  padding-top: clamp(25px, 4svh, 46px);
+  gap: 0;
+  align-items: center;
+}
+.paw .hero h1 {
+  font-size: clamp(38px, min(5.3vw, 8svh), 78px);
+}
+.paw .hero h1 em {
+  display: block;
+}
+.paw .hero p {
+  margin: 16px auto 20px;
+  font-size: clamp(16px, 1.36vw, 19px);
+  text-wrap: balance;
+}
+.paw .hero .dogs {
+  width: min(70%, 49svh, 458px);
+  margin: 22px auto 10px;
+}
+.paw .doodle {
+  width: 8%;
+  bottom: 14%;
+  left: 17%;
+  z-index: -1;
+}
+.paw .doodle.right {
+  right: 19%;
+  bottom: 23%;
+}
+.paw .extra {
+  width: 5%;
+  color: #206557;
+}
+.paw .pawprint {
+  left: 8%;
+  top: 24%;
+  transform: rotate(-23deg);
+}
+.paw .ball {
+  left: 82%;
+  bottom: 6%;
+  width: 4.4%;
+}
+.paw .bone {
+  left: 87%;
+  top: 14%;
+  transform: rotate(-73deg);
+}
+.paw .spark {
+  left: 28%;
+  bottom: 32%;
+  width: 4%;
+  color: #b44f2c;
+}
+@media (min-width: 651px) and (max-width: 1020px) {
+  .paw .hero p {
+    max-width: 75%;
+  }
+  .paw .spark {
+    left: 17%;
+    bottom: 36%;
+  }
+  .paw .doodle.right {
+    right: 9%;
+  }
+  .paw .doodle:not(.extra):not(.right) {
+    left: 9%;
+  }
+  .paw .pawprint {
+    left: 4%;
+  }
+}
+@media (max-width: 650px) {
+  .paw .hero .doodle {
+    display: block;
+    width: 9%;
+    top: auto;
+    bottom: 15%;
+    left: 5%;
+  }
+  .paw .hero .right {
+    left: auto;
+    right: 5%;
+    bottom: 17%;
+  }
+  .paw .hero .extra {
+    display: none;
+  }
+  .paw .hero .ball {
+    display: block;
+    left: 83%;
+    bottom: 4%;
+  }
+  .paw .hero .pawprint {
+    display: block;
+    bottom: 4%;
+  }
+  .paw .hero h1 {
+    font-size: clamp(27px, 8.6vw, 42px);
+  }
+  .paw .hero .links {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paw .doodle {
+    animation: float-mark 5.8s ease-in-out infinite alternate;
+  }
+  .paw .doodle:nth-of-type(even) {
+    animation-duration: 4.6s;
+    animation-delay: -3s;
+  }
+  .paw .extra:nth-of-type(3n) {
+    animation-duration: 6.6s;
+    animation-delay: -5s;
+  }
+  @keyframes float-mark {
+    0% {
+      translate: -4px 5px;
+      scale: 0.95;
+    }
+    50% {
+      translate: 5px -6px;
+      scale: 1.06;
+    }
+    100% {
+      translate: -3px -10px;
+      scale: 1;
+    }
   }
 }

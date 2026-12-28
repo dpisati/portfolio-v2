@@ -13,6 +13,7 @@
 }
 .creator img {
   transform: scaleX(-1);
+  object-fit: contain;
 }
 .cards article {
   padding: 25px;
@@ -113,7 +114,7 @@ button:focus-visible {
   display: block;
   background: #fff;
   border-radius: 16%/8%;
-  aspect-ratio: 390/895;
+  height: auto;
   overflow: hidden;
   border: 5px solid #12161a;
   box-shadow:
@@ -135,11 +136,15 @@ button:focus-visible {
   background: #0c1526;
 }
 .phone img {
-  margin: 12% 0 0;
-  height: 94%;
-  object-fit: cover;
+  margin: 14% 0 12%;
+  height: auto;
+  object-fit: contain;
   box-shadow: none;
   border-radius: 0;
+}
+.stage .mobile > svg {
+  right: -8px;
+  bottom: -8px;
 }
 .stage button > svg {
   position: absolute;
@@ -309,5 +314,25 @@ dialog:has(.phone) {
       opacity: 1;
       transform: translateY(0);
     }
+  }
+}
+
+.install.split {
+  display: grid;
+  grid-template-columns: 44fr 56fr;
+  gap: 32px 5%;
+  align-items: start;
+  padding: clamp(40px, 6vw, 84px) 0;
+  border-top: 1px solid var(--line);
+}
+.install p {
+  margin-top: 12px;
+}
+.install p + h3 {
+  margin-top: 24px;
+}
+@media (max-width: 850px) {
+  .install.split {
+    grid-template-columns: 1fr;
   }
 }

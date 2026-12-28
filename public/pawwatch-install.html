@@ -358,6 +358,64 @@
     <script src="/pawwatch-assets/locale.js" defer></script>
 
     <link rel="stylesheet" href="/pawwatch-assets/home.css" />
+    <style>
+      main details {
+        margin: 16px 0;
+        border: 1px solid var(--line);
+        padding: 14px 18px;
+        border-radius: 18px;
+        background: #fff;
+      }
+      main summary {
+        font-weight: 700;
+        color: var(--accent);
+      }
+      main ol {
+        margin: 18px 0 0;
+      }
+      main li {
+        margin-bottom: 12px;
+      }
+      .command {
+        margin: 20px 0;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        background: white;
+      }
+      .paw .command pre {
+        border: 0;
+        border-radius: 0;
+        margin: 0;
+        padding: 14px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .command .tools {
+        padding: 8px 12px;
+        background: #e6eee5;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        font-size: 14px;
+      }
+      .command button {
+        font: inherit;
+        min-width: 104px;
+        min-height: 38px;
+        background: var(--accent);
+        color: white;
+        border: 0;
+        border-radius: 22px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .command button:hover {
+        background: #183e38;
+      }
+    </style>
+    <script src="/pawwatch-assets/copy.js" defer></script>
   </head>
   <body class="paw">
     <nav>
@@ -370,7 +428,11 @@
           lang="pt-BR"
           hreflang="pt-BR"
           aria-label="Português do Brasil"
-          ><svg viewBox="0 0 28 20" aria-hidden="true">
+          ><svg
+            viewBox="0 0 28 20"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
             <rect width="28" height="20" fill="#009739" />
             <path d="M2 10 14 2 26 10 14 18Z" fill="#ffdf00" />
             <circle cx="14" cy="10" r="5" fill="#002776" />
@@ -378,7 +440,11 @@
           >PT</a
         >
         <a href="?lang=en" lang="en-US" hreflang="en" aria-label="English (US)"
-          ><svg viewBox="0 0 28 20" aria-hidden="true">
+          ><svg
+            viewBox="0 0 28 20"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
             <rect width="28" height="20" fill="white" />
             <path
               d="M0 0.77H28M0 3.85H28M0 6.92H28M0 10H28M0 13.08H28M0 16.15H28M0 19.23H28"
@@ -397,56 +463,208 @@
     </nav>
     <main>
       <header>
-        <small>Docker · Linux AMD64 / ARM64</small>
+        <span lang="en">Setup guide</span
+        ><span lang="pt-BR">Guia de instalação</span>
         <h1>
-          <span lang="en">Host your own PawWatch</span
-          ><span lang="pt-BR">Hospede seu PawWatch</span>
+          <span lang="en">Set up PawWatch at home</span
+          ><span lang="pt-BR">Instale o PawWatch em casa</span>
         </h1>
         <p>
           <span lang="en"
-            >Run one container on a computer that stays on. Use a phone as the
-            camera and open the same address on a second device to watch.</span
+            >You’ll need a computer that stays on, a phone for the camera and
+            another device to watch. Work through the first three steps on your
+            computer. You can copy each command without writing any code.</span
           ><span lang="pt-BR"
-            >Rode um contêiner em um computador que fique ligado. Use um celular
-            como câmera e abra o mesmo endereço em outro aparelho para
-            assistir.</span
+            >Separe um computador que possa ficar ligado, um celular para a
+            câmera e outro aparelho para assistir. Faça as três primeiras etapas
+            no computador. Você pode copiar os comandos sem precisar
+            programar.</span
           >
         </p>
       </header>
       <section>
         <small>01</small>
         <h2>
-          <span lang="en">Install Docker</span
-          ><span lang="pt-BR">Instale o Docker</span>
+          <span lang="en">Prepare your computer</span
+          ><span lang="pt-BR">Prepare o computador</span>
         </h2>
         <p>
           <span lang="en"
-            >Install and start Docker Desktop on Windows or Mac, or Docker
-            Engine on Linux. Use Linux containers.</span
+            >Docker is a program that runs PawWatch with everything it needs.
+            Choose your computer below. You only need to do this once.</span
           ><span lang="pt-BR"
-            >Instale e inicie o Docker Desktop no Windows ou Mac, ou o Docker
-            Engine no Linux. Use contêineres Linux.</span
+            >O Docker é um programa que abre o PawWatch com tudo de que ele
+            precisa. Escolha seu sistema abaixo. Você só precisa fazer isso uma
+            vez.</span
           >
         </p>
+        <details>
+          <summary>Windows</summary>
+          <ol>
+            <li>
+              <span lang="en"
+                ><a
+                  href="https://docs.docker.com/desktop/setup/install/windows-install/"
+                  >Download Docker Desktop for Windows</a
+                >. Choose x86_64 for Intel or AMD, or Arm for an ARM computer.
+                Check Settings → System → About → System type if unsure.</span
+              ><span lang="pt-BR"
+                ><a
+                  href="https://docs.docker.com/desktop/setup/install/windows-install/"
+                  >Baixe o Docker Desktop para Windows</a
+                >. Escolha x86_64 para Intel ou AMD, ou Arm para um computador
+                ARM. Na dúvida, veja Configurações → Sistema → Sobre → Tipo de
+                sistema.</span
+              >
+            </li>
+            <li>
+              <span lang="en"
+                >Open the installer in Downloads. Keep the WSL 2 option selected
+                if offered. Follow the prompts and restart if asked.</span
+              ><span lang="pt-BR"
+                >Abra o instalador em Downloads. Se aparecer a opção WSL 2,
+                deixe marcada. Avance e reinicie se o Windows pedir.</span
+              >
+            </li>
+            <li>
+              <span lang="en"
+                >Open Docker Desktop from Start, review the terms and wait until
+                the engine is running. Leave it open.</span
+              ><span lang="pt-BR"
+                >Abra o Docker Desktop no menu Iniciar, leia os termos e aguarde
+                até aparecer “Engine running”. Deixe o programa aberto.</span
+              >
+            </li>
+            <li>
+              <span lang="en"
+                >In Microsoft Store, install <strong>PowerShell</strong> by
+                Microsoft. Open PowerShell 7 from Start. Use that window for the
+                commands below.</span
+              ><span lang="pt-BR"
+                >Na Microsoft Store, instale o <strong>PowerShell</strong> da
+                Microsoft. Abra o PowerShell 7 pelo menu Iniciar. É nessa janela
+                que você vai colar os comandos.</span
+              >
+            </li>
+          </ol>
+        </details>
+        <details>
+          <summary>Mac</summary>
+          <ol>
+            <li>
+              <span lang="en"
+                >Choose Apple menu → About This Mac. For an Apple M-series chip,
+                choose Apple silicon. For an Intel processor, choose
+                Intel.</span
+              ><span lang="pt-BR"
+                >No menu Apple, abra Sobre Este Mac. Se o chip for da série M,
+                escolha Apple silicon. Para um processador Intel, escolha
+                Intel.</span
+              >
+            </li>
+            <li>
+              <span lang="en"
+                ><a
+                  href="https://docs.docker.com/desktop/setup/install/mac-install/"
+                  >Download Docker Desktop for Mac</a
+                >. Open Docker.dmg and drag Docker into Applications.</span
+              ><span lang="pt-BR"
+                ><a
+                  href="https://docs.docker.com/desktop/setup/install/mac-install/"
+                  >Baixe o Docker Desktop para Mac</a
+                >. Abra Docker.dmg e arraste o Docker para Aplicativos.</span
+              >
+            </li>
+            <li>
+              <span lang="en"
+                >Open Docker from Applications, review the terms and choose the
+                recommended settings. Leave Docker open once the engine is
+                running.</span
+              ><span lang="pt-BR"
+                >Abra o Docker em Aplicativos, leia os termos e escolha as
+                opções recomendadas. Quando aparecer “Engine running”, deixe o
+                Docker aberto.</span
+              >
+            </li>
+            <li>
+              <span lang="en"
+                >Press ⌘ + Space, type Terminal and press Return. Paste the
+                commands in this window.</span
+              ><span lang="pt-BR"
+                >Pressione ⌘ + Espaço, digite Terminal e aperte Return. Cole os
+                comandos nessa janela.</span
+              >
+            </li>
+          </ol>
+        </details>
+        <details>
+          <summary>Linux</summary>
+          <ol>
+            <li>
+              <span lang="en"
+                >Open the
+                <a href="https://docs.docker.com/desktop/setup/install/linux/"
+                  >Docker guide for Linux</a
+                >. Select your distribution and follow the package instructions
+                for that version.</span
+              ><span lang="pt-BR"
+                >Abra o
+                <a href="https://docs.docker.com/desktop/setup/install/linux/"
+                  >guia do Docker para Linux</a
+                >. Selecione sua distribuição e siga as instruções do pacote
+                para sua versão.</span
+              >
+            </li>
+            <li>
+              <span lang="en"
+                >Start Docker Desktop from Applications, review the terms and
+                wait for it to start. Open Terminal and use Bash.</span
+              ><span lang="pt-BR"
+                >Abra o Docker Desktop no menu de aplicativos, leia os termos e
+                aguarde a inicialização. Abra o Terminal e use o Bash.</span
+              >
+            </li>
+          </ol>
+        </details>
         <p>
-          <a href="https://docs.docker.com/get-started/get-docker/">Docker ↗</a>
+          <span lang="en"
+            >Click <strong>Copy</strong>. Paste into the window you just opened
+            with Ctrl + V on Windows, ⌘ + V on Mac or Ctrl + Shift + V on Linux.
+            Press Enter.</span
+          ><span lang="pt-BR"
+            >Clique em <strong>Copiar</strong>. Cole na janela que acabou de
+            abrir com Ctrl + V no Windows, ⌘ + V no Mac ou Ctrl + Shift + V no
+            Linux. Aperte Enter.</span
+          >
+        </p>
+        <pre><code>docker version</code></pre>
+        <p>
+          <span lang="en"
+            >Look for both <strong>Client</strong> and <strong>Server</strong>.
+            If either is missing, make sure Docker Desktop is running, reopen
+            your terminal and try again.</span
+          ><span lang="pt-BR"
+            >Procure as palavras <strong>Client</strong> e
+            <strong>Server</strong>. Se faltar alguma, confira se o Docker
+            Desktop está aberto, reabra o terminal e tente de novo.</span
+          >
         </p>
       </section>
       <section>
         <small>02</small>
         <h2>
-          <span lang="en">Get the image</span
-          ><span lang="pt-BR">Baixe a imagem</span>
+          <span lang="en">Download PawWatch</span
+          ><span lang="pt-BR">Baixe o PawWatch</span>
         </h2>
         <p>
           <span lang="en"
-            >In a terminal, pull the public image from GitHub Container
-            Registry. Docker selects the matching version automatically. No
-            GitHub account is needed.</span
+            >Copy this line into the same window and press Enter. Docker
+            downloads the right version. Wait for “Downloaded newer image” or
+            “Image is up to date”. You can then go straight to step 3.</span
           ><span lang="pt-BR"
-            >No terminal, baixe a imagem pública do GitHub Container Registry. O
-            Docker escolhe a versão compatível automaticamente. Não precisa de
-            conta no GitHub.</span
+            >Copie esta linha, cole na mesma janela e aperte Enter. O Docker
+            baixa a versão certa. Quando aparecer “Downloaded newer image” ou
+            “Image is up to date”, pule direto para a etapa 3.</span
           >
         </p>
         <pre><code>docker pull ghcr.io/dpisati/pawwatch:latest</code></pre>
@@ -512,8 +730,9 @@
             envia os dois ao PawWatch no primeiro acesso.</span
           >
         </p>
-        <h3 style="margin-top: 24px">macOS / Linux · Bash / Zsh</h3>
-        <pre><code>(
+        <details>
+          <summary>Mac / Linux · Terminal</summary>
+          <pre><code>(
   printf &#x27;Admin email: &#x27;
   IFS= read -r ADMIN_EMAIL
   printf &#x27;Admin password: &#x27;
@@ -526,6 +745,7 @@
     echo &#x27;Check email and use a password of 12+ characters.&#x27;
   fi
 )</code></pre>
+        </details>
         <details>
           <summary style="cursor: pointer">Windows · PowerShell 7.1+</summary>
           <pre><code>$env:ADMIN_EMAIL = Read-Host &quot;Admin email&quot;
@@ -554,43 +774,107 @@ try {
       <section>
         <small>04</small>
         <h2>
-          <span lang="en">Connect your phones</span
-          ><span lang="pt-BR">Conecte os celulares</span>
+          <span lang="en">Check your sign-in</span
+          ><span lang="pt-BR">Confira seu acesso</span>
         </h2>
         <p>
           <span lang="en"
-            >On the server computer, open http://localhost:3000 and sign in. The
-            command above only exposes the app locally. For phones, use an HTTPS
-            reverse proxy on that computer with WebSocket support.</span
+            >A long string of letters and numbers means PawWatch has started. On
+            the same computer, open
+            <a href="http://localhost:3000">PawWatch</a> and sign in with the
+            email and password you just entered. If the name is already in use,
+            open Containers in Docker Desktop and start the existing pawwatch
+            entry.</span
           ><span lang="pt-BR"
-            >No computador do servidor, abra http://localhost:3000 e entre. O
-            comando acima só permite acesso local. Para celulares, use no mesmo
-            computador um proxy reverso HTTPS com suporte a WebSocket.</span
+            >Uma sequência longa de letras e números indica que o PawWatch foi
+            iniciado. No mesmo computador, abra o
+            <a href="http://localhost:3000">PawWatch</a> e entre com o e-mail e
+            a senha que você acabou de criar. Se aparecer “name is already in
+            use”, abra Containers no Docker Desktop e inicie o pawwatch
+            existente.</span
           >
         </p>
-        <p>
-          <span lang="en"
-            >One option is Tailscale Serve. Install Tailscale on the server and
-            both phones, sign in to the same private network, then run this on
-            the server.</span
-          ><span lang="pt-BR"
-            >Uma opção é o Tailscale Serve. Instale o Tailscale no servidor e
-            nos dois celulares, entre na mesma rede privada e rode no
-            servidor.</span
-          >
-        </p>
+      </section>
+      <section>
+        <small>05</small>
+        <h2>
+          <span lang="en">Connect your phones</span
+          ><span lang="pt-BR">Conecte os celulares</span>
+        </h2>
+        <ol>
+          <li>
+            <span lang="en"
+              >The previous address works only on your computer. One way to
+              connect your phones privately is to
+              <a href="https://tailscale.com/download">install Tailscale</a> on
+              all three devices.</span
+            ><span lang="pt-BR"
+              >O endereço anterior só funciona no computador. Uma forma de
+              conectar os celulares em uma rede privada é
+              <a href="https://tailscale.com/download">instalar o Tailscale</a>
+              nos três aparelhos.</span
+            >
+          </li>
+          <li>
+            <span lang="en"
+              >Sign in to Tailscale on each device using the same account. Allow
+              the VPN connection and keep Tailscale connected. This is separate
+              from your PawWatch login.</span
+            ><span lang="pt-BR"
+              >Entre no Tailscale com a mesma conta nos três aparelhos. Permita
+              a conexão VPN e mantenha o Tailscale conectado. Essa conta é
+              separada do seu acesso ao PawWatch.</span
+            >
+          </li>
+          <li>
+            <span lang="en"
+              >On the computer, paste the command below and press Enter. If
+              prompted, open the link to enable Serve and try again.</span
+            ><span lang="pt-BR"
+              >No computador, cole o comando abaixo e aperte Enter. Se aparecer
+              um link pedindo para ativar o Serve, abra o link, ative e repita o
+              comando.</span
+            >
+          </li>
+        </ol>
         <pre><code>tailscale serve --bg http://127.0.0.1:3000</code></pre>
-        <p>
-          <span lang="en"
-            >Open the HTTPS address it prints on both phones. Sign in, choose
-            Set up camera on one, then Watch on the other. Enter the same room
-            and code.</span
-          ><span lang="pt-BR"
-            >Abra o endereço HTTPS exibido nos dois celulares. Entre, escolha
-            Set up camera em um e Watch no outro. Use a mesma sala e o mesmo
-            código.</span
-          >
-        </p>
+        <ol>
+          <li>
+            <span lang="en"
+              >Copy the address that starts with <strong>https://</strong> to
+              both phones. Open it in the browser and sign in to PawWatch on
+              each phone.</span
+            ><span lang="pt-BR"
+              >Copie o endereço que começa com <strong>https://</strong> para os
+              dois celulares. Abra no navegador e entre no PawWatch em cada
+              um.</span
+            >
+          </li>
+          <li>
+            <span lang="en"
+              >On the phone staying home, choose <strong>Set up camera</strong>.
+              Enter a room name and code, allow camera and microphone access,
+              then start the camera. Keep the page open and phone plugged
+              in.</span
+            ><span lang="pt-BR"
+              >No celular que fica em casa, escolha
+              <strong>Set up camera</strong>. Defina nome e código da sala,
+              permita o acesso à câmera e ao microfone e inicie a câmera. Deixe
+              a página aberta e o celular na tomada.</span
+            >
+          </li>
+          <li>
+            <span lang="en"
+              >On the other phone choose <strong>Watch</strong>. Enter the same
+              room name and code. Check the live picture before leaving home.
+              Keep the computer awake.</span
+            ><span lang="pt-BR"
+              >No outro celular, escolha <strong>Watch</strong>. Use o mesmo
+              nome e código da sala. Confira a imagem ao vivo antes de sair e
+              mantenha o computador ligado, sem entrar em repouso.</span
+            >
+          </li>
+        </ol>
         <div class="links">
           <a href="https://tailscale.com/kb/1312/serve">Tailscale Serve ↗</a
           ><a href="https://github.com/dpisati/PawWatch#readme">GitHub ↗</a>

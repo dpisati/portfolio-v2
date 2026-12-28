@@ -341,7 +341,11 @@
             lang="pt-BR"
             hreflang="pt-BR"
             aria-label="Português do Brasil"
-            ><svg viewBox="0 0 28 20" aria-hidden="true">
+            ><svg
+              viewBox="0 0 28 20"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+            >
               <rect width="28" height="20" fill="#009739" />
               <path d="M2 10 14 2 26 10 14 18Z" fill="#ffdf00" />
               <circle cx="14" cy="10" r="5" fill="#002776" />
@@ -357,7 +361,11 @@
             lang="en-US"
             hreflang="en"
             aria-label="English (US)"
-            ><svg viewBox="0 0 28 20" aria-hidden="true">
+            ><svg
+              viewBox="0 0 28 20"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+            >
               <rect width="28" height="20" fill="white" />
               <path
                 d="M0 0.77H28M0 3.85H28M0 6.92H28M0 10H28M0 13.08H28M0 16.15H28M0 19.23H28"
@@ -374,33 +382,47 @@
           >
         </div>
         <a href="/pawwatch/install" class="cta"
-          ><span lang="en">Host PawWatch</span
-          ><span lang="pt-BR">Hospede o PawWatch</span> ↗</a
+          ><span class="pair"
+            ><span lang="en">Set up PawWatch</span
+            ><span lang="pt-BR">Instalar PawWatch</span></span
+          >
+          ↗</a
         >
       </div>
     </nav>
     <main>
       <header class="hero">
         <h1>
-          <span lang="en">A little closer <em>to home.</em></span
-          ><span lang="pt-BR">Um pouco mais perto <em>de casa.</em></span>
+          <span class="pair"
+            ><span lang="en">A little closer <em>to home.</em></span
+            ><span lang="pt-BR">Mais perto <em>de casa.</em></span></span
+          >
         </h1>
         <p>
-          <span lang="en"
-            >Turn a spare phone into a pet camera. Watch live, talk to your dog
-            and catch up on the barks you missed.</span
-          ><span lang="pt-BR"
-            >Transforme um celular antigo em câmera para ver seu pet, conversar
-            com ele e saber se latiu enquanto você esteve fora.</span
+          <span class="pair"
+            ><span lang="en"
+              >Turn a spare phone into a pet camera. Watch live, talk to your
+              dog and catch up on the barks you missed.</span
+            ><span lang="pt-BR"
+              >Transforme um celular antigo em câmera para ver seu pet,
+              conversar com ele e saber se latiu enquanto você esteve
+              fora.</span
+            ></span
           >
         </p>
         <div class="links">
           <a class="cta" href="/pawwatch/install"
-            ><span lang="en">Host PawWatch</span
-            ><span lang="pt-BR">Hospede o PawWatch</span> ↗</a
+            ><span class="pair"
+              ><span lang="en">Set up PawWatch</span
+              ><span lang="pt-BR">Instalar PawWatch</span></span
+            >
+            ↗</a
           ><a href="#features"
-            ><span lang="en">See what it does</span
-            ><span lang="pt-BR">Conheça os recursos</span> ↓</a
+            ><span class="pair"
+              ><span lang="en">See what it does</span
+              ><span lang="pt-BR">Conheça os recursos</span></span
+            >
+            ↓</a
           >
         </div>
         <svg
@@ -427,6 +449,59 @@
           <path
             d="M22 52Q55 68 22 84 M42 34Q91 67 42 99 M62 17Q128 63 62 113"
           /></svg
+        ><svg
+          class="doodle extra pawprint"
+          viewBox="0 0 48 48"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M13 35Q24 11 35 35Q40 46 26 42Q7 48 13 35Z" />
+          <ellipse cx="8" cy="21" rx="3.5" ry="5" />
+          <ellipse cx="18" cy="11" rx="3.5" ry="5" />
+          <ellipse cx="30" cy="11" rx="3.5" ry="5" />
+          <ellipse cx="40" cy="21" rx="3.5" ry="5" /></svg
+        ><svg
+          class="doodle extra ball"
+          viewBox="0 0 48 48"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="24" cy="24" r="19" />
+          <path d="M10 11Q32 18 22 43M26 5Q16 30 39 36" /></svg
+        ><svg
+          class="doodle extra bone"
+          viewBox="0 0 48 48"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M17 13Q19 2 10 4Q4 5 6 11Q-1 19 12 20L29 36Q27 47 36 44Q42 43 41 37Q51 28 36 28Z"
+          /></svg
+        ><svg
+          class="doodle extra spark"
+          viewBox="0 0 48 48"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M18 5Q18 24 4 24Q18 24 18 43Q18 24 33 24Q18 24 18 5ZM38 5V15M33 10H43"
+          /></svg
         ><img
           class="dogs"
           src="/pawwatch-assets/scotties.webp"
@@ -450,57 +525,68 @@
         </figure>
         <div>
           <small
-            ><span lang="en">Why PawWatch?</span
-            ><span lang="pt-BR">Por que o PawWatch?</span></small
+            ><span class="pair"
+              ><span lang="en">Why PawWatch?</span
+              ><span lang="pt-BR">Por que o PawWatch?</span></span
+            ></small
           >
           <h2>
-            <span lang="en">Built for two Scottish Terriers</span
-            ><span lang="pt-BR">Feito para dois terriers escoceses</span>
+            <span class="pair"
+              ><span lang="en">Close to your pet, even from afar</span
+              ><span lang="pt-BR"
+                >Mais perto do seu pet, mesmo de longe</span
+              ></span
+            >
           </h2>
           <p style="max-width: 68ch">
-            <span lang="en"
-              >I had a phone sitting in a drawer and two dogs at home. I wanted
-              to see how they were doing and catch up on what I missed between
-              check-ins.</span
-            ><span lang="pt-BR"
-              >Eu tinha um celular na gaveta e dois cães em casa. Queria saber
-              como estavam e entender o que acontecia entre uma olhada e
-              outra.</span
+            <span class="pair"
+              ><span lang="en"
+                >I had a phone sitting in a drawer and two dogs at home. I
+                wanted to see how they were doing and catch up on what I missed
+                between check-ins.</span
+              ><span lang="pt-BR"
+                >Eu tinha um celular na gaveta e dois cães em casa. Queria saber
+                como estavam e entender o que acontecia entre uma olhada e
+                outra.</span
+              ></span
             >
           </p>
           <p>
-            <span lang="en"
-              >PawWatch is free to use on your own server. You decide who can
-              sign in and who can watch.</span
-            ><span lang="pt-BR"
-              >O PawWatch é gratuito para usar no seu próprio servidor. Você
-              escolhe quem pode entrar e assistir.</span
+            <span class="pair"
+              ><span lang="en"
+                >PawWatch is free to use on your own server. You decide who can
+                sign in and who can watch.</span
+              ><span lang="pt-BR"
+                >O PawWatch é gratuito para usar no seu próprio servidor. Você
+                escolhe quem pode entrar e assistir.</span
+              ></span
             >
           </p>
         </div>
       </section>
       <section class="album">
         <h2>
-          <span lang="en">In your pocket</span
-          ><span lang="pt-BR">No seu bolso</span>
+          <span class="pair"
+            ><span lang="en">In your pocket</span
+            ><span lang="pt-BR">No seu bolso</span></span
+          >
         </h2>
         <p>
-          <span lang="en"
-            >Tap a screen to enlarge it. Video and activity are examples.</span
-          ><span lang="pt-BR"
-            >Toque na tela para ampliar. Vídeos e eventos são exemplos.</span
+          <span class="pair"
+            ><span lang="en"
+              >Tap a screen to enlarge it. Video and activity are
+              examples.</span
+            ><span lang="pt-BR"
+              >Toque na tela para ampliar. Vídeos e eventos são exemplos.</span
+            ></span
           >
         </p>
         <div class="shots">
           <button type="button" class="shot">
-            <span class="phone"
-              ><img
-                loading="lazy"
-                src="/pawwatch-assets/welmob.webp"
-                alt="" /></span
-            ><span class="caption"
-              ><span lang="en">Sign in at home</span
-              ><span lang="pt-BR">Entre na sua conta</span
+            <span class="caption"
+              ><span class="pair"
+                ><span lang="en">Sign in at home</span
+                ><span lang="pt-BR">Entre na sua conta</span></span
               ><svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -517,17 +603,65 @@
                 <path d="M15 3h6v6"></path>
                 <path d="m21 3-7 7"></path>
                 <path d="m3 21 7-7"></path>
-                <path d="M9 21H3v-6"></path></svg
-            ></span></button
+                <path d="M9 21H3v-6"></path></svg></span
+            ><span class="explanation"
+              ><span class="pair"
+                ><span lang="en"
+                  >Use your account on your own server to decide who can look
+                  in.</span
+                ><span lang="pt-BR"
+                  >Entre no seu servidor com sua conta e escolha quem pode
+                  acompanhar seu pet.</span
+                ></span
+              ></span
+            >
+            <span class="phone"
+              ><img loading="lazy" src="/pawwatch-assets/welmob.webp" alt=""
+            /></span></button
           ><button type="button" class="shot">
+            <span class="caption"
+              ><span class="pair"
+                ><span lang="en">Set up the camera</span
+                ><span lang="pt-BR">Configure a câmera</span></span
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-maximize2 lucide-maximize-2"
+                aria-hidden="true"
+              >
+                <path d="M15 3h6v6"></path>
+                <path d="m21 3-7 7"></path>
+                <path d="m3 21 7-7"></path>
+                <path d="M9 21H3v-6"></path></svg></span
+            ><span class="explanation"
+              ><span class="pair"
+                ><span lang="en"
+                  >Point a spare phone at a favorite spot and check the framing
+                  before you leave.</span
+                ><span lang="pt-BR"
+                  >Aponte um celular que você tem em casa para o cantinho do seu
+                  pet e confira o enquadramento.</span
+                ></span
+              ></span
+            >
             <span class="phone"
               ><img
                 loading="lazy"
                 src="/pawwatch-assets/camera-host.webp"
-                alt="" /></span
-            ><span class="caption"
-              ><span lang="en">Set up the camera</span
-              ><span lang="pt-BR">Configure a câmera</span
+                alt=""
+            /></span></button
+          ><button type="button" class="shot">
+            <span class="caption"
+              ><span class="pair"
+                ><span lang="en">Revisit a room</span
+                ><span lang="pt-BR">Volte à sala salva</span></span
               ><svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -544,17 +678,29 @@
                 <path d="M15 3h6v6"></path>
                 <path d="m21 3-7 7"></path>
                 <path d="m3 21 7-7"></path>
-                <path d="M9 21H3v-6"></path></svg
-            ></span></button
-          ><button type="button" class="shot">
+                <path d="M9 21H3v-6"></path></svg></span
+            ><span class="explanation"
+              ><span class="pair"
+                ><span lang="en"
+                  >Open a saved room to see the live feed without retyping the
+                  code.</span
+                ><span lang="pt-BR"
+                  >Abra a sala salva para ver a transmissão sem digitar o código
+                  de novo.</span
+                ></span
+              ></span
+            >
             <span class="phone"
               ><img
                 loading="lazy"
                 src="/pawwatch-assets/saved-room.webp"
-                alt="" /></span
-            ><span class="caption"
-              ><span lang="en">Revisit a room</span
-              ><span lang="pt-BR">Volte à sala salva</span
+                alt=""
+            /></span></button
+          ><button type="button" class="shot">
+            <span class="caption"
+              ><span class="pair"
+                ><span lang="en">Talk to your dog</span
+                ><span lang="pt-BR">Converse com seu cão</span></span
               ><svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -571,17 +717,26 @@
                 <path d="M15 3h6v6"></path>
                 <path d="m21 3-7 7"></path>
                 <path d="m3 21 7-7"></path>
-                <path d="M9 21H3v-6"></path></svg
-            ></span></button
-          ><button type="button" class="shot">
+                <path d="M9 21H3v-6"></path></svg></span
+            ><span class="explanation"
+              ><span class="pair"
+                ><span lang="en"
+                  >Use the microphone to let your dog hear a familiar voice from
+                  the phone at home.</span
+                ><span lang="pt-BR"
+                  >Use o microfone para seu cão ouvir uma voz conhecida pelo
+                  celular de casa.</span
+                ></span
+              ></span
+            >
             <span class="phone"
-              ><img
-                loading="lazy"
-                src="/pawwatch-assets/talk-back.webp"
-                alt="" /></span
-            ><span class="caption"
-              ><span lang="en">Talk to your dog</span
-              ><span lang="pt-BR">Converse com seu cão</span
+              ><img loading="lazy" src="/pawwatch-assets/talk-back.webp" alt=""
+            /></span></button
+          ><button type="button" class="shot">
+            <span class="caption"
+              ><span class="pair"
+                ><span lang="en">Adjust bark detection</span
+                ><span lang="pt-BR">Ajuste a detecção de latidos</span></span
               ><svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -598,44 +753,29 @@
                 <path d="M15 3h6v6"></path>
                 <path d="m21 3-7 7"></path>
                 <path d="m3 21 7-7"></path>
-                <path d="M9 21H3v-6"></path></svg
-            ></span></button
-          ><button type="button" class="shot">
+                <path d="M9 21H3v-6"></path></svg></span
+            ><span class="explanation"
+              ><span class="pair"
+                ><span lang="en"
+                  >Set how sensitive the microphone should be to barking and
+                  turn alerts on or off.</span
+                ><span lang="pt-BR"
+                  >Ajuste a sensibilidade para reconhecer latidos e escolha se
+                  quer receber alertas.</span
+                ></span
+              ></span
+            >
             <span class="phone"
               ><img
                 loading="lazy"
                 src="/pawwatch-assets/bark-settings.webp"
-                alt="" /></span
-            ><span class="caption"
-              ><span lang="en">Adjust bark detection</span
-              ><span lang="pt-BR">Ajuste a detecção de latidos</span
-              ><svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-maximize2 lucide-maximize-2"
-                aria-hidden="true"
-              >
-                <path d="M15 3h6v6"></path>
-                <path d="m21 3-7 7"></path>
-                <path d="m3 21 7-7"></path>
-                <path d="M9 21H3v-6"></path></svg
-            ></span></button
+                alt=""
+            /></span></button
           ><button type="button" class="shot">
-            <span class="phone"
-              ><img
-                loading="lazy"
-                src="/pawwatch-assets/low-light.webp"
-                alt="" /></span
-            ><span class="caption"
-              ><span lang="en">Check in at dusk</span
-              ><span lang="pt-BR">Veja com pouca luz</span
+            <span class="caption"
+              ><span class="pair"
+                ><span lang="en">Check in at dusk</span
+                ><span lang="pt-BR">Veja com pouca luz</span></span
               ><svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -654,6 +794,20 @@
                 <path d="m3 21 7-7"></path>
                 <path d="M9 21H3v-6"></path></svg
             ></span>
+            <span class="explanation"
+              ><span class="pair"
+                ><span lang="en"
+                  >Brighten the shadows when the room gets dim. The camera still
+                  needs some light.</span
+                ><span lang="pt-BR"
+                  >Clareie as sombras no fim da tarde. A câmera ainda precisa de
+                  um pouco de luz.</span
+                ></span
+              ></span
+            >
+            <span class="phone"
+              ><img loading="lazy" src="/pawwatch-assets/low-light.webp" alt=""
+            /></span>
           </button>
         </div>
         <dialog aria-label="Preview">
@@ -682,8 +836,10 @@
       </section>
       <section class="features" id="features">
         <h2>
-          <span lang="en">Little moments worth catching</span
-          ><span lang="pt-BR">Pequenos momentos que importam</span>
+          <span class="pair"
+            ><span lang="en">Little moments worth catching</span
+            ><span lang="pt-BR">Pequenos momentos que importam</span></span
+          >
         </h2>
         <div class="features-grid">
           <article>
@@ -707,16 +863,20 @@
             </svg>
             <div>
               <h3>
-                <span lang="en">A camera in the drawer</span
-                ><span lang="pt-BR">A câmera que você já tem</span>
+                <span class="pair"
+                  ><span lang="en">A camera in the drawer</span
+                  ><span lang="pt-BR">A câmera que você já tem</span></span
+                >
               </h3>
               <p>
-                <span lang="en"
-                  >Give a spare phone a view of your pet’s favourite spot. Leave
-                  it plugged in with the camera page open.</span
-                ><span lang="pt-BR"
-                  >Aponte um celular antigo para o cantinho favorito do seu pet.
-                  Deixe o aparelho na tomada com a câmera aberta.</span
+                <span class="pair"
+                  ><span lang="en"
+                    >Give a spare phone a view of your pet’s favourite spot.
+                    Leave it plugged in with the camera page open.</span
+                  ><span lang="pt-BR"
+                    >Aponte um celular antigo para o cantinho favorito do seu
+                    pet. Deixe o aparelho na tomada com a câmera aberta.</span
+                  ></span
                 >
               </p>
             </div>
@@ -741,16 +901,20 @@
             </svg>
             <div>
               <h3>
-                <span lang="en">A familiar voice</span
-                ><span lang="pt-BR">Uma voz conhecida</span>
+                <span class="pair"
+                  ><span lang="en">A familiar voice</span
+                  ><span lang="pt-BR">Uma voz conhecida</span></span
+                >
               </h3>
               <p>
-                <span lang="en"
-                  >Listen live or hold the microphone to talk to your dog. Play
-                  a little music from the phone at home.</span
-                ><span lang="pt-BR"
-                  >Escute ao vivo ou use o microfone para falar com seu cão.
-                  Você também pode tocar música no celular de casa.</span
+                <span class="pair"
+                  ><span lang="en"
+                    >Listen live or hold the microphone to talk to your dog.
+                    Play a little music from the phone at home.</span
+                  ><span lang="pt-BR"
+                    >Escute ao vivo ou use o microfone para falar com seu cão.
+                    Você também pode tocar música no celular de casa.</span
+                  ></span
                 >
               </p>
             </div>
@@ -778,16 +942,20 @@
             </svg>
             <div>
               <h3>
-                <span lang="en">Was that a bark?</span
-                ><span lang="pt-BR">Foi um latido?</span>
+                <span class="pair"
+                  ><span lang="en">Was that a bark?</span
+                  ><span lang="pt-BR">Foi um latido?</span></span
+                >
               </h3>
               <p>
-                <span lang="en"
-                  >The camera checks sound locally. Adjust sensitivity and turn
-                  on alerts for this viewing session.</span
-                ><span lang="pt-BR"
-                  >O celular analisa o som localmente. Ajuste a sensibilidade e
-                  ative os alertas para a sessão.</span
+                <span class="pair"
+                  ><span lang="en"
+                    >The camera checks sound locally. Adjust sensitivity and
+                    turn on alerts for this viewing session.</span
+                  ><span lang="pt-BR"
+                    >O celular analisa o som localmente. Ajuste a sensibilidade
+                    e ative os alertas para a sessão.</span
+                  ></span
                 >
               </p>
             </div>
@@ -813,17 +981,22 @@
             </svg>
             <div>
               <h3>
-                <span lang="en">Movement by the door</span
-                ><span lang="pt-BR">Movimento na porta</span>
+                <span class="pair"
+                  ><span lang="en">Movement by the door</span
+                  ><span lang="pt-BR">Movimento na porta</span></span
+                >
               </h3>
               <p>
-                <span lang="en"
-                  >Switch on motion detection and choose the sensitivity that
-                  suits the room. Moving shadows can trigger alerts, too.</span
-                ><span lang="pt-BR"
-                  >Ative a detecção de movimento e ajuste a sensibilidade ao
-                  ambiente. Sombras em movimento também podem gerar
-                  alertas.</span
+                <span class="pair"
+                  ><span lang="en"
+                    >Switch on motion detection and choose the sensitivity that
+                    suits the room. Moving shadows can trigger alerts,
+                    too.</span
+                  ><span lang="pt-BR"
+                    >Ative a detecção de movimento e ajuste a sensibilidade ao
+                    ambiente. Sombras em movimento também podem gerar
+                    alertas.</span
+                  ></span
                 >
               </p>
             </div>
@@ -850,16 +1023,20 @@
             </svg>
             <div>
               <h3>
-                <span lang="en">While you were away</span
-                ><span lang="pt-BR">Enquanto você estava fora</span>
+                <span class="pair"
+                  ><span lang="en">While you were away</span
+                  ><span lang="pt-BR">Enquanto você estava fora</span></span
+                >
               </h3>
               <p>
-                <span lang="en"
-                  >Mark when you leave and review bark and motion events by time
-                  and duration when you return.</span
-                ><span lang="pt-BR"
-                  >Marque a hora da saída. Ao voltar, confira os horários e a
-                  duração dos latidos e movimentos.</span
+                <span class="pair"
+                  ><span lang="en"
+                    >Mark when you leave and review bark and motion events by
+                    time and duration when you return.</span
+                  ><span lang="pt-BR"
+                    >Marque a hora da saída. Ao voltar, confira os horários e a
+                    duração dos latidos e movimentos.</span
+                  ></span
                 >
               </p>
             </div>
@@ -884,16 +1061,20 @@
             </svg>
             <div>
               <h3>
-                <span lang="en">One last peek at dusk</span
-                ><span lang="pt-BR">Uma olhadinha ao anoitecer</span>
+                <span class="pair"
+                  ><span lang="en">One last peek at dusk</span
+                  ><span lang="pt-BR">Uma olhadinha ao anoitecer</span></span
+                >
               </h3>
               <p>
-                <span lang="en"
-                  >Low-light mode brightens shadows when there’s still a little
-                  light in the room.</span
-                ><span lang="pt-BR"
-                  >O modo de pouca luz clareia as sombras quando ainda há alguma
-                  iluminação no ambiente.</span
+                <span class="pair"
+                  ><span lang="en"
+                    >Low-light mode brightens shadows when there’s still a
+                    little light in the room.</span
+                  ><span lang="pt-BR"
+                    >O modo de pouca luz clareia as sombras quando ainda há
+                    alguma iluminação no ambiente.</span
+                  ></span
                 >
               </p>
             </div>
@@ -902,74 +1083,166 @@
       </section>
       <section id="guide">
         <h2>
-          <span lang="en">Your home, your server</span
-          ><span lang="pt-BR">Sua casa, seu servidor</span>
+          <span class="pair"
+            ><span lang="en">Your home, your server</span
+            ><span lang="pt-BR">Sua casa, seu servidor</span></span
+          >
         </h2>
         <p>
-          <span lang="en"
-            >Run the free Docker image, create an account on your server and
-            connect two devices with a room code. The server keeps account and
-            activity details. PawWatch doesn’t store video recordings.</span
-          ><span lang="pt-BR"
-            >Rode a imagem Docker gratuita, crie uma conta no seu servidor e
-            conecte dois aparelhos com o código da sala. O servidor guarda
-            contas e eventos. O PawWatch não salva gravações de vídeo.</span
+          <span class="pair"
+            ><span lang="en"
+              >Use a computer at home to run PawWatch for free. Connect two
+              phones with a room code. Your computer keeps account details and
+              activity history. PawWatch doesn’t save video recordings.</span
+            ><span lang="pt-BR"
+              >Use um computador de casa para rodar o PawWatch de graça. Conecte
+              dois celulares com o código da sala. As contas e o histórico ficam
+              no seu computador. O PawWatch não salva gravações de vídeo.</span
+            ></span
           >
         </p>
         <a class="cta" href="/pawwatch/install"
-          ><span lang="en">Install with Docker</span
-          ><span lang="pt-BR">Instalar com Docker</span> ↗</a
+          ><span class="pair"
+            ><span lang="en">See how to install</span
+            ><span lang="pt-BR">Ver como instalar</span></span
+          >
+          ↗</a
         >
+      </section>
+      <section class="split install" id="phone">
+        <div>
+          <h2>
+            <span class="pair"
+              ><span lang="en">Install on your phone</span
+              ><span lang="pt-BR">Instale no celular</span></span
+            >
+          </h2>
+          <p>
+            <span class="pair"
+              ><span lang="en"
+                >PawWatch runs in a browser. Once your server is ready, open its
+                secure HTTPS address on each phone. Add the page where you sign
+                in, not this guide. Keep the server running.</span
+              ><span lang="pt-BR"
+                >O PawWatch funciona no navegador. Com o servidor ligado, abra o
+                endereço HTTPS dele em cada celular. Adicione a tela de login do
+                seu servidor à tela inicial. Mantenha o servidor ligado.</span
+              ></span
+            >
+          </p>
+        </div>
+        <div>
+          <h3>iPhone · Safari</h3>
+          <p>
+            <span class="pair"
+              ><span lang="en"
+                >Tap <strong>Share</strong> in the toolbar or page menu, then
+                <strong>Add to Home Screen</strong>. If you see
+                <strong>Open as Web App</strong>, turn it on. Tap
+                <strong>Add</strong>.</span
+              ><span lang="pt-BR"
+                >Toque em <strong>Compartilhar</strong> na barra ou no menu da
+                página e em <strong>Adicionar à Tela de Início</strong>. Se
+                aparecer <strong>Abrir como App da Web</strong>, ative a opção.
+                Toque em <strong>Adicionar</strong>.</span
+              ></span
+            >
+          </p>
+          <h3>Android · Chrome</h3>
+          <p>
+            <span class="pair"
+              ><span lang="en"
+                >Tap <strong>⋮ → Add to Home screen → Install</strong> and
+                confirm. If only <strong>Create shortcut</strong> appears, use
+                it to open the site from your home screen.</span
+              ><span lang="pt-BR"
+                >Toque em
+                <strong>⋮ → Adicionar à tela inicial → Instalar</strong> e
+                confirme. Se aparecer apenas <strong>Criar atalho</strong>, use
+                essa opção para abrir o site pela tela inicial.</span
+              ></span
+            >
+          </p>
+        </div>
       </section>
       <section class="creator">
         <img
           loading="lazy"
-          src="/pawwatch-assets/daniel.webp"
+          src="/pawwatch-assets/daniel-scotties.webp"
           alt="Daniel Pisati"
         />
         <div>
           <small
-            ><span lang="en">Design & development</span
-            ><span lang="pt-BR">Design e desenvolvimento</span></small
+            ><span class="pair"
+              ><span lang="en">Design & development</span
+              ><span lang="pt-BR">Design e desenvolvimento</span></span
+            ></small
           >
           <h2>Daniel Pisati</h2>
           <p>
-            <span lang="en"
-              >I design and build software around the small things people do
-              every day.</span
-            ><span lang="pt-BR"
-              >Crio interfaces e desenvolvo software para simplificar as
-              pequenas tarefas do dia a dia.</span
+            <span class="pair"
+              ><span lang="en"
+                >I’m a designer, programmer and the person behind the two
+                Scottish Terriers on this page. I started in furniture design,
+                working with the people who built the pieces I drew.</span
+              ><span lang="pt-BR"
+                >Sou designer, programador e tutor dos dois terriers escoceses
+                desta página. Comecei no design de móveis, trabalhando com quem
+                fabricava as peças que eu desenhava.</span
+              ></span
+            >
+          </p>
+          <p>
+            <span class="pair"
+              ><span lang="en"
+                >After more than 10 years in design and 5 in programming, I
+                built PawWatch for a question I kept asking whenever I left
+                home. Were my dogs settling down after I closed the door?</span
+              ><span lang="pt-BR"
+                >Depois de mais de 10 anos em design e 5 de programação, criei o
+                PawWatch por causa de uma dúvida que surgia sempre que eu saía
+                de casa. Será que meus cães ficavam tranquilos depois que eu
+                fechava a porta?</span
+              ></span
             >
           </p>
           <div class="links">
             <a href="https://www.pisati.dev/" class="cta"
-              ><span lang="en">Portfolio</span
-              ><span lang="pt-BR">Portfólio</span> ↗</a
+              ><span class="pair"
+                ><span lang="en">Portfolio</span
+                ><span lang="pt-BR">Portfólio</span></span
+              >
+              ↗</a
             ><a href="https://github.com/dpisati">GitHub ↗</a
             ><a href="https://www.pisati.dev/projects/pawwatch"
-              ><span lang="en">Project story</span
-              ><span lang="pt-BR">Sobre o projeto</span></a
+              ><span class="pair"
+                ><span lang="en">Project story</span
+                ><span lang="pt-BR">Sobre o projeto</span></span
+              ></a
             >
           </div>
         </div>
       </section>
       <section class="notes">
         <h3>
-          <span lang="en">Usage and credits</span
-          ><span lang="pt-BR">Uso e créditos</span>
+          <span class="pair"
+            ><span lang="en">Usage and credits</span
+            ><span lang="pt-BR">Uso e créditos</span></span
+          >
         </h3>
         <p>
-          <span lang="en"
-            >No PawWatch subscription. You provide the devices and hosting. The
-            included YAMNet model is licensed under Apache 2.0. This license
-            applies to the model. The repository does not specify a separate
-            licence for the whole app.</span
-          ><span lang="pt-BR"
-            >Sem assinatura do PawWatch. Os aparelhos e a hospedagem ficam por
-            sua conta. O modelo YAMNet usa a licença Apache 2.0. Essa licença
-            cobre o modelo. O repositório não especifica uma licença separada
-            para o app inteiro.</span
+          <span class="pair"
+            ><span lang="en"
+              >No PawWatch subscription. You provide the devices and hosting.
+              The included YAMNet model is licensed under Apache 2.0. This
+              license applies to the model. The repository does not specify a
+              separate licence for the whole app.</span
+            ><span lang="pt-BR"
+              >Sem assinatura do PawWatch. Os aparelhos e a hospedagem ficam por
+              sua conta. O modelo YAMNet usa a licença Apache 2.0. Essa licença
+              cobre o modelo. O repositório não especifica uma licença separada
+              para o app inteiro.</span
+            ></span
           >
           <a href="https://github.com/dpisati/PawWatch/blob/main/LICENSE-yamnet"
             >YAMNet · Apache 2.0</a
@@ -980,8 +1253,11 @@
     <footer>
       <strong>PawWatch</strong
       ><a href="/pawwatch/install" class="cta"
-        ><span lang="en">Host PawWatch</span
-        ><span lang="pt-BR">Hospede o PawWatch</span> ↗</a
+        ><span class="pair"
+          ><span lang="en">Set up PawWatch</span
+          ><span lang="pt-BR">Instalar PawWatch</span></span
+        >
+        ↗</a
       >
       <a href="/pawwatch-assets/lucide-license.txt">Lucide</a>
     </footer>
