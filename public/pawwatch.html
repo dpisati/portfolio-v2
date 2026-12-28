@@ -4,12 +4,23 @@
     <script src="/pawwatch-assets/locale.js" defer></script>
     <meta charset="utf-8" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3ec" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#102521" />
+    <meta name="theme-color" data-mode="light" media="(prefers-color-scheme: light)" content="#f6f3ec" />
+    <meta name="theme-color" data-mode="dark" media="(prefers-color-scheme: dark)" content="#13211e" />
     <style>
       html { color-scheme: light dark; background: #f6f3ec; }
-      @media (prefers-color-scheme: dark) { html { background: #102521; } }
+      html[data-theme="dark"] { background: #13211e; }
     </style>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let mode;
+        try { mode = localStorage.getItem("pawwatch.landing.theme"); } catch {}
+        root.dataset.theme = mode === "light" || mode === "dark" ? mode :
+          matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        root.style.colorScheme = root.dataset.theme;
+      })();
+    </script>
+    <script defer src="/pawwatch-assets/theme.js" data-product="pawwatch"></script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>PawWatch · Daniel Pisati</title>
     <meta
@@ -334,8 +345,8 @@
       }
     </style>
     <link rel="stylesheet" href="/pawwatch-assets/tour.css" />
-    <link rel="stylesheet" href="/pawwatch-assets/home.css?v=aligned" />
-    <link rel="stylesheet" href="/pawwatch-assets/theme.css" />
+    <link rel="stylesheet" href="/pawwatch-assets/home.css?v=light-hero" />
+    <link rel="stylesheet" href="/pawwatch-assets/theme.css?v=toggle1" />
   </head>
   <body class="paw">
     <nav>
@@ -343,6 +354,12 @@
         <img src="/pawwatch-assets/terrier-mark.svg?v=scottie" alt="" />PawWatch
       </div>
       <div class="links">
+        <button class="theme-toggle" type="button" aria-label="Dark theme">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+          </svg>
+        </button>
         <div class="language" role="group" aria-label="Idioma / Language">
           <a
             href="?lang=pt"
