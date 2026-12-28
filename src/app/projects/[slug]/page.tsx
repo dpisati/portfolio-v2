@@ -364,7 +364,8 @@ export default async function ProjectCaseStudy({
                 <EnlargeableMedia
                   radius="m"
                   sizes="(max-width: 640px) 60vw, 410px"
-                  aspectRatio="390 / 900"
+                  aspectRatio={mobile.aspectRatio ?? "390 / 900"}
+                  objectFit="contain"
                   alt={mobile.alt}
                   src={mobile.src}
                 />

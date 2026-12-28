@@ -84,7 +84,7 @@ export interface Project {
     title: string;
     caption: string;
     desktop: Pick<ProjectImage, "src" | "alt"> & { width: number; height: number };
-    mobile: Pick<ProjectImage, "src" | "alt">;
+    mobile: Pick<ProjectImage, "src" | "alt" | "aspectRatio">;
   }[];
   gallery?: ProjectImage[];
   /** Challenges encountered and how they were solved. */
@@ -666,7 +666,7 @@ export const projects: Project[] = [
     role: "UX design & frontend development",
     summary:
       "I built MealMate to plan a week around the food I actually eat. I can mix my own meals with recipe suggestions and take one shopping list to the supermarket.",
-    coverImage: "/images/projects/mealmate/desktop/day-full.webp",
+    coverImage: "/images/projects/mealmate/desktop/daily-plan.webp",
     fullBleedCover: true,
     laptopPreview: true,
     accentColor: "#BCE2D4",
@@ -687,80 +687,116 @@ export const projects: Project[] = [
       "Combine ingredients across the selected days for shopping and batch cooking.",
     ],
     contributions: [
-      "I used two shades for each nutrient so I could see what was left to plan across seven days. Hovering over a pie or tapping it reveals the exact amounts and progress bars.",
-      "I built a meal editor for everyday combinations like fruit and yogurt. Entering a piece or a weight updates the estimated nutrition for one serving.",
-      "I made recipes and photos available offline. Plans stay in the browser, so I added a way to review and import a backup on another device.",
+      "I kept the day and week controls in the same place so switching views doesn’t move the next click. In the weekly grid, I separated a quick hover preview from a pinned selection. Clicking a calorie total opens that day.",
+      "I separated foods people enjoy from foods they avoid and allergies they report. Suggestions check known ingredients and recipe text, while meals already logged stay in place. The filter can’t verify product labels or cross-contact.",
+      "I designed a meal editor that accepts several barcodes or manual entries. It checks saved products and a local catalogue before looking up unfamiliar codes. Changing the yield recalculates calories and macros per serving.",
+      "I built shared controls for single and multiple selection. Settings takes its height from the General tab, so switching tabs keeps the header and actions in place. I tested the layout in English and Portuguese, from narrow phones to large monitors.",
     ],
-    galleryIntro: "Desktop and mobile views of the same week. Select any screenshot to enlarge it.",
+    galleryIntro: "Follow a meal from the weekly plan to the shopping list. Each pair shows the desktop and phone experience. Select a screen to enlarge it.",
     galleryPairs: [
       {
         title: "Compare the week",
-        caption: "Selecting Fruit highlights matching meals across the week. I can check the ingredients and watch the recipe video without leaving the plan.",
+        caption: "I can highlight fruit across seven days and preview a recipe below the calendar. Each pie uses two shades to show progress toward the day’s targets. A tap reveals the amounts and percentages.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/week-full.webp",
-          width: 1440,
-          height: 1440,
-          alt: "Desktop · Seven days with Fruit highlighted, progress pies and a pancake video beside the ingredients",
+          src: "/images/projects/mealmate/desktop/weekly-plan.webp",
+          width: 1536,
+          height: 1620,
+          alt: "Desktop · Fruit highlighted across the week with ingredients, directions and recipe video",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/week-summary.webp",
-          alt: "Mobile · Thursday’s planned protein at 88%, fat at 80% and carbs at 78% of target",
+          src: "/images/projects/mealmate/mobile/weekly-plan.webp",
+          aspectRatio: "430 / 932",
+          alt: "Mobile · Thursday’s protein, fat and carbohydrate progress open above the weekly calorie totals",
         },
       },
       {
         title: "Plan the day",
-        caption: "I can switch between what I planned and what I ate. Each meal shows its calories and grams of protein, fat and carbs.",
+        caption: "The calendar lines up with the Planned and Eaten switch. I gave each meal more room so the dish, serving and nutrition labels are easier to read together.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/day-full.webp",
-          width: 3072,
-          height: 1728,
-          alt: "Desktop · Daily targets and the actions available for lunch",
+          src: "/images/projects/mealmate/desktop/daily-plan.webp",
+          width: 1536,
+          height: 980,
+          alt: "Desktop · Daily energy target and four meals with colour-coded macros",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/day-summary.webp",
-          alt: "Mobile · Four meals with colour-coded nutrition labels and a Today button",
+          src: "/images/projects/mealmate/mobile/daily-plan.webp",
+          aspectRatio: "430 / 932",
+          alt: "Mobile · Four meals and the button to add an extra meal above the daily summary",
         },
       },
       {
         title: "Move or swap a meal",
         caption: "I can move lunch into an empty slot or swap it with dinner. Portions move with the food. Times and reminders stay with the slot.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/reorder.webp",
-          width: 3072,
-          height: 1728,
-          alt: "Desktop · Reorder meal dialog for quinoa, chickpea and tofu salad",
+          src: "/images/projects/mealmate/desktop/order-plan.webp",
+          width: 1536,
+          height: 980,
+          alt: "Desktop · Lunch with the available swap destinations and existing portions",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/reorder.webp",
-          alt: "Mobile · Lunch swap options for breakfast, afternoon snack and dinner",
+          src: "/images/projects/mealmate/mobile/order-plan.webp",
+          aspectRatio: "430 / 932",
+          alt: "Mobile · A lunch swap with a choice of breakfast, afternoon snack or dinner",
         },
       },
       {
         title: "Start with an empty plan",
         caption: "Suggested calories give me a starting point for each meal. I can choose dishes myself or use Fill for me to get suggestions.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/empty-full.webp",
-          width: 3072,
-          height: 1728,
-          alt: "Desktop · An empty day with a 2,370 kcal target and four suggested amounts",
+          src: "/images/projects/mealmate/desktop/empty-plan.webp",
+          width: 1536,
+          height: 980,
+          alt: "Desktop · An empty day with a calorie target and four suggested amounts",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/empty-summary.webp",
-          alt: "Mobile · Fill for me above empty breakfast, lunch, snack and dinner slots",
+          src: "/images/projects/mealmate/mobile/empty-plan.webp",
+          aspectRatio: "390 / 844",
+          alt: "Mobile · Suggested calorie amounts for each empty meal slot",
+        },
+      },
+      {
+        title: "Add an extra meal",
+        caption: "I can filter recipes, compare their nutrition or enter a meal manually. The list scrolls inside the dialog, keeping search and filters within reach.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/extra-plan.webp",
+          width: 1536,
+          height: 980,
+          alt: "Desktop · Recipe search and manual entry above a list of meals",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/extra-plan.webp",
+          aspectRatio: "390 / 844",
+          alt: "Mobile · Extra meal suggestions with calories, protein, fat and carbs",
         },
       },
       {
         title: "Set daily targets",
-        caption: "Valid profile changes save automatically. When I adjust a percentage, I can preview the new split before choosing Save or Cancel.",
+        caption: "I paired the profile fields with a live estimate. The chart translates percentages into grams, and a note explains why BMI alone can’t describe someone’s health.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/nutrition.webp",
-          width: 3072,
-          height: 1728,
-          alt: "Desktop · Nutrition profile with the protein editor open beside the calorie chart",
+          src: "/images/projects/mealmate/desktop/profile-plan.webp",
+          width: 1536,
+          height: 980,
+          alt: "Desktop · Nutrition profile with a calorie estimate and a note about BMI",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/nutrition.webp",
-          alt: "Mobile · Nutrition profile with a 2,370 kcal estimate and a breakdown in grams",
+          src: "/images/projects/mealmate/mobile/profile-plan.webp",
+          aspectRatio: "390 / 844",
+          alt: "Mobile · Daily targets and BMI context above the autosave status",
+        },
+      },
+      {
+        title: "Understand the numbers",
+        caption: "I added a worked example showing how activity and a goal change the calorie estimate. The same guide explains the role of each macronutrient and how editing the chart affects the split.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/guide-plan.webp",
+          width: 1536,
+          height: 980,
+          alt: "Desktop · Nutrition guide with a worked calorie example",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/guide-plan.webp",
+          aspectRatio: "390 / 844",
+          alt: "Mobile · A scrollable explanation of daily targets and macronutrients",
         },
       },
       {
@@ -834,17 +870,63 @@ export const projects: Project[] = [
         },
       },
       {
-        title: "Take the plan with me",
-        caption: "Language and unit changes save as I go. To move my plan to another device, I export a file here and import it there.",
+        title: "Choose what goes on the menu",
+        caption: "Diet and eating pattern sit alongside the number of meals per day. I can select multiple ingredients at once and keep preferences separate from foods to avoid.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/settings-full.webp",
+          src: "/images/projects/mealmate/desktop/foods-plan.webp",
+          width: 1536,
+          height: 980,
+          alt: "Desktop · Separate sections for preferred and avoided foods",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/foods-plan.webp",
+          aspectRatio: "390 / 844",
+          alt: "Mobile · Meal count, diet and ingredient choices",
+        },
+      },
+      {
+        title: "Review health preferences",
+        caption: "The health question uses the same menu as other settings. Food allergies have their own checklist so I can select more than one.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/health-plan.webp",
+          width: 1536,
+          height: 980,
+          alt: "Desktop · Health menu and ingredient allergy checklist",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/health-plan.webp",
+          aspectRatio: "390 / 844",
+          alt: "Mobile · Health conditions menu and allergy options",
+        },
+      },
+      {
+        title: "Take a plan to another device",
+        caption: "Settings save as I go. I can export a file, review it on another device and import it there. Each device keeps its own copy without a shared account.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/general-plan.webp",
           width: 1536,
           height: 980,
           alt: "Desktop · Language, units and instructions for transferring a local backup",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/settings.webp",
-          alt: "Mobile · Settings with a Nutrition shortcut and Export and Import buttons",
+          src: "/images/projects/mealmate/mobile/general-plan.webp",
+          aspectRatio: "390 / 844",
+          alt: "Mobile · Settings with a nutrition shortcut and transfer controls",
+        },
+      },
+      {
+        title: "Connect the app to its story",
+        caption: "A green card takes me to the project website. I kept it separate from software updates and placed the planning notes and references below it.",
+        desktop: {
+          src: "/images/projects/mealmate/desktop/about-plan.webp",
+          width: 1536,
+          height: 980,
+          alt: "Desktop · About with a preview of the MealMate website",
+        },
+        mobile: {
+          src: "/images/projects/mealmate/mobile/about-plan.webp",
+          aspectRatio: "390 / 844",
+          alt: "Mobile · Explore MealMate card and planning notes",
         },
       },
     ],
