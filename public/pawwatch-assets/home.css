@@ -845,3 +845,35 @@ html[lang="pt-BR"] .pair > span[lang="en"] {
     margin-top: 0;
   }
 }
+
+@media screen {
+  html {
+    scroll-padding-top: 100px;
+  }
+  body > nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    isolation: isolate;
+  }
+  body > nav::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    background: var(--bg);
+    border-bottom: 1px solid #123e3615;
+    z-index: -1;
+    pointer-events: none;
+  }
+  @supports (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    body > nav::before {
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      backdrop-filter: blur(18px) saturate(145%);
+    }
+  }
+}
+
+a, a:hover { text-decoration: none; }
