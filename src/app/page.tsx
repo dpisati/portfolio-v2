@@ -1,3 +1,4 @@
+import { ArrowButton } from "@/components/ArrowButton";
 import { MobileCardFocus } from "@/components/projects/MobileCardFocus";
 import type { Metadata } from "next";
 import { ThinkingPath, ThinkingSketch } from "./ThinkingPath";
@@ -96,18 +97,7 @@ export default function Home() {
             </Text>
             <div className={sceneStyles.heroActions}>
               {home.selectedWork?.display && <ScrollCue label="View my work" />}
-              <Button
-                id="about"
-                {...{ prefetch: false }}
-                data-border="rounded"
-                href={about.path}
-                variant="secondary"
-                size="m"
-                className={sceneStyles.aboutLink}
-                suffixIcon="arrowRight"
-              >
-                A little about me
-              </Button>
+              <ArrowButton id="about" href={about.path}>A little about me</ArrowButton>
               {home.selectedWork?.display && (
                 <ScrollCue />
               )}

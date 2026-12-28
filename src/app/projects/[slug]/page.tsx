@@ -1,3 +1,4 @@
+import { ArrowButton } from "@/components/ArrowButton";
 import { BeforeAndAfter, EnlargeableMedia, ScrollToHash, ToolTags } from "@/components";
 import { about, baseURL, person, projects as projectsPage } from "@/resources";
 import { type Project, getProject, getProjects } from "@/resources/projects";
@@ -161,14 +162,14 @@ export default async function ProjectCaseStudy({
               <Text variant="label-strong-s" onBackground="neutral-strong">
                 {project.liveUrl ? "Links" : project.personal ? "Source" : "Live"}
               </Text>
+              {project.liveUrl && (
+                <Row paddingBottom="4">
+                  <ArrowButton href={project.liveUrl}>{`Explore ${project.title}`}</ArrowButton>
+                </Row>
+              )}
               <SmartLink href={project.url} suffixIcon="arrowUpRightFromSquare">
                 <Text variant="body-default-m">{project.personal ? "View on GitHub" : "Visit website"}</Text>
               </SmartLink>
-              {project.liveUrl && (
-                <SmartLink href={project.liveUrl} suffixIcon="arrowUpRightFromSquare">
-                  <Text variant="body-default-m">Explore {project.title}</Text>
-                </SmartLink>
-              )}
             </Column>
           )}
         </Grid>

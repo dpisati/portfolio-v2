@@ -548,7 +548,7 @@ export const projects: Project[] = [
     role: "UX design & full-stack development",
     summary:
       "I built PawWatch in my spare time to check in on my two Scotties. An old phone lets me see how they’re doing, say hello and catch up on any barking I missed.",
-    coverImage: "/images/projects/pawwatch/pawcover.webp",
+    coverImage: "/images/projects/pawwatch/terriers-hero.webp",
     accentColor: "#F3D397",
     fullBleedCover: true,
     laptopPreview: true,
