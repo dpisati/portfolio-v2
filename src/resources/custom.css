@@ -1,5 +1,6 @@
 /* Keep Once UI’s font tokens independent of production stylesheet order. */
 html:root {
+  scrollbar-gutter: stable;
   --font-heading: var(--portfolio-sans, system-ui);
   --font-body: var(--portfolio-sans, system-ui);
   --font-label: var(--portfolio-sans, system-ui);
@@ -430,4 +431,34 @@ hr.section-divider::before {
 
 [data-theme="light"] hr.section-divider::before {
   opacity: .32;
+}
+
+/* Keep the highlight below labels and icons, inside each control's radius. */
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+  --spot-colour: #39dfd83b;
+}
+[data-theme="light"] [data-spotlight] { --spot-colour: #15c8ce30; }
+html [data-spotlight="solid"] { --spot-colour: #48ffc7c9; }
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(ellipse 78px 45px at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot-colour), transparent);
+  opacity: 0;
+}
+[data-spotlight]:focus-visible,
+a:focus-visible [data-spotlight] {
+  outline: 2px solid var(--brand-on-background-strong);
+  outline-offset: 3px;
+}
+[data-spotlight]:is(:focus-visible,:active):not(:disabled)::before,
+a:focus-visible [data-spotlight]::before { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-spotlight]::before { transition: opacity .2s ease; }
+  [data-spotlight][data-lit]:not(:disabled)::before { opacity: 1; }
 }

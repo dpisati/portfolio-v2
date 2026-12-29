@@ -43,6 +43,18 @@ export async function generateMetadata({
   });
 }
 
+function BackToProjects() {
+  return (
+    <Link data-spotlight="" href={projectsPage.path} className={styles.backButton}>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M20 12H4m7-7-7 7 7 7" />
+      </svg>
+      Back to all projects
+    </Link>
+  );
+}
+
 function ProjectLinks({ project }: { project: Project }) {
   if (!project.url) return null;
   return (
@@ -126,13 +138,7 @@ export default async function ProjectCaseStudy({
       {/* Header */}
       <Column fillWidth horizontal="center" align="center" gap="16">
         <div className={styles.projectNav}>
-          <Link href={projectsPage.path} className={styles.backButton}>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20 12H4m7-7-7 7 7 7" />
-            </svg>
-            Back to all projects
-          </Link>
+          <BackToProjects />
           <Text variant="label-default-s" onBackground="neutral-weak">
             {project.timeframe}
           </Text>
@@ -420,9 +426,7 @@ export default async function ProjectCaseStudy({
             <ProjectLinks project={project} />
           </div>
         )}
-        <SmartLink href={projectsPage.path}>
-          <Text variant="label-strong-m">← Back to all projects</Text>
-        </SmartLink>
+        <BackToProjects />
       </Column>
 
       <ScrollToHash />

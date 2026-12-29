@@ -54,7 +54,7 @@ export function ProjectScreens({ company, images, caption, projectHref }: Props)
           <div className={s.bar + " " + s.title}>
             <strong>{company}</strong>
             {projectHref && (
-              <Link href={projectHref} onClick={() => dialog.current?.close()}>
+              <Link data-spotlight="" href={projectHref} onClick={() => dialog.current?.close()}>
                 View project details <span aria-hidden="true">→</span>
               </Link>
             )}

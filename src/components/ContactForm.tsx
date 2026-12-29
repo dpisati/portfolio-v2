@@ -183,7 +183,7 @@ export function ContactForm({ ...flex }: ContactFormProps) {
           </Text>
           <DanielScene scene="contact" />
           <Column data-reveal="" horizontal="center" marginTop="16">
-            <a className={sceneStyles.cvRequest} href={`mailto:${person.email}?subject=CV%20request`}>
+            <a data-spotlight="solid" className={sceneStyles.cvRequest} href={`mailto:${person.email}?subject=CV%20request`}>
               Request my CV <span aria-hidden="true">→</span>
             </a>
           </Column>
@@ -292,7 +292,7 @@ export function ContactForm({ ...flex }: ContactFormProps) {
                     </span>
                   </div>
                   <Row height="48" vertical="center" marginTop="12">
-                    <Button type="submit" size="m" fillWidth disabled={disabled}>
+                    <Button data-spotlight="" type="submit" size="m" fillWidth disabled={disabled}>
                       {disabled ? <span className={feedback.sending}>Sending…</span> : "Send Message"}
                     </Button>
                   </Row>
@@ -318,12 +318,12 @@ export function ContactForm({ ...flex }: ContactFormProps) {
                 <h3 tabIndex={-1} ref={resultTitle}>{result.title}</h3>
                 <p>{result.detail}</p>
                 <div className={feedback.actions}>
-                  <Button type="button" variant={status === "success" ? "primary" : "secondary"}
+                  <Button data-spotlight="" type="button" variant={status === "success" ? "primary" : "secondary"}
                     onClick={returnToForm}>
                     {status === "success" ? "Send another message" : "Edit draft"}
                   </Button>
                   {(status === "offline" || status === "unconfirmed") && (
-                    <Button type="submit">Try again</Button>
+                    <Button data-spotlight="" type="submit">Try again</Button>
                   )}
                 </div>
               </div>

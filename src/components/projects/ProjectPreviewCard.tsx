@@ -62,7 +62,7 @@ export function ProjectPreviewCard({ project, priority, featured }: ProjectPrevi
       <div className={styles.cover}>
         {cover}
         <div data-case-hint="" className={styles.overlay}>
-          <span>Read case study <span aria-hidden="true">→</span></span>
+          <span data-spotlight="solid">Read case study <span aria-hidden="true">→</span></span>
         </div>
       </div>
       <Column fillWidth gap="12" padding="24" className={featured ? styles.featuredBody : undefined}>

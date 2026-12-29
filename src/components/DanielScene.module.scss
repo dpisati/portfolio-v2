@@ -187,7 +187,15 @@ a.cvRequest {
   color: #082737;
   text-decoration: none;
   border: 1px solid #126781;
-  &:hover { background: #a4f4fa; }
+}
+// Override global link states, including the theme's hover and visited colours.
+.heroActions a.workLink:any-link {
+  padding-inline: 1.35rem;
+  color: #082737 !important;
+  -webkit-text-fill-color: currentColor;
+  background-color: #83e8f4;
+  svg { color: inherit; }
+  &:focus-visible { outline: 3px solid var(--neutral-on-background-strong); outline-offset: 3px; }
 }
 .contact a.cvRequest:any-link {
   color: #082737;

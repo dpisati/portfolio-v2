@@ -133,6 +133,7 @@ export default function Home() {
           </Grid>
           <Flex data-reveal="" fillWidth horizontal="center">
             <Button
+              data-spotlight=""
               id="view-all-projects"
               data-border="rounded"
               href={projectsPage.path}

@@ -6,6 +6,7 @@ type ArrowButtonProps = { id?: string; href: string; children: string };
 export function ArrowButton({ id, href, children }: ArrowButtonProps) {
   return (
     <Button
+      data-spotlight=""
       id={id}
       {...{ prefetch: false }}
       data-border="rounded"

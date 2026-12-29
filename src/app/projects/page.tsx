@@ -56,8 +56,8 @@ export default function Projects() {
             <Column key={project.slug} fillWidth gap="12" className={styles.personal}>
               <ProjectPreviewCard project={project} />
               <div className={styles.actions}>
-                <a href={project.liveUrl}>Open {project.title} ↗</a>
-                <a href={project.url} aria-label={project.title + " on GitHub"}>GitHub ↗</a>
+                <a data-spotlight="" href={project.liveUrl}>Open {project.title} ↗</a>
+                <a data-spotlight="" href={project.url} aria-label={project.title + " on GitHub"}>GitHub ↗</a>
               </div>
             </Column>
           ))}

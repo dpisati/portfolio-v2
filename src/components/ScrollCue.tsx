@@ -6,6 +6,7 @@ export function ScrollCue({ label }: { label?: string }) {
   return (
     <a
       href="#selected-work"
+      data-spotlight={label ? "solid" : undefined}
       className={label ? styles.workLink : styles.scrollCue}
       aria-label={label ?? "Scroll to selected work"}
       onClick={(event) => {

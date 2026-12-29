@@ -235,7 +235,7 @@ export default function About() {
                     item.link && (
                       <React.Fragment key={item.name}>
                         <Row s={{ hide: true }}>
-                          <Button
+                          <Button data-spotlight=""
                             key={item.name}
                             href={item.link}
                             prefixIcon={item.icon}
@@ -299,7 +299,7 @@ export default function About() {
                           {projectHref && (
                             <Link className={styles.caseLink} href={projectHref}
                               aria-label={`View case study for ${experience.company}`}>
-                              <span data-reveal="">View case study <span aria-hidden="true">→</span></span>
+                              <span data-spotlight="" data-reveal="">View case study <span aria-hidden="true">→</span></span>
                             </Link>
                           )}
                         </div>

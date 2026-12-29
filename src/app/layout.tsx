@@ -2,6 +2,7 @@ import "@/resources/custom.css";
 import "@once-ui-system/core/css/styles.css";
 import "@once-ui-system/core/css/tokens.css";
 
+import { ButtonGlow } from "@/components/ButtonGlow";
 import classNames from "classnames";
 
 import { Footer, Header, Providers, RouteGuard, ScrollToTop } from "@/components";
@@ -147,6 +148,7 @@ export default async function RootLayout({
           </RevealFx>
           <div aria-hidden="true" className="portfolio-texture" />
           <ScrollToTop />
+          <ButtonGlow />
           <Header />
           <Flex fillWidth minHeight="16" s={{ hide: true }} />
           <Flex
