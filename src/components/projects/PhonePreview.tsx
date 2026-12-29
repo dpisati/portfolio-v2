@@ -4,7 +4,7 @@ import styles from "./PhonePreview.module.scss";
 
 export function PhonePreview({ project, priority }: { project: Project; priority?: boolean }) {
   return (
-    <div className={styles.stage} style={{ backgroundColor: project.accentColor }}>
+    <div data-app={project.slug} className={styles.stage} style={{ backgroundColor: project.accentColor }}>
       {project.phonePreview?.map(({ file, alt, width, height }) => (
         <div className={styles.phone} key={file}>
           <Image

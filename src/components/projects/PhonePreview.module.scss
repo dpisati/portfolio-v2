@@ -44,3 +44,27 @@
     border-radius: 1.65cqw;
   }
 }
+
+.stage[data-app="mealmate"] {
+  background-image:
+    url("/images/projects/mealmate/table.svg"),
+    radial-gradient(ellipse at 12% 5%, #fff2b8, transparent 50%),
+    radial-gradient(ellipse at 83% 105%, #16a180, transparent 58%),
+    linear-gradient(125deg, #64c6a2, #cbf5db 60%, #80ddc4);
+}
+
+.stage[data-app="pocketjam"] {
+  background-image:
+    url("/images/projects/pocketjam/waves.svg"),
+    radial-gradient(ellipse at 18% 22%, #05665b, transparent 46%),
+    radial-gradient(ellipse at 92% 68%, #0b5165, transparent 49%),
+    linear-gradient(145deg, #07171f, #0a282a 55%, #071219);
+}
+
+.stage[data-app="pawwatch"] {
+  background-image:
+    url("/images/projects/pawwatch/trail.svg"),
+    radial-gradient(ellipse at 20% 100%, #eb9658, transparent 56%),
+    radial-gradient(ellipse at 85% 6%, #fff1b6, transparent 55%),
+    linear-gradient(135deg, #ffce77, #ffdc9c 58%, #e7954d);
+}

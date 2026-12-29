@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs>
+    <g id="paw" fill="#84451f">
+      <ellipse cx="-29" cy="-8" rx="9" ry="13" transform="rotate(-24 -29 -8)"/>
+      <ellipse cx="29" cy="-8" rx="9" ry="13" transform="rotate(24 29 -8)"/>
+      <ellipse cx="-11" cy="-23" rx="9" ry="14"/>
+      <ellipse cx="11" cy="-23" rx="9" ry="14"/>
+      <path d="M-24 16Q0-25 24 16C34 37 15 34 0 29C-15 34-34 37-24 16"/>
+    </g>
+    <g id="signal" fill="none" stroke="white" stroke-width="2">
+      <circle r="86"/><circle r="119"/><circle r="160"/><circle r="213"/>
+    </g>
+  </defs>
+  <g opacity=".45">
+    <use href="#signal" x="36" y="387"/>
+    <use href="#signal" x="940" y="104"/>
+  </g>
+  <g opacity=".21">
+    <use href="#paw" transform="translate(42 392) rotate(22) scale(.83)"/>
+    <use href="#paw" transform="translate(94 271) rotate(-8) scale(.56)"/>
+    <use href="#paw" transform="translate(878 226) rotate(36) scale(.6)"/>
+    <use href="#paw" transform="translate(926 108) rotate(8) scale(.86)"/>
+  </g>
+</svg>
