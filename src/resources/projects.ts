@@ -824,11 +824,11 @@ export const projects: Project[] = [
     slug: "pocketjam",
     personal: true,
     title: "PocketJam",
-    tagline: "Tune a cavaquinho or guitar, find a chord and play along with a backing track, all from one phone.",
+    tagline: "A practice companion for cavaquinho and guitar, built around the moments I used to stop playing.",
     timeframe: "Personal project",
     role: "UX design & frontend development",
     summary:
-      "I built PocketJam for short practice sessions. I can tune my cavaquinho or guitar, set a tempo and work through chord changes without switching apps.",
+      "I’m learning the cavaquinho. I built PocketJam to keep my tuner, metronome, chord diagrams and links to samba backing tracks together so I can spend more time playing.",
     coverImage: "/images/projects/pocketjam/share.png",
     phonePreview: [
       { file: "en1", alt: "Metronome", width: 640, height: 1385 },
@@ -843,19 +843,21 @@ export const projects: Project[] = [
     company: {
       industry: "Personal project · Music practice",
       about:
-        "When I sit down to practise, I want to spend that time playing. I wanted the tools I reach for most to be a tap away, even when one hand is holding an instrument.",
+        "I used one app to tune my cavaquinho and another to keep time. Then I’d search YouTube for a samba rhythm to play along with. Just as I settled into the groove, I’d come across a chord I didn’t know and stop to look up where to put my fingers.",
+      notable:
+        "I built PocketJam to cut down on those interruptions for me and anyone else learning to play.",
     },
     overview:
-      "PocketJam is an installable web app. I start by tuning each string, then use the metronome to slow down tricky chord changes. Once I’m comfortable, I can play along with a backing track on YouTube.",
+      "When I’m learning a tricky chord change, I start slowly and work my way up to playing along with a backing track.",
     objectives: [
-      "Show which string I’m tuning and how close it is to the target note.",
-      "Keep the beat easy to follow while I’m looking at the fretboard.",
-      "Look up a chord on its own or practise it in a short progression.",
+      "I pluck a string on my cavaquinho or guitar and watch a continuous pitch curve. As I turn the tuning peg, I can see the line move towards the target.",
+      "I check the chord diagrams, then practise the change to a steady beat on the metronome. Once I can keep time, I raise the tempo a few beats per minute.",
+      "I pick a samba backing track by BPM and open it on YouTube at the speed I’ve been practising.",
     ],
     contributions: [
-      "I paired the tuning indicator with a drawing of the headstock so I can see which tuning peg to turn.",
-      "I grouped chords by key and added quadradinhos, short repeating chord progressions used in samba. I can check the finger positions and practise the changes in sequence.",
-      "I kept the practice tools in a bottom bar so I can switch between them with my thumb.",
+      "I put the four tools in a bottom bar so I can reach them with my thumb while holding the instrument.",
+      "I added diagrams for individual chords and quadradinhos, short chord sequences common in samba. Each chord has its full name alongside the symbol, so I can learn what the shorthand means as I play.",
+      "I built PocketJam as a progressive web app I can install on my phone. After the first load, the tuner, metronome, chord library and list of backing tracks work offline. Playing the YouTube videos requires an internet connection.",
     ],
     gallery: [
       {
