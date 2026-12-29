@@ -883,3 +883,11 @@ html[lang="pt-BR"] .pair > span[lang="en"] {
 }
 
 a, a:hover { text-decoration: none; }
+
+@media (max-width: 850px), (pointer: coarse), (update: slow) {
+  body > nav::before {
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}

@@ -345,8 +345,9 @@
       }
     </style>
     <link rel="stylesheet" href="/pawwatch-assets/tour.css" />
-    <link rel="stylesheet" href="/pawwatch-assets/home.css?v=light-hero" />
+    <link rel="stylesheet" href="/pawwatch-assets/home.css?v=visible" />
     <link rel="stylesheet" href="/pawwatch-assets/theme.css?v=toggle2" />
+  <noscript><style>.shots img[data-src]{display:none}</style></noscript>
   </head>
   <body class="paw">
     <nav>
@@ -531,7 +532,7 @@
             d="M18 5Q18 24 4 24Q18 24 18 43Q18 24 33 24Q18 24 18 5ZM38 5V15M33 10H43"
           /></svg
         ><img
-          class="dogs"
+          class="dogs" fetchpriority="high" decoding="async"
           src="/pawwatch-assets/scotties.webp"
           width="1080"
           height="720"
@@ -542,11 +543,11 @@
       <section class="intro-story">
         <figure>
           <span class="phone"
-            ><img
+            ><img width="780" height="1688" decoding="async" loading="lazy"
               src="/pawwatch-assets/live-viewer.webp"
               alt="PawWatch · Live" /></span
           ><span class="phone"
-            ><img
+            ><img width="780" height="1688" decoding="async" loading="lazy"
               src="/pawwatch-assets/camera-activity.webp"
               alt="PawWatch · Activity"
           /></span>
@@ -644,8 +645,9 @@
               ></span
             >
             <span class="phone"
-              ><img loading="lazy" src="/pawwatch-assets/welmob-scottie.webp" alt=""
-            /></span></button
+              ><img loading="lazy" width="780" height="1688" decoding="async" data-src="/pawwatch-assets/welmob-scottie.webp" alt=""
+            /><noscript><img loading="lazy" src="/pawwatch-assets/welmob-scottie.webp" alt=""
+            /></noscript></span></button
           ><button type="button" class="shot">
             <span class="caption"
               ><svg
@@ -683,9 +685,13 @@
             <span class="phone"
               ><img
                 loading="lazy"
+                width="780" height="1688" decoding="async" data-src="/pawwatch-assets/camera-host.webp"
+                alt=""
+            /><noscript><img
+                loading="lazy"
                 src="/pawwatch-assets/camera-host.webp"
                 alt=""
-            /></span></button
+            /></noscript></span></button
           ><button type="button" class="shot">
             <span class="caption"
               ><svg
@@ -726,9 +732,13 @@
             <span class="phone"
               ><img
                 loading="lazy"
+                width="780" height="1688" decoding="async" data-src="/pawwatch-assets/saved-room-scottie.webp"
+                alt=""
+            /><noscript><img
+                loading="lazy"
                 src="/pawwatch-assets/saved-room-scottie.webp"
                 alt=""
-            /></span></button
+            /></noscript></span></button
           ><button type="button" class="shot">
             <span class="caption"
               ><svg
@@ -763,8 +773,9 @@
               ></span
             >
             <span class="phone"
-              ><img loading="lazy" src="/pawwatch-assets/talk-back.webp" alt=""
-            /></span></button
+              ><img loading="lazy" width="780" height="1688" decoding="async" data-src="/pawwatch-assets/talk-back.webp" alt=""
+            /><noscript><img loading="lazy" src="/pawwatch-assets/talk-back.webp" alt=""
+            /></noscript></span></button
           ><button type="button" class="shot">
             <span class="caption"
               ><svg
@@ -804,9 +815,13 @@
             <span class="phone"
               ><img
                 loading="lazy"
+                width="780" height="1688" decoding="async" data-src="/pawwatch-assets/bark-settings.webp"
+                alt=""
+            /><noscript><img
+                loading="lazy"
                 src="/pawwatch-assets/bark-settings.webp"
                 alt=""
-            /></span></button
+            /></noscript></span></button
           ><button type="button" class="shot">
             <span class="caption"
               ><svg
@@ -825,8 +840,9 @@
               ><span class="pair"><span lang="en">Choose your settings</span><span lang="pt-BR">Ajuste suas preferências</span></span></span>
             <span class="explanation"><span class="pair"><span lang="en">Switch languages and choose a light or dark theme without leaving the room.</span><span lang="pt-BR">Troque o idioma e escolha o tema claro ou escuro sem sair da sala.</span></span></span>
             <span class="phone"
-              ><img loading="lazy" src="/pawwatch-assets/preferences.webp" alt=""
-            /></span>
+              ><img loading="lazy" width="780" height="1688" decoding="async" data-src="/pawwatch-assets/preferences.webp" alt=""
+            /><noscript><img loading="lazy" src="/pawwatch-assets/preferences.webp" alt=""
+            /></noscript></span>
           </button>
         </div>
         <dialog aria-label="Preview">
@@ -1465,6 +1481,6 @@
       </div>
     </footer>
 
-    <script src="/pawwatch-assets/tour.js?v=drift"></script>
+    <script src="/pawwatch-assets/tour.js?v=visible"></script>
   </body>
 </html>

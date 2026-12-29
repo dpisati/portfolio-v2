@@ -5,6 +5,7 @@ import styles from "./DanielScene.module.scss";
 export function ScrollCue({ label }: { label?: string }) {
   return (
     <a
+      data-scroll-cue=""
       href="#selected-work"
       data-spotlight={label ? "solid" : undefined}
       className={label ? styles.workLink : styles.scrollCue}

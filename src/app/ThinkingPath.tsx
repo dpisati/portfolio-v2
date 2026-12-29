@@ -61,6 +61,49 @@ function pulseCard(svg: SVGSVGElement, card: HTMLElement, index: number, speed =
   return pulse;
 }
 
+// connections() emits absolute M, C and S commands. Flatten each cubic once
+// instead of asking the browser to walk the entire path for every sample.
+function sampleInk(path: string, curve: number) {
+  const tokens = path.trim().split(/\s+/);
+  let at = 1;
+  const read = () => ({ x: Number(tokens[at++]), y: Number(tokens[at++]) });
+  let start = read(), control = start;
+  const samples = [{ ...start, distance: 0 }];
+  let length = 0;
+  while (at < tokens.length) {
+    const a = tokens[at++] === "S"
+      ? { x: 2 * start.x - control.x, y: 2 * start.y - control.y }
+      : read();
+    const b = read(), end = read();
+    for (let j = 1; j <= 64; j++) {
+      const t = j / 64, u = 1 - t;
+      const coord = (k: "x" | "y") => u ** 3 * start[k] + 3 * u * u * t * a[k]
+        + 3 * u * t * t * b[k] + t ** 3 * end[k];
+      const x = coord("x"), y = coord("y"), last = samples[samples.length - 1];
+      length += Math.hypot(x - last.x, y - last.y);
+      samples.push({ x, y, distance: length });
+    }
+    control = b;
+    start = end;
+  }
+  const count = Math.max(8, Math.ceil(length / 7));
+  let cursor = 1;
+  const points = Array.from({ length: count + 1 }, (_, i) => {
+    const distance = length * i / count;
+    while (cursor < samples.length - 1 && samples[cursor].distance < distance) cursor++;
+    const a = samples[cursor - 1], b = samples[cursor];
+    const span = b.distance - a.distance || 1;
+    const part = (distance - a.distance) / span;
+    const scale = Math.min(1, distance / 40, (length - distance) / 40) / span;
+    return {
+      x: a.x + part * (b.x - a.x), y: a.y + part * (b.y - a.y),
+      nx: (a.y - b.y) * scale, ny: (b.x - a.x) * scale,
+      phase: distance / 68 + curve * 2, bend: 0,
+    };
+  });
+  return { length, points };
+}
+
 // Sample once per layout. Both pen strokes and the travelling arrow follow
 // the same displaced points, with a short falloff at the card edges.
 function animateInk(svg: SVGSVGElement, paths: string[], route: string) {
@@ -72,17 +115,7 @@ function animateInk(svg: SVGSVGElement, paths: string[], route: string) {
     const [line, sketch, ...tips] = groups[i].querySelectorAll("path");
     tips.forEach(tip => tip.removeAttribute("d"));
     line.setAttribute("d", path);
-    const length = line.getTotalLength();
-    const count = Math.ceil(length / 7);
-    const points = Array.from({length: count + 1}, (_, n) => {
-      const distance = length * n / count;
-      const {x, y} = line.getPointAtLength(distance);
-      const a = line.getPointAtLength(Math.max(0, distance - 1));
-      const b = line.getPointAtLength(Math.min(length, distance + 1));
-      const weight = Math.min(1, distance / 40, (length - distance) / 40);
-      return {x, y, nx: (a.y - b.y) * weight / 2, ny: (b.x - a.x) * weight / 2,
-        phase: distance / 68 + i * 2, bend: 0};
-    });
+    const { length, points } = sampleInk(path, i);
     const markers = i === 2
       ? [.15, .39, .67, .87]
       : length < 290 ? [.29, .73] : [.19, .54, .82];
@@ -114,7 +147,7 @@ function animateInk(svg: SVGSVGElement, paths: string[], route: string) {
   };
   const draw = (time: number) => {
     frame = requestAnimationFrame(draw);
-    if (time - last < 16) return;
+    if (time - last < (pointer ? 16 : 32)) return;
     const ease = 1 - Math.exp(-Math.min(time - last, 50) / 90);
     last = time;
     // The arrow tip reaches the card 12px before its centre, even on a bent path.

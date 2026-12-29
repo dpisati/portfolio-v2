@@ -22,7 +22,10 @@ header.position {
     header.position {
         position: fixed;
         top: auto;
-        bottom: max(8px, env(safe-area-inset-bottom));
+        bottom: max(9px, env(safe-area-inset-bottom));
+        padding: 0;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        pointer-events: none;
     }
 
     .mask {
@@ -83,28 +86,36 @@ header.position {
 
 @include breakpoints.s {
   .navContainer .projectBack, .navContainer .glass {
-    background: color-mix(in srgb, var(--page-background) 61%, transparent);
+    background: color-mix(in srgb, var(--page-background) 93%, transparent);
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      --glass-tint: 48%;
+      --nav-blur: blur(12px) saturate(150%) contrast(.68);
+      :global([data-theme="dark"]) & {
+        --glass-tint: 32%;
+        --nav-blur: blur(12px) saturate(155%) contrast(.8) brightness(.71);
+      }
+      background: linear-gradient(155deg, #ffffff12, transparent 65%),
+        color-mix(in srgb, var(--page-background) var(--glass-tint), transparent);
+      backdrop-filter: var(--nav-blur);
+      -webkit-backdrop-filter: var(--nav-blur);
+    }
     border-color: color-mix(in srgb, var(--brand-on-background-medium) 42%, transparent);
     box-shadow: 0 4px 20px #0003, inset 0 1px 0 #ffffff26;
   }
   .navContainer .glass {
     // The controls sit inside a 1px border and 4px padding.
-    --nav-radius: 1.6rem;
     --control-radius: calc(var(--nav-radius) - 5px);
     border-radius: var(--nav-radius);
 
-    &::before {
-      border-radius: var(--control-radius);
-      background: color-mix(in srgb, var(--brand-on-background-medium) 20%, transparent);
-    }
+    // Keep mobile selection inside its link, even while the bar resizes.
+    &::before { display: none; }
 
     a[aria-label], button.themeToggle {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      // Budget for the back control on both sides, even on pages without it.
-      width: min(68px, calc((100vw - 144px) / 5));
+      width: 100%;
       height: 52px;
       border-radius: var(--control-radius);
       padding: 0;
@@ -124,7 +135,11 @@ header.position {
       }
 
       &.themeToggle::after { content: "Theme"; }
-      &[aria-current="page"] { color: var(--brand-on-background-strong); }
+      transition-property: color, transform;
+      &[aria-current="page"] {
+        color: var(--brand-on-background-strong);
+        background: color-mix(in srgb, var(--brand-on-background-medium) 24%, transparent);
+      }
     }
   }
 }
@@ -180,27 +195,37 @@ header.position {
 }
 
 @include breakpoints.s {
-  .navContainer .projectBack {
-    width: 44px;
-    height: 44px;
-    margin-right: 2px;
+  header.position .navContainer {
+    width: min(480px, 100vw - 2 * max(12px, env(safe-area-inset-left), env(safe-area-inset-right)));
+    padding: 0;
+    pointer-events: auto;
+    --nav-radius: 18px;
   }
-
+  .navContainer .projectBack {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    top: auto;
+    bottom: calc(100% + 10px);
+    right: 0;
+    transform: none;
+    border-radius: var(--nav-radius);
+  }
   .navContainer .glass {
-    > div { gap: 2px; }
-    a[aria-label="Projects"] { width: min(68px, calc((100vw - 144px) / 5 + 8px)); }
+    width: 100%;
+    > div {
+      width: 100%;
+      gap: 3px;
+      > :is(a, button, div:has(a)) { flex: 1 1 0; }
+    }
   }
 }
 
-@media (max-width: 363px) {
-  .navContainer .projectBack { margin-right: 0; }
-  .navContainer .glass {
-    > div { gap: 1px; }
-    a[aria-label], button.themeToggle {
-      min-width: 0;
-      width: calc((100vw - 134px) / 5);
-    }
-    a[aria-label="Projects"] { width: calc((100vw - 134px) / 5 + 9px); }
-    a[aria-label="Gallery"] { width: calc((100vw - 134px) / 5 + 3px); }
+@media (max-width: 768px), (pointer: coarse), (update: slow) {
+  .mask { backdrop-filter: none; }
+  .glass, .projectBack {
+    background: color-mix(in srgb, var(--page-background) 82%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 }

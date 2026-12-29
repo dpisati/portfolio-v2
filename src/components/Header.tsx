@@ -64,7 +64,7 @@ export const Header = () => {
         to="top"
         height="80"
         zIndex={9}
-        style={{ backdropFilter: "none", opacity: 0.5 }}
+        style={{ backdropFilter: "none", opacity: 0.18 }}
       />
       <Row
         fitHeight

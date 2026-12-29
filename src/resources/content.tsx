@@ -230,31 +230,31 @@ const about: About = {
   },
   studies: {
     display: true, // set to false to hide this section
-    title: "Studies",
+    title: "Education & Training",
     institutions: [
       {
         name: "Bachelor of Product Design",
+        shortName: "BDes Product Design",
+        institution: "Mackenzie",
         logo: "/images/tools/mackenzie.png",
-        description: <>Universidade Presbiteriana Mackenzie · São Paulo, Brazil (2007–2011)</>,
+        location: "São Paulo, Brazil",
+        timeframe: "2007–2011",
+        description: "During my four-year bachelor’s degree, I took product ideas from early sketches and technical drawings to 3D models, physical prototypes and finished products. I also studied design principles and semiotics and applied them to visual communication and packaging design.",
       },
       {
         name: "UX Design Certificate",
+        institution: "Google",
         logo: "/images/tools/google.png",
-        description: (
-          <>
-            Google (2023). I deepened my understanding of UX principles, common interaction patterns and how feedback shapes each cycle of design, testing and refinement.
-          </>
-        ),
+        timeframe: "2023",
+        description: "I used design thinking to turn insights from user interviews into wireframes and interactive Figma prototypes. Usability testing helped me challenge assumptions, refine the design and revisit the original problem when needed.",
       },
       {
-        name: "Full Stack Development Certification",
+        name: "Full-Stack Development",
+        institution: "Rocketseat",
         logo: "/images/tools/rocketseat.png",
-        description: <>Rocketseat – Fullstack Development (2022) - React / Node / TypeScript.</>,
+        timeframe: "2022",
+        description: "I earned certificates in React and Node.js and built web and mobile apps from scratch in full-stack bootcamps. I learnt how front-end and back-end development fit together, applying software architecture fundamentals to connect interfaces, APIs, databases and third-party services.",
       },
-      // {
-      //   name: "Skynet – Inventor Assembly & Machine Design (2011)",
-      //   description: <>Certification – Credential ID 1729889642.</>,
-      // },
     ],
   },
   technical: {

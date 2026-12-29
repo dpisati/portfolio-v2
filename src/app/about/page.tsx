@@ -1,8 +1,8 @@
+import Image from "next/image";
 import { LocalTime } from "@/components/about/LocalTime";
 import { DanielScene } from "@/components/DanielScene";
 import { SkillTip } from "@/components/about/SkillTip";
 import { FiGitBranch, FiSliders, FiCheckSquare } from "react-icons/fi";
-import Image from "next/image";
 import Link from "next/link";
 import SkillIcon from "@/components/SkillIcon";
 import TableOfContents from "@/components/about/TableOfContents";
@@ -31,7 +31,7 @@ const agentSkills = [
   { title: "Claude", src: "/images/tools/claude.svg", description: "Claude is an AI assistant. I use it to explore different ways an interface could work before settling on a design." },
   { title: "Codex", src: "/images/tools/codex.svg", description: "Codex is a coding agent. I use it to turn ideas into working changes I can try in the app." },
   { title: "MCP", src: "/images/tools/mcp.svg", description: "Model Context Protocol connects AI assistants to tools and data so they can work with the project’s actual context." },
-  { title: "Agent harnesses", icon: FiSliders, description: "A harness sets the rules, tools and checks for an AI agent. I use it to keep changes within the scope of a task." },
+  { title: "Agent harness & skills", icon: FiSliders, description: "I use a harness to set an agent’s tools, limits and checks. Skills give it reusable instructions for recurring tasks like reviewing an interface." },
   { title: "Multi-agent coordination", icon: FiGitBranch, description: "I divide a larger task between agents so independent parts can progress together, then check how they fit." },
   { title: "Code & UI review", icon: FiCheckSquare, description: "I use automated checks and try the finished flow in the browser to catch differences between the design and the working interface." },
 ];
@@ -351,28 +351,32 @@ export default function About() {
                 marginBottom="m"
                 marginTop="48"
               >
-                {about.studies.title}
+                <span id="Studies">{about.studies.title}</span>
               </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
-                {about.studies.institutions.map((institution, index) => (
-                  <Row data-reveal="" key={`${institution.name}-${index}`} fillWidth gap="16" vertical="start">
-                    <Image
-                      src={institution.logo}
-                      alt=""
-                      width={32}
-                      height={32}
-                      unoptimized
-                      style={{ borderRadius: 7, flexShrink: 0 }}
-                    />
-                    <Column fillWidth gap="4">
-                      <Text id={institution.name} variant="heading-strong-l">
-                        {institution.name}
-                      </Text>
-                      <Text variant="heading-default-xs" onBackground="neutral-weak">
-                        {institution.description}
-                      </Text>
-                    </Column>
-                  </Row>
+              <Column fillWidth gap="40" marginBottom="40">
+                {about.studies.institutions.map((study) => (
+                  <Column data-reveal="" key={study.name} fillWidth className={styles.experience}>
+                    <div className={styles.studyHeading}>
+                      <Image src={study.logo} width={32} height={32} alt="" unoptimized />
+                      <div className={styles.employer}>
+                        <Text id={study.name} variant="heading-strong-l">
+                          {study.institution}
+                        </Text>
+                        <Text className={styles.dates} variant="body-default-s" onBackground="neutral-weak">
+                          {study.location && <span className={styles.studyDetail}>{study.location}<br /></span>}{study.timeframe}
+                        </Text>
+                        <Text className={styles.jobTitle} variant="body-default-s" onBackground="brand-weak">
+                          {study.shortName ? (
+                            <>
+                              <span className={styles.studyDetail}>{study.name}</span>
+                              <abbr className={styles.shortName} title={study.name}>{study.shortName}</abbr>
+                            </>
+                          ) : study.name}
+                        </Text>
+                      </div>
+                    </div>
+                    <Text as="div" variant="body-default-m">{study.description}</Text>
+                  </Column>
                 ))}
               </Column>
             </>
@@ -395,7 +399,7 @@ export default function About() {
                 </Heading>
                 <Text variant="body-default-m" onBackground="neutral-weak">
                   I use Claude and Codex to try out ideas in a working interface. I set up the
-                  instructions, tools and checks for each agent, connect them to project context
+                  tools, checks and reusable skills for each agent, connect them to project context
                   through MCP (Model Context Protocol), and split up the work. Then I read the code
                   and try the whole flow myself.
                 </Text>

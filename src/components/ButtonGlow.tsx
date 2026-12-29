@@ -19,8 +19,8 @@ export function ButtonGlow() {
         frame = 0;
         if (!current) return;
         const bounds = current.getBoundingClientRect();
-        current.style.setProperty("--spot-x", x - bounds.left + "px");
-        current.style.setProperty("--spot-y", y - bounds.top + "px");
+        current.style.setProperty("--spot-x", (100 * (x - bounds.left)) / bounds.width + "%");
+        current.style.setProperty("--spot-y", (100 * (y - bounds.top)) / bounds.height + "%");
         current.dataset.lit = "";
       });
     }

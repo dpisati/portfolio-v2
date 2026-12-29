@@ -10,6 +10,23 @@ const scrollBudget = 220;
 // when they cross the viewport boundary a frame or two apart.
 export function RevealSequence() {
   useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const sections = document.querySelectorAll<HTMLElement>(
+      "[data-scene], .mindset-title, .mindset-closing, [data-scroll-cue]",
+    );
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute("data-motion-paused", !entry.isIntersecting);
+      }
+    });
+    sections.forEach(el => observer.observe(el));
+    return () => {
+      observer.disconnect();
+      sections.forEach(el => el.removeAttribute("data-motion-paused"));
+    };
+  }, []);
+
+  useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches || !("IntersectionObserver" in window)) return;
 

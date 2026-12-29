@@ -231,8 +231,11 @@ export interface About extends BasePageConfig {
     title: string;
     /** List of institutions attended */
     institutions: Array<{
+      shortName?: string;
+      institution: string;
       logo: string;
-      /** Institution name */
+      location?: string;
+      timeframe: string;
       name: string;
       /** Description of studies */
       description: React.ReactNode;

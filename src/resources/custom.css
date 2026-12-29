@@ -447,7 +447,11 @@ hr.section-divider::before {
   isolation: isolate;
   --spot-strength: .18;
 }
-[data-spotlight="solid"] { --spot-strength: .30; }
+[data-spotlight="solid"] {
+  --spot-strength: 1;
+  --spot-mint: #82f5d2;
+  --spot-blue: #69bcff;
+}
 html button[data-spotlight="solid"]:enabled,
 html a[aria-label^="View case study"] > [data-spotlight="solid"] {
   background-color: #83e8f4;
@@ -455,7 +459,6 @@ html a[aria-label^="View case study"] > [data-spotlight="solid"] {
   border-color: #126781;
 }
 html button[data-spotlight="solid"]:enabled * { color: inherit; }
-[data-theme="dark"] [data-spotlight="solid"] { --spot-strength: 1; }
 [data-spotlight]::before {
   content: "";
   position: absolute;
@@ -469,6 +472,14 @@ html button[data-spotlight="solid"]:enabled * { color: inherit; }
   background-position: 0% center;
   opacity: 0;
 }
+/* With a double-size background, the inverse offset centres the gradient on the pointer. */
+[data-spotlight="solid"]::before {
+  mask-image: none;
+  background-image: radial-gradient(ellipse 36% 90% at center,
+    var(--spot-mint), #6de8ed 48%, var(--spot-blue));
+  background-size: 200% 200%;
+  background-position: center;
+}
 [data-spotlight]:focus-visible,
 a:focus-visible [data-spotlight] {
   outline: 2px solid var(--brand-on-background-strong);
@@ -478,7 +489,14 @@ a:focus-visible [data-spotlight] {
 a:focus-visible [data-spotlight]::before { opacity: var(--spot-strength); }
 @media (prefers-reduced-motion: no-preference) {
   [data-spotlight]::before { transition: var(--highlight-fade), background-position var(--highlight-motion); }
-  [data-spotlight][data-lit]:not(:disabled)::before { opacity: var(--spot-strength); background-position: 100% center; }
+  [data-spotlight][data-lit]:not(:disabled)::before { opacity: var(--spot-strength); }
+  [data-spotlight=""][data-lit]::before { background-position: 100% center; }
+  [data-spotlight="solid"]::before {
+    transition: opacity .2s ease, background-position .12s ease-out;
+  }
+  [data-spotlight="solid"][data-lit]::before {
+    background-position: calc(100% - var(--spot-x)) calc(100% - var(--spot-y));
+  }
 }
 
 /* Capture each glass surface separately. Naming their parent blocks the page backdrop. */
@@ -537,6 +555,9 @@ a:focus-visible [data-spotlight]::before { opacity: var(--spot-strength); }
       6px 0 17px -4px var(--highlight-end);
     opacity: 0;
     transition: var(--highlight-fade);
+  }
+  [data-spotlight="solid"]::after {
+    box-shadow: -4px 0 16px -5px var(--spot-mint), 4px 0 16px -5px var(--spot-blue);
   }
   [data-spotlight][data-lit]:not(:disabled)::after { opacity: .38; }
 }
