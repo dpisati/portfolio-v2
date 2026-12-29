@@ -815,10 +815,10 @@ export const projects: Project[] = [
     role: "UX design & frontend development",
     summary:
       "I’m learning the cavaquinho. I built PocketJam to keep my tuner, metronome, chord diagrams and links to samba backing tracks together so I can spend more time playing.",
-    coverImage: "/images/projects/pocketjam/share.png",
+    coverImage: "/images/projects/pocketjam/share-v31.png",
     phonePreview: [
       { file: "en1", alt: "Metronome", width: 640, height: 1385 },
-      { file: "en0", alt: "Cavaquinho tuner", width: 640, height: 1385 },
+      { file: "tuner-v31", alt: "Cavaquinho tuner", width: 640, height: 1385 },
       { file: "en2", alt: "Chord fingerings", width: 640, height: 1385 },
     ],
     accentColor: "#090e12",
@@ -847,7 +847,7 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/projects/pocketjam/en0.webp",
+        src: "/images/projects/pocketjam/tuner-v31.webp",
         alt: "Cavaquinho tuner showing the G string in tune",
         aspectRatio: "640 / 1385",
         caption: "The highlighted peg matches the string the microphone picks up.",
