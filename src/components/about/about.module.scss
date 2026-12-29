@@ -166,7 +166,7 @@
     --violet: #c9a4ff;
   }
   position: relative;
-  row-gap: 6.5rem;
+  row-gap: 8.5rem;
 }
 
 .stop {
@@ -241,7 +241,7 @@
   .timeline {
     --axis: .45rem;
     --indent: 1.8rem;
-    row-gap: 4.75rem;
+    row-gap: 6.4rem;
   }
   .stop {
     padding-left: var(--indent);
@@ -365,6 +365,10 @@
     max-width: 15rem;
     margin-bottom: calc(min(10%, 1.5rem) + 1.25rem);
   }
+}
+
+.aboutContent > hr.divider {
+  margin-block: clamp(4.5rem, 7vw, 5.5rem);
 }
 
 .studyHeading {

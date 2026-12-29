@@ -239,7 +239,7 @@ export default function About() {
               <Heading data-reveal="" as="h2" id={about.work.title} variant="display-strong-s" marginBottom="32">
                 {about.work.title}
               </Heading>
-              <Column fillWidth marginBottom="48" className={styles.timeline}>
+              <Column fillWidth className={styles.timeline}>
                 <CareerProgress />
                 {about.work.experiences.map((experience) => {
                   const projectHref = experience.slug && getProject(experience.slug)
@@ -304,16 +304,16 @@ export default function About() {
 
           {about.studies.display && (
             <>
+              <hr className={`section-divider ${styles.divider}`} />
               <Heading
                 data-reveal="" as="h2"
                 id={about.studies.title}
                 variant="display-strong-s"
                 marginBottom="m"
-                marginTop="48"
               >
                 <span id="Studies">{about.studies.title}</span>
               </Heading>
-              <Column fillWidth gap="40" marginBottom="40">
+              <Column fillWidth gap="40">
                 {about.studies.institutions.map((study) => (
                   <Column data-reveal="" key={study.name} fillWidth className={styles.experience}>
                     <div className={styles.studyHeading}>
@@ -344,12 +344,12 @@ export default function About() {
 
           {about.technical.display && (
             <>
+              <hr className={`section-divider ${styles.divider}`} />
               <Heading
                 data-reveal="" as="h2"
                 id={about.technical.title}
                 variant="display-strong-s"
                 marginBottom="40"
-                marginTop="48"
               >
                 {about.technical.title}
               </Heading>
