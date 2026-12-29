@@ -1,8 +1,9 @@
+import { PortfolioSeo, pageMetadata } from "@/components/PortfolioSeo";
 import { ProjectTransition } from "@/components/PageTransition";
 import { PhonePreview } from "@/components/projects/PhonePreview";
 import { OpenProjectLink } from "@/components/projects/OpenProjectLink";
 import { BeforeAndAfter, EnlargeableMedia, ScrollToHash, ToolTags } from "@/components";
-import { about, baseURL, person, projects as projectsPage } from "@/resources";
+import { person, projects as projectsPage } from "@/resources";
 import { type Project, getProject, getProjects } from "@/resources/projects";
 import {
   Column,
@@ -10,9 +11,7 @@ import {
   Grid,
   Heading,
   Media,
-  Meta,
   Row,
-  Schema,
   SmartLink,
   Tag,
   Text,
@@ -21,6 +20,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "./page.module.scss";
+
+export const dynamicParams = false;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   return getProjects().map((project) => ({ slug: project.slug }));
@@ -35,11 +36,10 @@ export async function generateMetadata({
   const project = getProject(slug);
   if (!project) return {};
 
-  return Meta.generate({
+  return pageMetadata({
     title: `${project.title} | ${project.role} | ${person.name}`,
     description: project.summary,
-    baseURL: baseURL,
-    image: project.coverImage || `/api/og/generate?title=${encodeURIComponent(project.title)}`,
+    image: project.coverImage,
     path: `${projectsPage.path}/${project.slug}`,
   });
 }
@@ -122,19 +122,7 @@ export default async function ProjectCaseStudy({
 
   return (
     <Column as="section" maxWidth="l" horizontal="center" gap="xl" paddingTop="12">
-      <Schema
-        as="article"
-        baseURL={baseURL}
-        path={`${projectsPage.path}/${project.slug}`}
-        title={project.title}
-        description={project.summary}
-        image={project.coverImage}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.icon}`,
-        }}
-      />
+      <PortfolioSeo path={`/projects/${project.slug}`} title={project.title} description={project.summary} image={project.coverImage} />
 
       {/* Header */}
       <Column fillWidth horizontal="center" align="center" gap="16">

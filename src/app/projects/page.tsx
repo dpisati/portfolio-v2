@@ -1,21 +1,15 @@
+import { PortfolioSeo, pageMetadata } from "@/components/PortfolioSeo";
 import { OpenProjectLink } from "@/components/projects/OpenProjectLink";
 import { FiExternalLink } from "react-icons/fi";
 import { MobileCardFocus } from "@/components/projects/MobileCardFocus";
 import { ProjectPreviewCard } from "@/components";
-import { about, baseURL, person, projects as projectsPage } from "@/resources";
+import { projects as projectsPage } from "@/resources";
 import { getProjects } from "@/resources/projects";
-import { Column, Grid, Heading, Meta, Schema, Text } from "@once-ui-system/core";
+import { Column, Grid, Heading, Text } from "@once-ui-system/core";
 import styles from "./page.module.scss";
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: projectsPage.title,
-    description: projectsPage.description,
-    baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(projectsPage.title)}`,
-    path: projectsPage.path,
-  });
-}
+const seo = { path: projectsPage.path, title: "UX Design and Frontend Development Projects | Daniel Pisati", description: projectsPage.description };
+export const metadata = pageMetadata(seo);
 
 export default function Projects() {
   const allProjects = getProjects();
@@ -25,19 +19,7 @@ export default function Projects() {
   return (
     <Column maxWidth="l" paddingTop="24" horizontal="center">
       <MobileCardFocus />
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        path={projectsPage.path}
-        title={projectsPage.title}
-        description={projectsPage.description}
-        image={`/api/og/generate?title=${encodeURIComponent(projectsPage.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.icon}`,
-        }}
-      />
+      <PortfolioSeo {...seo} />
       <Column maxWidth="s" horizontal="center" gap="16" marginBottom="xl">
         <Heading variant="display-strong-m" align="center">
           {projectsPage.title}

@@ -1,3 +1,4 @@
+import { PortfolioSeo } from "@/components/PortfolioSeo";
 import { ArrowButton } from "@/components/ArrowButton";
 import { MobileCardFocus } from "@/components/projects/MobileCardFocus";
 import type { Metadata } from "next";
@@ -28,7 +29,6 @@ import {
   Heading,
   Icon,
   Row,
-  Schema,
   Tag,
   Text,
 } from "@once-ui-system/core";
@@ -69,19 +69,7 @@ export default function Home() {
     <Column className={styles.homeStack} maxWidth="m" gap="128" paddingY="0" horizontal="center">
       <RevealSequence />
       <MobileCardFocus />
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        path={home.path}
-        title={home.title}
-        description={home.description}
-        image={home.image}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.icon}`,
-        }}
-      />
+      <PortfolioSeo path="/" title={home.title} description={home.description} />
       <Column fillWidth horizontal="center" gap="48" className="portfolio-intro">
         <CursorGlow page />
         <div className={sceneStyles.split + " " + sceneStyles.intro}>

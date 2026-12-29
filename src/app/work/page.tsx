@@ -1,17 +1,11 @@
+import { PortfolioSeo, pageMetadata } from "@/components/PortfolioSeo";
 import { getProjects } from "@/resources/projects";
 import { BeforeAndAfter } from "@/components";
-import { about, baseURL, person, work } from "@/resources";
-import { Column, Heading, Meta, Schema, Text } from "@once-ui-system/core";
+import { work } from "@/resources";
+import { Column, Heading, Text } from "@once-ui-system/core";
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: work.title,
-    description: work.description,
-    baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(work.title)}`,
-    path: work.path,
-  });
-}
+const seo = { path: work.path, title: "Interface Redesigns Before and After | Daniel Pisati", description: "Compare interface designs before and after changes to navigation, project planning and other everyday workflows." };
+export const metadata = pageMetadata(seo);
 
 const beforeAndAfters = getProjects().flatMap((project) =>
   (project.beforeAfter ?? []).map(({ before, after, description, sidebarDetail }) => ({
@@ -26,19 +20,7 @@ const beforeAndAfters = getProjects().flatMap((project) =>
 export default function Work() {
   return (
     <Column maxWidth="m" paddingTop="24">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        path={work.path}
-        title={work.title}
-        description={work.description}
-        image={`/api/og/generate?title=${encodeURIComponent(work.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.icon}`,
-        }}
-      />
+      <PortfolioSeo {...seo} />
       <Heading marginBottom="l" variant="display-default-m" align="center">
         {work.title}
       </Heading>

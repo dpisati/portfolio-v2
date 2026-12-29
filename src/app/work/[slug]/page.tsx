@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/components/PortfolioSeo";
+import { getProject } from "@/resources/projects";
 import { BeforeAndAfter, CustomMDX, ScrollToHash } from "@/components";
 import { Projects } from "@/components/work/Projects";
 import { about, baseURL, person, work, workExperience } from "@/resources";
@@ -18,6 +20,8 @@ import {
 } from "@once-ui-system/core";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+
+export const dynamicParams = false;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const posts = getPosts(["src", "app", "work", "projects"]);
@@ -54,12 +58,12 @@ export async function generateMetadata({
   }
 
   if (fullExperience) {
-    return Meta.generate({
-      title: fullExperience.company,
-      description: fullExperience.description,
-      baseURL: baseURL,
-      image: fullExperience.mainImg,
-      path: `${work.path}/${fullExperience.slug}`,
+    const project = getProject(fullExperience.slug);
+    if (project) return pageMetadata({
+      path: `/projects/${project.slug}`,
+      title: `${project.title} | ${person.name}`,
+      description: project.summary,
+      image: project.coverImage,
     });
   }
 

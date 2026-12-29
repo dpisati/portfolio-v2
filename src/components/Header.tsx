@@ -98,6 +98,7 @@ export const Header = () => {
                 strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M20 12H4m7-7-7 7 7 7" />
               </svg>
+              <span className={styles.backLabel} aria-hidden="true">Back</span>
             </button>
           )}
           <nav ref={navigation} aria-label="Main" className={styles.glass}>

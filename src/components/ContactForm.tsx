@@ -174,7 +174,7 @@ export function ContactForm({ ...flex }: ContactFormProps) {
       />
       <div className={sceneStyles.split + " " + sceneStyles.contact}>
         <Column fillWidth horizontal="center">
-          <Heading data-reveal="" marginBottom="s" variant="display-strong-xs">
+          <Heading as="h2" data-reveal="" marginBottom="s" variant="display-strong-xs">
             Let’s chat
           </Heading>
           <Text

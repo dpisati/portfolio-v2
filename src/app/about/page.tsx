@@ -1,3 +1,4 @@
+import { PortfolioSeo, pageMetadata } from "@/components/PortfolioSeo";
 import Image from "next/image";
 import { LocalTime } from "@/components/about/LocalTime";
 import { DanielScene } from "@/components/DanielScene";
@@ -10,7 +11,7 @@ import styles from "@/components/about/about.module.scss";
 import { RevealSequence } from "../EntryReveal";
 import { CareerProgress } from "@/components/about/CareerProgress";
 import { ProjectScreens } from "@/components/about/ProjectScreens";
-import { about, baseURL, person, social } from "@/resources";
+import { about, person, social } from "@/resources";
 import { getProject } from "@/resources/projects";
 import { ToolTags } from "@/components/projects/ToolTags";
 import {
@@ -19,9 +20,7 @@ import {
   Heading,
   Icon,
   IconButton,
-  Meta,
   Row,
-  Schema,
   Tag,
   Text,
 } from "@once-ui-system/core";
@@ -36,15 +35,8 @@ const agentSkills = [
   { title: "Code & UI review", icon: FiCheckSquare, description: "I use automated checks and try the finished flow in the browser to catch differences between the design and the working interface." },
 ];
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: about.title,
-    description: about.description,
-    baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(about.title)}`,
-    path: about.path,
-  });
-}
+const seo = { path: about.path, title: "About Daniel Pisati | UX Designer and Frontend Developer", description: about.description };
+export const metadata = pageMetadata(seo);
 
 // Lead each carousel with four distinct views for the inline previews.
 const featuredScreens: Record<string, string[]> = {
@@ -121,19 +113,7 @@ export default function About() {
   return (
     <Column maxWidth="m">
       <RevealSequence />
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        title={about.title}
-        description={about.description}
-        path={about.path}
-        image={`/api/og/generate?title=${encodeURIComponent(about.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.icon}`,
-        }}
-      />
+      <PortfolioSeo {...seo} />
       {about.tableOfContent.display && (
         <Column
           className={styles.contents}
