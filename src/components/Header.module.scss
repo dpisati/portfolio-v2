@@ -33,11 +33,16 @@
   z-index: 2;
   padding: 4px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--page-background) 52%, transparent);
+  background: color-mix(in srgb, var(--page-background) 46%, transparent);
   border: 1px solid var(--neutral-alpha-medium);
   box-shadow: inset 0 1px 0 #ffffff14, 0 6px 24px #0002;
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  // Compress extreme backdrops so labels remain readable over bright screenshots.
+  --glass-filter: blur(18px) saturate(150%) contrast(.76);
+  :global([data-theme="dark"]) & {
+    --glass-filter: blur(18px) saturate(150%) contrast(.84) brightness(.73);
+  }
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
 }
 
 .glass {
@@ -76,7 +81,7 @@
 
 @include breakpoints.s {
   .navContainer .projectBack, .navContainer .glass {
-    background: color-mix(in srgb, var(--page-background) 68%, transparent);
+    background: color-mix(in srgb, var(--page-background) 61%, transparent);
     border-color: color-mix(in srgb, var(--brand-on-background-medium) 42%, transparent);
     box-shadow: 0 4px 20px #0003, inset 0 1px 0 #ffffff26;
   }
@@ -121,6 +126,12 @@
   }
 }
 
+@keyframes reflection {
+  0% { transform: translateX(-105%); opacity: 0; }
+  35% { opacity: .85; }
+  100% { transform: translateX(105%); opacity: 0; }
+}
+
 .projectBack {
   flex: none;
   width: 46px;
@@ -132,11 +143,49 @@
   cursor: pointer;
   margin-right: 10px;
 
-  &:hover, &:focus-visible {
-    color: var(--brand-on-background-strong);
-    border-color: currentColor;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
   }
-  &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  &::before {
+    background: linear-gradient(115deg, #75f5dced, #82dfffdf 48%, #c9bbffed);
+    background-size: 170% 100%;
+  }
+  &::after {
+    background: linear-gradient(115deg, transparent 32%, #fff9 48%, transparent 60%);
+    transform: translateX(-110%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color .2s, border-color .2s, box-shadow .3s;
+    &::before { transition: opacity .2s, background-position .65s ease; }
+    svg { transition: transform .32s cubic-bezier(.2,.8,.3,1); }
+  }
+
+  @mixin highlighted {
+    color: #07232e;
+    border-color: #82dfff;
+    box-shadow: inset 0 1px 0 #fff8, 0 3px 18px #38d6db42;
+    &::before { opacity: 1; background-position: 100% 50%; }
+    @media (prefers-reduced-motion: no-preference) {
+      svg { transform: translateX(-3px); }
+      &::after { animation: reflection .68s ease-out both; }
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { @include highlighted; }
+  }
+  &:active, &:focus-visible { @include highlighted; }
+  &:focus-visible { outline: 2px solid var(--brand-on-background-strong); outline-offset: 2px; }
 }
 
 @include breakpoints.s {
