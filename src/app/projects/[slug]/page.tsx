@@ -43,6 +43,20 @@ export async function generateMetadata({
   });
 }
 
+function ProjectLinks({ project }: { project: Project }) {
+  if (!project.url) return null;
+  return (
+    <Row vertical="center" className={project.liveUrl ? styles.projectLinks : undefined}>
+      {project.liveUrl && (
+        <ArrowButton href={project.liveUrl}>{`Open ${project.title}`}</ArrowButton>
+      )}
+      <SmartLink href={project.url} suffixIcon="arrowUpRightFromSquare">
+        <Text variant="body-default-m">{project.personal ? "View on GitHub" : "Visit website"}</Text>
+      </SmartLink>
+    </Row>
+  );
+}
+
 function Bullet() {
   return <Flex minWidth="8" height="8" radius="full" background="brand-strong" marginTop="8" />;
 }
@@ -162,14 +176,7 @@ export default async function ProjectCaseStudy({
               <Text variant="label-strong-s" onBackground="neutral-strong">
                 {project.liveUrl ? "Links" : project.personal ? "Source" : "Live"}
               </Text>
-              <Row vertical="center" className={project.liveUrl ? styles.projectLinks : undefined}>
-                {project.liveUrl && (
-                  <ArrowButton href={project.liveUrl}>{`${project.liveAction ?? "Open"} ${project.title}`}</ArrowButton>
-                )}
-                <SmartLink href={project.url} suffixIcon="arrowUpRightFromSquare">
-                  <Text variant="body-default-m">{project.personal ? "View on GitHub" : "Visit website"}</Text>
-                </SmartLink>
-              </Row>
+              <ProjectLinks project={project} />
             </Column>
           )}
         </Grid>
@@ -408,6 +415,11 @@ export default async function ProjectCaseStudy({
       {/* Footer nav */}
       <Column maxWidth="s" fillWidth horizontal="center" gap="24" paddingTop="24">
         <hr className="section-divider" />
+        {project.personal && (
+          <div className={styles.linkGroup} style={{ width: "100%", display: "grid", justifyItems: "center" }}>
+            <ProjectLinks project={project} />
+          </div>
+        )}
         <SmartLink href={projectsPage.path}>
           <Text variant="label-strong-m">← Back to all projects</Text>
         </SmartLink>

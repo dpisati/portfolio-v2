@@ -28,7 +28,7 @@
         a, button { min-width: 44px; min-height: 44px; }
     }
 }
-.glass {
+.projectBack, .glass {
   position: relative;
   z-index: 2;
   padding: 4px;
@@ -38,6 +38,9 @@
   box-shadow: inset 0 1px 0 #ffffff14, 0 6px 24px #0002;
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.glass {
   a, button { position: relative; border-radius: 999px; }
   a[aria-current="page"] { background: transparent; }
   &::before {
@@ -72,10 +75,12 @@
 }
 
 @include breakpoints.s {
-  .navContainer .glass {
+  .navContainer .projectBack, .navContainer .glass {
     background: color-mix(in srgb, var(--page-background) 68%, transparent);
     border-color: color-mix(in srgb, var(--brand-on-background-medium) 42%, transparent);
     box-shadow: 0 4px 20px #0003, inset 0 1px 0 #ffffff26;
+  }
+  .navContainer .glass {
     // The controls sit inside a 1px border and 4px padding.
     --nav-radius: 1.6rem;
     --control-radius: calc(var(--nav-radius) - 5px);
@@ -112,6 +117,37 @@
 
       &.themeToggle::after { content: "Theme"; }
       &[aria-current="page"] { color: var(--brand-on-background-strong); }
+    }
+  }
+}
+
+.projectBack {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  color: var(--neutral-on-background-strong);
+  cursor: pointer;
+  margin-right: 10px;
+
+  &:hover, &:focus-visible {
+    color: var(--brand-on-background-strong);
+    border-color: currentColor;
+  }
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+}
+
+@include breakpoints.s {
+  .navContainer:has(.projectBack) {
+    .projectBack { width: 48px; height: 48px; margin-right: 8px; }
+    .glass {
+      > div { gap: 2px; }
+      a[aria-label], button.themeToggle {
+        width: clamp(44px, calc((100vw - 108px) / 5), 68px);
+        &::after { font-size: clamp(10px, 3vw, .8rem); }
+      }
     }
   }
 }

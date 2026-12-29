@@ -1,12 +1,13 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
 import { about, blog, display, gallery, person, projects, routes } from "@/resources";
 import styles from "./Header.module.scss";
+import { isProjectDetail } from "./ScrollToTop";
 import { ThemeToggle } from "./ThemeToggle";
 
 type TimeDisplayProps = {
@@ -47,6 +48,7 @@ const navLinkProps = { size: "l", prefetch: false } as const;
 
 export const Header = () => {
   const pathname = usePathname() ?? "";
+  const router = useRouter();
   const navigation = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -113,6 +115,22 @@ export const Header = () => {
           {display.location && <Row s={{ hide: true }}>{person.location}</Row>}
         </Row>
         <Row padding="4" fillWidth horizontal="center" className={styles.navContainer}>
+          {isProjectDetail(pathname) && (
+            <button
+              type="button"
+              aria-label="Back to previous page or all projects"
+              className={styles.projectBack}
+              onClick={() => {
+                if (history.state?.portfolioOrigin?.detail === pathname) router.back();
+                else router.replace("/projects");
+              }}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 12H4m7-7-7 7 7 7" />
+              </svg>
+            </button>
+          )}
           <nav ref={navigation} aria-label="Main" className={styles.glass}>
             <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
               {routes["/"] && (

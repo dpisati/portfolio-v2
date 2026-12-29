@@ -60,7 +60,6 @@ export interface Project {
   /** Link to the live product / company site. */
   url?: string;
   liveUrl?: string;
-  liveAction?: string;
   /** Development technology ids (see tools.ts). */
   technologies: string[];
   /** Design tool ids (see tools.ts). */
@@ -890,8 +889,7 @@ export const projects: Project[] = [
       { file: "camera-activity", alt: "Camera activity history", width: 780, height: 1688 },
     ],
     url: "https://github.com/dpisati/PawWatch",
-    liveUrl: "https://www.pisati.dev/pawwatch/install",
-    liveAction: "Install",
+    liveUrl: "https://www.pisati.dev/pawwatch",
     technologies: ["react", "javascript", "tailwind", "node", "express", "docker"],
     designTools: [],
     company: {
