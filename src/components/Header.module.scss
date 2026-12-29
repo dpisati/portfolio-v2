@@ -8,7 +8,13 @@
     mask-size: 100% 100%;
 }
 
+header.position {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+}
+
 .navContainer {
+    position: relative;
     touch-action: manipulation;
 }
 
@@ -72,13 +78,6 @@
   display: none;
 }
 
-@media (max-width: 370px) {
-  .navContainer .glass {
-    a, button { width: 44px; padding-inline: 0; }
-    > div { gap: 2px; }
-  }
-}
-
 @include breakpoints.s {
   .navContainer .projectBack, .navContainer .glass {
     background: color-mix(in srgb, var(--page-background) 61%, transparent);
@@ -101,7 +100,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      width: clamp(55px, 16vw, 68px);
+      // Budget for the back control on both sides, even on pages without it.
+      width: min(68px, calc((100vw - 144px) / 5));
       height: 52px;
       border-radius: var(--control-radius);
       padding: 0;
@@ -110,7 +110,7 @@
 
       &::after {
         content: attr(aria-label);
-        font-size: .8rem;
+        font-size: clamp(10px, 3vw, .8rem);
         font-weight: 600;
         line-height: 1.1;
       }
@@ -133,7 +133,10 @@
 }
 
 .projectBack {
-  flex: none;
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
   width: 46px;
   height: 46px;
   align-self: center;
@@ -141,7 +144,7 @@
   place-items: center;
   color: var(--neutral-on-background-strong);
   cursor: pointer;
-  margin-right: 10px;
+  margin-right: 6px;
 
   overflow: hidden;
   isolation: isolate;
@@ -189,14 +192,27 @@
 }
 
 @include breakpoints.s {
-  .navContainer:has(.projectBack) {
-    .projectBack { width: 48px; height: 48px; margin-right: 8px; }
-    .glass {
-      > div { gap: 2px; }
-      a[aria-label], button.themeToggle {
-        width: clamp(44px, calc((100vw - 108px) / 5), 68px);
-        &::after { font-size: clamp(10px, 3vw, .8rem); }
-      }
+  .navContainer .projectBack {
+    width: 44px;
+    height: 44px;
+    margin-right: 2px;
+  }
+
+  .navContainer .glass {
+    > div { gap: 2px; }
+    a[aria-label="Projects"] { width: min(68px, calc((100vw - 144px) / 5 + 8px)); }
+  }
+}
+
+@media (max-width: 363px) {
+  .navContainer .projectBack { margin-right: 0; }
+  .navContainer .glass {
+    > div { gap: 1px; }
+    a[aria-label], button.themeToggle {
+      min-width: 0;
+      width: calc((100vw - 134px) / 5);
     }
+    a[aria-label="Projects"] { width: calc((100vw - 134px) / 5 + 9px); }
+    a[aria-label="Gallery"] { width: calc((100vw - 134px) / 5 + 3px); }
   }
 }
