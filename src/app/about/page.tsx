@@ -1,3 +1,5 @@
+import { LocalTime } from "@/components/about/LocalTime";
+import { DanielScene } from "@/components/DanielScene";
 import { SkillTip } from "@/components/about/SkillTip";
 import { FiGitBranch, FiSliders, FiCheckSquare } from "react-icons/fi";
 import Image from "next/image";
@@ -12,7 +14,6 @@ import { about, baseURL, person, social } from "@/resources";
 import { getProject } from "@/resources/projects";
 import { ToolTags } from "@/components/projects/ToolTags";
 import {
-  Avatar,
   Button,
   Column,
   Heading,
@@ -149,9 +150,8 @@ export default function About() {
       <Row fillWidth s={{ direction: "column" }} horizontal="center">
         {about.avatar.display && (
           <Column
-            data-reveal=""
+            className={styles.portrait}
             fitHeight
-            s={{ style: { paddingTop: "40px" } }}
             minWidth="160"
             paddingX="l"
             paddingBottom="xl"
@@ -159,20 +159,25 @@ export default function About() {
             flex={3}
             horizontal="center"
           >
-            <Avatar src={person.avatar} size="xl" />
-            <Row gap="8" vertical="center">
-              <Icon onBackground="accent-weak" name="globe" />
-              New Zealand time
-            </Row>
-            {person.languages && person.languages.length > 0 && (
-              <Row wrap gap="8">
-                {person.languages.map((language, index) => (
-                  <Tag key={index} size="l">
-                    {language}
-                  </Tag>
-                ))}
+            <DanielScene scene="hero" />
+            <Column data-reveal="" horizontal="center" gap="m">
+              <Row gap="8" vertical="center">
+                <Icon onBackground="accent-weak" name="globe" />
+                New Zealand
               </Row>
-            )}
+              <Text variant="body-default-s" onBackground="neutral-weak">
+                <LocalTime timeZone={person.location} />
+              </Text>
+              {person.languages && person.languages.length > 0 && (
+                <Row wrap gap="8" horizontal="center">
+                  {person.languages.map((language, index) => (
+                    <Tag key={index} size="l">
+                      {language}
+                    </Tag>
+                  ))}
+                </Row>
+              )}
+            </Column>
           </Column>
         )}
         <Column className={styles.aboutContent} flex={9} paddingBottom="128">

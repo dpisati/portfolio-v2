@@ -555,7 +555,7 @@ export const projects: Project[] = [
       { file: "mobile/daily-plan", alt: "Daily meals and nutrition totals", width: 860, height: 1864 },
       { file: "mobile/shopping", alt: "Combined shopping list", width: 780, height: 1800 },
     ],
-    accentColor: "#BCE2D4",
+    accentColor: "#143C31",
     url: "https://github.com/dpisati/macroprato",
     liveUrl: "https://meal.pisati.dev/",
     technologies: ["nextjs", "react", "typescript", "css", "playwright"],

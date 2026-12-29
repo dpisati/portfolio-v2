@@ -491,8 +491,20 @@ a:focus-visible [data-spotlight]::before { opacity: var(--spot-strength); }
 ::view-transition-new(portfolio-back) { animation: none; }
 ::view-transition-group(*) { animation-duration: .23s; }
 ::view-transition-group(.shared-cover) { z-index: 2; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+/* Move a single snapshot of the character and all four floating tools. */
+::view-transition-group(.shared-daniel) {
+  z-index: 3;
+  animation-duration: .52s;
+  animation-timing-function: cubic-bezier(.42,0,.22,1);
+}
+::view-transition-old(.shared-daniel) { display: none; }
+::view-transition-new(.shared-daniel) { animation: none; }
 ::view-transition-old(.route-page) { animation: route-out .15s ease-in both; }
 ::view-transition-new(.route-page) { animation: route-in .22s ease-out both; }
+/* Let outgoing copy clear the character’s path before the new headline appears. */
+:root:has(.portfolio-intro)::view-transition-new(.route-page) {
+  animation-delay: .15s;
+}
 @keyframes route-in { from { opacity: 0; transform: translateY(5px); } }
 @keyframes route-out { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {

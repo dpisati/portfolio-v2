@@ -25,6 +25,15 @@ export function PageTransition({ children }: React.PropsWithChildren) {
   );
 }
 
+export function HeroTransition({ children }: React.PropsWithChildren) {
+  if (!Boundary) return children;
+  return (
+    <Boundary name="daniel-hero" share="shared-daniel" enter="none" exit="none" update="none">
+      {children}
+    </Boundary>
+  );
+}
+
 export function ProjectTransition({ slug, children }: React.PropsWithChildren<{ slug: string }>) {
   if (!Boundary) return children;
   return (

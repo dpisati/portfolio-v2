@@ -348,3 +348,16 @@
 @keyframes showTip {
   from { opacity: 0; transform: scale(.97); }
 }
+
+.portrait.portrait {
+  padding-top: 3.25rem;
+  @media (min-width: 769px) and (max-width: 960px) {
+    padding-inline: .75rem;
+  }
+  [data-scene="hero"] {
+    top: auto;
+    transform: none;
+    max-width: 15rem;
+    margin-bottom: calc(min(10%, 1.5rem) + 1.25rem);
+  }
+}

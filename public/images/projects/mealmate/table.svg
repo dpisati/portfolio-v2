@@ -1,23 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
   <defs>
-    <g id="plate" stroke="white" stroke-width="2">
-      <circle r="234" fill="white" fill-opacity=".13"/>
-      <circle r="217"/>
-      <circle r="162" stroke-width="9" stroke-opacity=".36"/>
-      <circle r="155"/>
-    </g>
-    <g id="leaf" stroke="#00634f" stroke-width="3" stroke-linecap="round">
-      <path d="M0 0Q-24-64 40-88Q64-24 0 0Z M-5 10L32-71M10-22L4-46M16-36L34-46"/>
-    </g>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#a5e6cd" opacity=".18"/>
+    </pattern>
   </defs>
-  <g opacity=".55">
-    <use href="#plate" x="-62" y="92"/>
-    <use href="#plate" x="1002" y="431"/>
-  </g>
-  <g opacity=".32">
-    <use href="#leaf" transform="translate(59 454) rotate(9)"/>
-    <use href="#leaf" transform="translate(56 450) rotate(-48) scale(.75)"/>
-    <use href="#leaf" transform="translate(892 72) rotate(175)"/>
-    <use href="#leaf" transform="translate(898 76) rotate(128) scale(.65)"/>
-  </g>
+  <path fill="#81dec1" opacity=".045" d="M0 0H328L0 410Z"/>
+  <path fill="#081e19" opacity=".16" d="M960 540H632L960 130Z"/>
+  <path fill="url(#grid)" d="M0 0H960V540H0Z"/>
 </svg>

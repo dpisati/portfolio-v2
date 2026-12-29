@@ -2,10 +2,11 @@ import Image from "next/image";
 import contactAvatar from "../../public/images/daniel-contact.webp";
 import { FiMail, FiMessageCircle, FiUsers } from "react-icons/fi";
 import { PiChatsCircleBold, PiPencilSimpleBold, PiLightbulbBold } from "react-icons/pi";
+import { HeroTransition } from "./PageTransition";
 import styles from "./DanielScene.module.scss";
 
 export function DanielScene({ scene }: { scene: "hero" | "design" | "contact" }) {
-  return (
+  const artwork = (
     <div className={styles.scene} data-scene={scene} data-reveal={scene === "hero" ? undefined : ""} aria-hidden={scene !== "hero"}>
       <Image
         className={styles.character}
@@ -61,4 +62,5 @@ export function DanielScene({ scene }: { scene: "hero" | "design" | "contact" })
       )}
     </div>
   );
+  return scene === "hero" ? <HeroTransition>{artwork}</HeroTransition> : artwork;
 }
