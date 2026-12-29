@@ -1,12 +1,25 @@
-import { SiAdobephotoshop, SiDocker, SiFigma, SiJavascript, SiTypescript } from "react-icons/si";
+import { SiAdobephotoshop, SiDocker, SiFigma, SiJavascript, SiTypescript, SiNodedotjs, SiPostgresql, SiNextdotjs, SiPython, SiFirebase, SiStorybook, SiHtml5, SiCss3, SiMui, SiReact, SiRedux, SiJest, SiGo } from "react-icons/si";
 import type { IconType } from "react-icons";
 import styles from "./ToolTags.module.scss";
 import Image from "next/image";
 import { toolLookup } from "@/resources/tools";
-import { Row, Tag } from "@once-ui-system/core";
+import { Row } from "@once-ui-system/core";
 
 // Use single-colour artwork where a silhouette would lose the lettering.
 const neutralIcons: Partial<Record<string, IconType>> = {
+  go: SiGo,
+  node: SiNodedotjs,
+  postgres: SiPostgresql,
+  nextjs: SiNextdotjs,
+  python: SiPython,
+  firebase: SiFirebase,
+  storybook: SiStorybook,
+  html: SiHtml5,
+  css: SiCss3,
+  "material-ui": SiMui,
+  react: SiReact,
+  redux: SiRedux,
+  jest: SiJest,
   docker: SiDocker,
   figma: SiFigma,
   photoshop: SiAdobephotoshop,
@@ -15,68 +28,27 @@ const neutralIcons: Partial<Record<string, IconType>> = {
 };
 
 interface ToolTagsProps {
-  neutral?: boolean;
   /** Tool ids that map to entries in tools.ts */
   tools: string[];
   size?: "s" | "m" | "l";
 }
 
-export function ToolTags({ tools, size = "m", neutral = false }: ToolTagsProps) {
+export function ToolTags({ tools, size = "m" }: ToolTagsProps) {
   return (
     <Row wrap gap="8">
       {tools.map((toolId) => {
         const meta = toolLookup[toolId];
         if (!meta) return null;
-        if (neutral) {
-          const Mark = neutralIcons[toolId] ?? meta.icon;
-          return (
-            <span key={toolId} className={styles.neutral} data-tool={toolId}>
-              {typeof Mark === "string" ? (
-                <Image src={Mark} alt="" width={18} height={18} />
-              ) : (
-                <Mark size={18} aria-hidden />
-              )}
-              {meta.title}
-            </span>
-          );
-        }
+        const Mark = neutralIcons[toolId] ?? meta.icon;
         return (
-          <Tag
-            key={toolId}
-            size={size}
-            style={{
-              background: meta.backgroundColor,
-              color: meta.textColor,
-              display: "flex",
-              alignItems: "center",
-              gap: "0.4rem",
-              padding: "4px 8px",
-            }}
-          >
-            {typeof meta.icon !== "string" ? (
-              <meta.icon aria-hidden size={20} style={{ verticalAlign: "middle", marginRight: 6 }} />
+          <span key={toolId} className={styles.neutral} data-tool={toolId} data-size={size}>
+            {typeof Mark === "string" ? (
+              <Image src={Mark} alt="" width={18} height={18} />
             ) : (
-              <Image
-                loading="lazy"
-                src={meta.icon}
-                alt=""
-                width={18}
-                height={18}
-                style={{
-                  objectFit: "contain",
-                  filter:
-                    toolId === "nextjs"
-                      ? "invert(1)"
-                      : ["claude", "codex", "express", "github"].includes(toolId)
-                        ? "brightness(0) invert(1)"
-                        : undefined,
-                  verticalAlign: "middle",
-                  marginRight: 6,
-                }}
-              />
+              <Mark size={18} aria-hidden />
             )}
             {meta.title}
-          </Tag>
+          </span>
         );
       })}
     </Row>

@@ -9,6 +9,7 @@ type Origin = { detail: string; url: string; y: number };
 
 export function ScrollToTop() {
   const pathname = usePathname();
+  const lastPath = useRef(pathname);
   const pending = useRef<Origin | null>(null);
   const restore = useRef<Origin | null>(null);
 
@@ -28,6 +29,8 @@ export function ScrollToTop() {
   }, []);
 
   useLayoutEffect(() => {
+    const from = lastPath.current;
+    lastPath.current = pathname;
     const clicked = pending.current;
     pending.current = null;
     if (clicked && clicked.detail === pathname) {
@@ -41,6 +44,38 @@ export function ScrollToTop() {
 
     const previous = restore.current;
     restore.current = null;
+    // Explicit list links create a new entry, so popstate alone misses them.
+    if (pathname === "/projects" && isProjectDetail(from)) {
+      const target = from.replace(/\/$/, "");
+      const showCard = () => {
+        const card = Array.from(document.links).find(link => link.pathname === target);
+        if (!card) return false;
+        const rect = card.getBoundingClientRect();
+        const mobile = matchMedia("(max-width: 768px)").matches;
+        const top = mobile ? 12 : 96;
+        const bottom = window.innerHeight - (mobile ? 88 : 12);
+        const space = bottom - top;
+        if (rect.top < top || rect.bottom > bottom) {
+          const desired = top + Math.max(0, (space - rect.height) / 2);
+          window.scrollBy({ top: rect.top - desired, behavior: "instant" });
+        }
+        return true;
+      };
+      if (previous?.url === location.href) {
+        window.scrollTo({ top: previous.y, behavior: "instant" });
+      }
+      // Next may scroll during commit or stream the grid after this effect.
+      const observer = new MutationObserver(() => {
+        if (showCard()) observer.disconnect();
+      });
+      if (!showCard()) observer.observe(document.body, { childList: true, subtree: true });
+      const frame = requestAnimationFrame(showCard);
+      return () => {
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+        window.removeEventListener("popstate", onPop);
+      };
+    }
     if (previous?.url === location.href) {
       window.scrollTo({ top: previous.y, behavior: "instant" });
     } else if (!location.hash) {

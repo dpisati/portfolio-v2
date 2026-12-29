@@ -319,8 +319,8 @@ export default function Home() {
                       {category.description}
                     </Text>
                     <div className={styles.toolRows}>
-                      <ToolTags tools={category.items.slice(0, -2)} neutral />
-                      <ToolTags tools={category.items.slice(-2)} neutral />
+                      <ToolTags tools={category.items.slice(0, -2)} />
+                      <ToolTags tools={category.items.slice(-2)} />
                     </div>
                   </Column>
                 </Flex>

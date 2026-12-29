@@ -102,7 +102,6 @@ export const careerHistory: LegacyCareerEntry[] = [
       "react",
       "typescript",
       "material-ui",
-      "emotion-css",
       "storybook",
       "jest",
       "node",

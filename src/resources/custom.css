@@ -452,8 +452,7 @@ hr.section-divider::before {
   --spot-mint: #82f5d2;
   --spot-blue: #69bcff;
 }
-html button[data-spotlight="solid"]:enabled,
-html a[aria-label^="View case study"] > [data-spotlight="solid"] {
+html button[data-spotlight="solid"]:enabled {
   background-color: #83e8f4;
   color: #082737;
   border-color: #126781;

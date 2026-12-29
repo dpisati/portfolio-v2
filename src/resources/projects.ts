@@ -227,7 +227,6 @@ export const projects: Project[] = [
       "react",
       "typescript",
       "material-ui",
-      "emotion-css",
       "storybook",
       "jest",
       "node",

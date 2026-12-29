@@ -640,10 +640,10 @@ html[lang="pt-BR"] .pair > span[lang="en"] {
   font-weight: 650;
   line-height: 1.25;
   min-height: 40px;
-  padding: 9px 16px;
+  padding: 9px 20px;
   border-radius: 14px;
   text-decoration: none;
-  gap: 7px;
+  gap: 10px;
 }
 .paw .links a:not(.cta, .language a) {
   background: #fff9;

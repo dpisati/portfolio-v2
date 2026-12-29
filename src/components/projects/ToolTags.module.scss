@@ -12,6 +12,14 @@
   line-height: 1.25;
   white-space: nowrap;
 
+  &[data-size="s"] {
+    padding: .25rem .5rem;
+    gap: .375rem;
+    font-size: .8125rem;
+    img, svg { width: 1rem; height: 1rem; }
+  }
+  &[data-size="l"] { font-size: .9375rem; }
+
   img, svg {
     width: 1.125rem;
     height: 1.125rem;
@@ -23,7 +31,10 @@
   &[data-tool="playwright"] img { filter: grayscale(1) brightness(.65); }
   &[data-tool="affinity"] img,
   &[data-tool="microvellum"] img,
-  &[data-tool="nextjs"] img {
+  &[data-tool="excel"] img,
+  &[data-tool="project"] img,
+  &[data-tool="inventor"] img,
+  &[data-tool="autocad"] img {
     filter: grayscale(1) contrast(1.5);
   }
 }
@@ -33,7 +44,10 @@
   &[data-tool="playwright"] img { filter: grayscale(1) brightness(.65) invert(1); }
   &[data-tool="affinity"] img,
   &[data-tool="microvellum"] img,
-  &[data-tool="nextjs"] img {
+  &[data-tool="excel"] img,
+  &[data-tool="project"] img,
+  &[data-tool="inventor"] img,
+  &[data-tool="autocad"] img {
     filter: grayscale(1) contrast(1.5) invert(1);
   }
 }

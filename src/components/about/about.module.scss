@@ -106,7 +106,7 @@
 .jobTitle:last-child { grid-column: 1 / -1; }
 .caseLink {
   justify-self: end;
-  color: var(--brand-on-background-medium);
+  color: var(--neutral-on-background-strong);
   text-decoration: none;
 
   // Expand the native link to the whole entry, below the gallery controls.
@@ -129,8 +129,9 @@
     font-weight: 600;
     line-height: 1.2;
     border-radius: 999px;
-    border: 1px solid var(--brand-alpha-medium);
-    background: var(--brand-alpha-weak);
+    border: 1px solid var(--neutral-alpha-medium);
+    background: var(--neutral-alpha-weak);
+    color: var(--neutral-on-background-strong);
     white-space: nowrap;
   }
   @mixin highlight {
@@ -138,12 +139,16 @@
       background: var(--neutral-alpha-weak);
       border-color: var(--neutral-alpha-medium);
     }
-    > span { background: var(--brand-alpha-medium); }
+    > span {
+      background: #83e8f4;
+      color: #082737;
+      border-color: #126781;
+    }
   }
   @media (hover: hover) and (pointer: fine) {
-    &:hover { @include highlight; }
+    .experience:hover & { @include highlight; }
   }
-  &:focus-visible { @include highlight; }
+  &:focus-visible, &:active { @include highlight; }
   &:focus-visible::after { outline: 2px solid currentColor; }
   @media (prefers-reduced-motion: no-preference) {
     &::after, > span { transition: background-color .18s, border-color .18s; }

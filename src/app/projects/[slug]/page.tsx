@@ -1,6 +1,6 @@
 import { ProjectTransition } from "@/components/PageTransition";
 import { PhonePreview } from "@/components/projects/PhonePreview";
-import { ArrowButton } from "@/components/ArrowButton";
+import { OpenProjectLink } from "@/components/projects/OpenProjectLink";
 import { BeforeAndAfter, EnlargeableMedia, ScrollToHash, ToolTags } from "@/components";
 import { about, baseURL, person, projects as projectsPage } from "@/resources";
 import { type Project, getProject, getProjects } from "@/resources/projects";
@@ -46,7 +46,7 @@ export async function generateMetadata({
 
 function BackToProjects() {
   return (
-    <Link data-spotlight="" href={projectsPage.path} className={styles.backButton}>
+    <Link scroll={false} data-spotlight="" href={projectsPage.path} className={styles.backButton}>
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M20 12H4m7-7-7 7 7 7" />
@@ -61,10 +61,10 @@ function ProjectLinks({ project }: { project: Project }) {
   return (
     <Row vertical="center" className={project.liveUrl ? styles.projectLinks : undefined}>
       {project.liveUrl && (
-        <ArrowButton href={project.liveUrl}>{`Open ${project.title}`}</ArrowButton>
+        <OpenProjectLink href={project.liveUrl} title={project.title} />
       )}
       <SmartLink href={project.url} suffixIcon="arrowUpRightFromSquare">
-        <Text variant="body-default-m">{project.personal ? "View on GitHub" : "Visit website"}</Text>
+        <Text variant="body-default-m">{project.personal ? <><span className={styles.githubPrefix}>View on </span>GitHub</> : "Visit website"}</Text>
       </SmartLink>
     </Row>
   );
