@@ -595,8 +595,8 @@ export const projects: Project[] = [
         description: "Watching the feed and managing the room are different responsibilities. I added server-side permission checks for master room controls so the server decides who can use them, even if a client shows the wrong controls.",
       },
       {
-        title: "Seeing a little more at dusk",
-        description: "I use the Canvas API to sample the light in each frame and brighten the shadows before sending the video. A lamp in one corner has less influence on the rest of the picture. The camera still needs some light to work with.",
+        title: "Keeping the room open",
+        description: "I made language and theme changes apply without reconnecting the camera. The viewer can also return to an active room after a reload if the saved session is still valid.",
       },
     ],
     outcomes: [
@@ -637,10 +637,10 @@ export const projects: Project[] = [
         caption: "When I want to say hello, I tap Talk. The red button shows my microphone is live. I can stop at any time, and it switches off after 30 seconds.",
       },
       {
-        src: "/images/projects/pawwatch/low-light.webp",
-        alt: "Simulated camera feed with the moon button active and shadow detail enhanced in grayscale",
+        src: "/images/projects/pawwatch/preferences.webp",
+        alt: "PawWatch settings with language and appearance controls",
         aspectRatio: "390 / 844",
-        caption: "As the room gets darker, I can tap the moon to bring out details in the shadows. Tapping again brings back the original colour feed.",
+        caption: "I can switch between Portuguese and English, or follow the phone’s light and dark settings without leaving the room.",
       },
       {
         src: "/images/projects/pawwatch/bark-settings.webp",
