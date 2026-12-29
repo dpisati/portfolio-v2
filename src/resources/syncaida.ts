@@ -18,7 +18,7 @@ export const syncaida = {
   role: "UX Designer & Frontend Developer",
   timeframe: "Sep 2026 – Present",
   summary:
-    "I design how teams move from email to tasks and orders. I guide AI agents through implementation and test the interactions in the app before release.",
+    "I design new features and improve existing workflows across Syncaida. I work with AI agents to implement and test changes, then try them in the app and refine how they feel.",
   coverImage: "/images/projects/syncaida-now.webp",
   fullBleedCover: true,
   laptopPreview: true,
@@ -48,7 +48,7 @@ export const syncaida = {
     "Give similar actions a consistent place across tables, calendars and visual editors.",
   ],
   contributions: [
-    "I redesigned the sidebar to put search beside the everyday tools, bring settings into view and let people organise modules around their work.",
+    "I design how people find and use tools across the product. For example, I redesigned the sidebar so teams could organise modules around their work and reach search and settings more easily.",
     "I work out which details to show first and how the controls should fit when space is tight.",
     "I look after the AI harness. That means setting up the instructions, tools and checks for each agent and planning how their changes fit together.",
     "I try the changes in the app and work through anything that feels awkward, even when the code passes its checks.",
@@ -57,7 +57,7 @@ export const syncaida = {
     {
       title: "Start with the task",
       description:
-        "In the inbox, opening a message used to cover the list. I wanted people to read a message and move straight to the next one, so I designed an Outlook-style reading pane alongside the list.",
+        "I start by identifying what gets in the way of a task. In the inbox, for example, opening a message used to cover the list. I wanted people to read a message and move straight to the next one, so I designed an Outlook-style reading pane alongside the list.",
     },
     {
       title: "Working with agents",

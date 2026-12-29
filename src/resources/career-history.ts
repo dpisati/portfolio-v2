@@ -1,3 +1,4 @@
+import { roleSummaries } from "./role-summaries";
 import { syncaidaExperience } from "./syncaida";
 
 // Transformed career history data adapted from legacy portfolio format
@@ -30,11 +31,11 @@ export const careerHistory: LegacyCareerEntry[] = [
   {
     year: "Dec 2023 – Sep 2026",
     slug: "proworkflow",
-    milestone: "I redesigned ProWorkflow’s interface for Nexus, keeping the familiar workflows people had relied on for years in Classic.",
+    milestone: "I combined UX design and frontend development during the move from Classic to Nexus.",
     company: "ProWorkflow",
     title: "UX Designer and Frontend Developer",
     description:
-      "I redesigned project planning for the move from ProWorkflow Classic to Nexus, taking the list, board and timeline from Figma to React.",
+      roleSummaries.proworkflow,
     tools: ["claude", "react", "typescript", "graphql", "material-ui", "tailwind", "playwright", "figma"],
     url: "https://proworkflow.com/",
     color: "#FF5733",
@@ -97,7 +98,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     company: "Urban Intelligence",
     title: "UI/UX Designer and Fullstack Developer",
     description:
-      "I helped people explore local risks by bringing maps and charts together. I worked on the layouts in Figma, the shared components and the API behind them.",
+      roleSummaries.urban,
     tools: [
       "react",
       "typescript",
@@ -151,7 +152,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     company: "Phocas Software",
     title: "Software Developer",
     description:
-      "I built React dashboards and helped maintain micro-frontends for a business intelligence platform used by more than 30,000 people.",
+      roleSummaries.phocas,
     tools: ["react", "typescript", "redux", "material-ui", "emotion-css", "storybook", "jest"],
     url: "https://www.phocassoftware.com/",
     color: "#07b8d6",
@@ -169,7 +170,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     company: "Tripod Digital",
     title: "Frontend Developer / UX Designer",
     description:
-      "I helped build Mixr, a tool for creating augmented reality experiences. I tried out the flow in Figma, then built the interface and connected it to Firebase.",
+      roleSummaries.tripod,
     tools: ["react", "typescript", "sass", "figma"],
     url: "https://tripod-digital.co.nz/",
     color: "#15aca3",
@@ -187,7 +188,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     company: "Motorly",
     title: "Frontend Developer / UX Designer",
     description:
-      "I worked on a simpler way to compare cars. I sketched the search journey in Figma and built the frontend so people could weigh up their options side by side.",
+      roleSummaries.motorly,
     tools: ["nextjs", "react", "css-modules", "firebase", "figma"],
     url: "https://www.motorly.co.nz/",
     color: "#FF0042",
@@ -205,7 +206,7 @@ export const careerHistory: LegacyCareerEntry[] = [
     company: "Joinery Scene",
     title: "Product Designer",
     description:
-      "While designing furniture, I noticed the factory team had to retype every showroom order. I wrote a script that transferred the details from Excel into our 3D software.",
+      "I designed furniture and worked with the factory team to improve how designs moved into production. One example was a script I wrote to transfer showroom orders from Excel into our 3D software.",
     tools: ["microvellum", "autocad", "excel", "photoshop", "javascript"],
     url: "https://www.joineryscene.co.nz/",
     color: "#ae9773",

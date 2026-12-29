@@ -235,7 +235,7 @@ export default async function ProjectCaseStudy({
       </Section>
 
       {/* Contributions */}
-      <Section title={project.personal ? "What I built" : "My part in the project"}>
+      <Section title={project.personal ? "What I built" : "Examples of my work"}>
         <BulletList items={project.contributions} />
       </Section>
 

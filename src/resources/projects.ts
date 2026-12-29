@@ -1,3 +1,4 @@
+import { roleSummaries } from "./role-summaries";
 import { proworkflowIllustrations, urbanIllustrations } from "./galleryCredits";
 import { syncaida } from "./syncaida";
 
@@ -103,7 +104,7 @@ export const projects: Project[] = [
     role: "UX Designer & Frontend Developer",
     timeframe: "Dec 2023 – Sep 2026",
     summary:
-      "I redesigned project planning for the move from ProWorkflow Classic to Nexus, taking the list, board and timeline from Figma to React.",
+      roleSummaries.proworkflow,
     coverImage: "/images/projects/proworkflow-main.png",
     accentColor: "#FF5733",
     url: "https://proworkflow.com/",
@@ -128,7 +129,7 @@ export const projects: Project[] = [
       "I worked with the team on the UX and made Figma prototypes we could discuss before building.",
       "I built React and TypeScript screens with the frontend team and connected them to the shared component library.",
       "I helped maintain the components shared across the apps.",
-      "I redesigned the project list, Kanban board, project details and Gantt chart.",
+      "Examples of the views I redesigned include the project list, Kanban board, project details and Gantt chart.",
       "I wrote Playwright tests for the steps people rely on most.",
     ],
     process: [
@@ -219,7 +220,7 @@ export const projects: Project[] = [
     role: "UI/UX Designer & Fullstack Developer",
     timeframe: "Mar 2023 – Dec 2023",
     summary:
-      "I helped people explore local risks by bringing maps and charts together. I worked on the layouts in Figma, the shared components and the API behind them.",
+      roleSummaries.urban,
     coverImage: "/images/projects/ui-main.png",
     accentColor: "#336791",
     url: "https://www.urbanintelligence.co.nz/",
@@ -330,7 +331,7 @@ export const projects: Project[] = [
     role: "Software Developer",
     timeframe: "Oct 2021 – Mar 2023",
     summary:
-      "I built React dashboards and helped maintain micro-frontends for a business intelligence platform used by more than 30,000 people.",
+      roleSummaries.phocas,
     coverImage: "/images/projects/phocas-main.png",
     accentColor: "#07b8d6",
     url: "https://www.phocassoftware.com/",
@@ -422,7 +423,7 @@ export const projects: Project[] = [
     role: "Frontend Developer & UX Designer",
     timeframe: "Mar 2021 – Sep 2021",
     summary:
-      "I helped build Mixr, a tool for creating augmented reality experiences. I tried out the flow in Figma, then built the interface and connected it to Firebase.",
+      roleSummaries.tripod,
     coverImage: "/images/projects/mixr.png",
     accentColor: "#7D44A1",
     url: "https://tripod-digital.co.nz/",
@@ -481,7 +482,7 @@ export const projects: Project[] = [
     role: "Frontend Developer & UX Designer",
     timeframe: "Mar 2021 – Sep 2021",
     summary:
-      "I worked on a simpler way to compare cars. I sketched the search journey in Figma and built the frontend so people could weigh up their options side by side.",
+      roleSummaries.motorly,
     coverImage: "/images/projects/motorly.png",
     accentColor: "#FF0042",
     url: "https://www.motorly.co.nz/",

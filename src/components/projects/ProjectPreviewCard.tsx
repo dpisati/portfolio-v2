@@ -79,9 +79,7 @@ export function ProjectPreviewCard({ project, priority, featured }: ProjectPrevi
           {project.role}
         </Text>
         <Text variant="body-default-s" onBackground="neutral-weak" wrap="balance">
-          {featured && project.slug === "proworkflow"
-            ? "I redesigned project planning as teams moved from ProWorkflow Classic to Nexus. I took the list, board and timeline from Figma prototypes to React."
-            : project.summary}
+          {project.summary}
         </Text>
         {highlights ? (
           <Column gap="8" paddingTop="8" className={styles.featuredTools}>
