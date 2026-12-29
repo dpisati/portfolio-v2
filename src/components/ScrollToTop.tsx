@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 export const isProjectDetail = (path: string) => /^\/projects\/[^/]+\/?$/.test(path);
 
@@ -27,7 +27,7 @@ export function ScrollToTop() {
     return () => document.removeEventListener("click", capture, true);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const clicked = pending.current;
     pending.current = null;
     if (clicked && clicked.detail === pathname) {

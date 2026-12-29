@@ -1,5 +1,6 @@
 "use client";
 
+import { burstAt } from "./buttonSparks";
 import styles from "./DanielScene.module.scss";
 
 export function ScrollCue({ label }: { label?: string }) {
@@ -16,6 +17,7 @@ export function ScrollCue({ label }: { label?: string }) {
         if (!section) return;
 
         event.preventDefault();
+        if (label) burstAt(event.currentTarget);
         if (window.location.hash !== hash) window.history.pushState(null, "", hash);
         section.focus({ preventScroll: true });
         section.scrollIntoView({

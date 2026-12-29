@@ -2,6 +2,7 @@ import "@/resources/custom.css";
 import "@once-ui-system/core/css/styles.css";
 import "@once-ui-system/core/css/tokens.css";
 
+import { PageTransition } from "@/components/PageTransition";
 import { ButtonGlow } from "@/components/ButtonGlow";
 import classNames from "classnames";
 
@@ -160,9 +161,11 @@ export default async function RootLayout({
             horizontal="center"
             flex={1}
           >
-            <Flex horizontal="center" fillWidth minHeight="0">
-              <RouteGuard>{children}</RouteGuard>
-            </Flex>
+            <PageTransition>
+              <Flex horizontal="center" fillWidth minHeight="0">
+                <RouteGuard>{children}</RouteGuard>
+              </Flex>
+            </PageTransition>
           </Flex>
           <Footer />
         </Column>

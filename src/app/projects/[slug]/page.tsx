@@ -1,3 +1,4 @@
+import { ProjectTransition } from "@/components/PageTransition";
 import { PhonePreview } from "@/components/projects/PhonePreview";
 import { ArrowButton } from "@/components/ArrowButton";
 import { BeforeAndAfter, EnlargeableMedia, ScrollToHash, ToolTags } from "@/components";
@@ -154,17 +155,19 @@ export default async function ProjectCaseStudy({
       </Column>
 
       {/* Hero */}
-      {project.phonePreview ? <PhonePreview project={project} priority /> : <Media
-        priority
-        sizes="(max-width: 1200px) 100vw, 1200px"
-        aspectRatio="16 / 9"
-        radius="l"
-        objectFit={project.fullBleedCover ? "cover" : "contain"}
-        alt={`${project.title} cover`}
-        src={project.coverImage}
-        className={project.fullBleedCover ? undefined : styles.hero}
-        style={project.fullBleedCover ? undefined : { background: project.accentColor }}
-      />}
+      <ProjectTransition slug={project.slug}>
+        {project.phonePreview ? <PhonePreview project={project} priority /> : <Media
+          priority
+          sizes="(max-width: 1200px) 100vw, 1200px"
+          aspectRatio="16 / 9"
+          radius="l"
+          objectFit={project.fullBleedCover ? "cover" : "contain"}
+          alt={`${project.title} cover`}
+          src={project.coverImage}
+          className={project.fullBleedCover ? undefined : styles.hero}
+          style={project.fullBleedCover ? undefined : { background: project.accentColor }}
+        />}
+      </ProjectTransition>
 
       {/* At a glance */}
       <Column maxWidth="s" fillWidth gap="24">

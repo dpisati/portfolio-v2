@@ -299,7 +299,7 @@ export default function About() {
                           {projectHref && (
                             <Link className={styles.caseLink} href={projectHref}
                               aria-label={`View case study for ${experience.company}`}>
-                              <span data-spotlight="" data-reveal="">View case study <span aria-hidden="true">→</span></span>
+                              <span data-spotlight="solid" data-reveal="">View case study <span aria-hidden="true">→</span></span>
                             </Link>
                           )}
                         </div>

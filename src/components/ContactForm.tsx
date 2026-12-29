@@ -1,5 +1,6 @@
 "use client";
 
+import { burstAt } from "./buttonSparks";
 import { DanielScene } from "@/components/DanielScene";
 import sceneStyles from "@/components/DanielScene.module.scss";
 import { mailchimp, person } from "@/resources";
@@ -41,6 +42,7 @@ export function ContactForm({ ...flex }: ContactFormProps) {
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   const sending = useRef(false);
+  const badge = useRef<HTMLDivElement>(null);
   const resultTitle = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const restoreFocus = useRef(false);
@@ -48,6 +50,7 @@ export function ContactForm({ ...flex }: ContactFormProps) {
 
   useEffect(() => {
     if (result) resultTitle.current?.focus();
+    if (status === "success" && badge.current) return burstAt(badge.current);
     if (status === "idle" && restoreFocus.current) {
       restoreFocus.current = false;
       formRef.current?.querySelector<HTMLInputElement>("#contact-name")?.focus();
@@ -292,7 +295,7 @@ export function ContactForm({ ...flex }: ContactFormProps) {
                     </span>
                   </div>
                   <Row height="48" vertical="center" marginTop="12">
-                    <Button data-spotlight="" type="submit" size="m" fillWidth disabled={disabled}>
+                    <Button data-spotlight="solid" type="submit" size="m" fillWidth disabled={disabled}>
                       {disabled ? <span className={feedback.sending}>Sending…</span> : "Send Message"}
                     </Button>
                   </Row>
@@ -303,7 +306,7 @@ export function ContactForm({ ...flex }: ContactFormProps) {
             </div>
             {result && (
               <div className={feedback.result + (status === "success" ? "" : " " + feedback.problem)}>
-                <div className={feedback.badge} aria-hidden="true">
+                <div ref={badge} className={feedback.badge} aria-hidden="true">
                   {status === "success" && (
                     <span className={feedback.confetti}>
                       {Array.from({ length: 24 }, (_, index) => <i key={index} />)}
@@ -318,12 +321,12 @@ export function ContactForm({ ...flex }: ContactFormProps) {
                 <h3 tabIndex={-1} ref={resultTitle}>{result.title}</h3>
                 <p>{result.detail}</p>
                 <div className={feedback.actions}>
-                  <Button data-spotlight="" type="button" variant={status === "success" ? "primary" : "secondary"}
+                  <Button data-spotlight={status === "success" ? "solid" : ""} type="button" variant={status === "success" ? "primary" : "secondary"}
                     onClick={returnToForm}>
                     {status === "success" ? "Send another message" : "Edit draft"}
                   </Button>
                   {(status === "offline" || status === "unconfirmed") && (
-                    <Button data-spotlight="" type="submit">Try again</Button>
+                    <Button data-spotlight="solid" type="submit">Try again</Button>
                   )}
                 </div>
               </div>

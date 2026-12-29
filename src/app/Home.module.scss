@@ -111,7 +111,7 @@
   .waiting { opacity: .48; transition: none; }
   .waiting.offscreen { opacity: .62; translate: 0 14px; }
   .entered {
-    transition: opacity .32s ease-out, translate .44s cubic-bezier(.2,.7,.2,1);
+    transition: var(--highlight-fade), translate var(--highlight-motion);
     transition-delay: var(--entry-delay, 0ms);
   }
 

@@ -7,6 +7,7 @@ import { Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
 import { about, blog, display, gallery, person, projects, routes } from "@/resources";
 import styles from "./Header.module.scss";
+import { useProjectBack } from "./PageTransition";
 import { isProjectDetail } from "./ScrollToTop";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -49,6 +50,7 @@ const navLinkProps = { size: "l", prefetch: false } as const;
 export const Header = () => {
   const pathname = usePathname() ?? "";
   const router = useRouter();
+  const goBack = useProjectBack();
   const navigation = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -121,7 +123,7 @@ export const Header = () => {
               aria-label="Back to previous page or all projects"
               className={styles.projectBack}
               onClick={() => {
-                if (history.state?.portfolioOrigin?.detail === pathname) router.back();
+                if (history.state?.portfolioOrigin?.detail === pathname) goBack(() => router.back());
                 else router.replace("/projects");
               }}
             >

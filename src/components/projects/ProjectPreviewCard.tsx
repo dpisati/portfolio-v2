@@ -1,3 +1,4 @@
+import { ProjectTransition } from "../PageTransition";
 import { PhonePreview } from "./PhonePreview";
 import { CursorGlow } from "@/components/CursorGlow";
 import Image from "next/image";
@@ -60,7 +61,7 @@ export function ProjectPreviewCard({ project, priority, featured }: ProjectPrevi
     >
       <CursorGlow />
       <div className={styles.cover}>
-        {cover}
+        <ProjectTransition slug={project.slug}>{cover}</ProjectTransition>
         <div data-case-hint="" className={styles.overlay}>
           <span data-spotlight="solid">Read case study <span aria-hidden="true">→</span></span>
         </div>
