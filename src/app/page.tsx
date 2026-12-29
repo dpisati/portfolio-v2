@@ -1,4 +1,4 @@
-import { PortfolioSeo } from "@/components/PortfolioSeo";
+import { expertise, PortfolioSeo } from "@/components/PortfolioSeo";
 import { ArrowButton } from "@/components/ArrowButton";
 import { MobileCardFocus } from "@/components/projects/MobileCardFocus";
 import type { Metadata } from "next";
@@ -43,6 +43,7 @@ const shareImage = {
 
 export const metadata: Metadata = {
   title: home.title,
+  keywords: [person.name, ...expertise],
   description: home.description,
   alternates: { canonical: baseURL },
   openGraph: {
@@ -75,7 +76,7 @@ export default function Home() {
         <div className={sceneStyles.split + " " + sceneStyles.intro}>
           <Column className={styles.profile} gap="24" horizontal="start">
             <Text variant="heading-strong-m" onBackground="brand-medium">
-              Hi, I’m {person.firstName}.
+              Hi, I’m {person.name}.
             </Text>
             <Heading as="h1" variant="display-strong-l">
               {home.headline}

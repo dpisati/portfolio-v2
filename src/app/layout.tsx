@@ -7,26 +7,25 @@ import { ButtonGlow } from "@/components/ButtonGlow";
 import classNames from "classnames";
 
 import { Footer, Header, Providers, RouteGuard, ScrollToTop } from "@/components";
-import { baseURL, dataStyle, effects, fonts, home, style } from "@/resources";
+import type { Metadata } from "next";
+import { baseURL, dataStyle, effects, fonts, home, person, style } from "@/resources";
 import {
   Background,
   Column,
   Flex,
-  Meta,
   type opacity as OpacityType,
   RevealFx,
   type SpacingToken,
 } from "@once-ui-system/core";
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: home.title,
-    description: home.description,
-    baseURL: baseURL,
-    path: home.path,
-    image: home.image,
-  });
-}
+export const metadata: Metadata = {
+  metadataBase: new URL(baseURL),
+  title: home.title,
+  description: home.description,
+  authors: [{ name: person.name, url: new URL("/about", baseURL) }],
+  creator: person.name,
+  robots: { googleBot: { "max-image-preview": "large" } },
+};
 
 export default async function RootLayout({
   children,

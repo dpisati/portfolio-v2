@@ -55,11 +55,11 @@ const home: Home = {
   image: "/images/og/daniel-pisati-hero.jpg",
   label: "Home",
   title: `${person.name} | UX Designer and Frontend Developer`,
-  description: `I design and build web apps for teams managing projects, customers and data. Explore my work from early sketches to working React and TypeScript interfaces.`,
+  description: `Daniel Pisati is a UX designer and frontend developer based in New Zealand. Explore his work in product design, React, TypeScript and AI-assisted development.`,
   headline: <>UX Designer and Frontend Developer</>,
   subline: <>UX design, frontend development and AI-assisted implementation.</>,
   quickPitch: (
-    <>With over 10 years in design and 5 years of programming, I turn what I learn from people into software that makes their day a little easier.</>
+    <>I’m based in New Zealand. With over 10 years in design and 5 years of programming, I turn what I learn from people into software that makes everyday tasks easier.</>
   ),
   philosophy: {
     display: true,
