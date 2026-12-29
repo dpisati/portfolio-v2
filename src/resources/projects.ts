@@ -837,7 +837,7 @@ export const projects: Project[] = [
     ],
     accentColor: "#090e12",
     url: "https://github.com/dpisati/pocketjam",
-    liveUrl: "https://music.pisati.dev/app",
+    liveUrl: "https://music.pisati.dev/",
     technologies: ["nextjs", "react", "typescript", "tailwind"],
     designTools: [],
     company: {
