@@ -116,7 +116,7 @@ header.position {
       align-items: center;
       justify-content: center;
       width: 100%;
-      height: 52px;
+      height: var(--nav-control-height);
       border-radius: var(--control-radius);
       padding: 0;
       gap: 3px;
@@ -200,14 +200,19 @@ header.position {
     padding: 0;
     pointer-events: auto;
     --nav-radius: 18px;
+    --nav-control-height: 52px;
+    --nav-inset: 5px;
+    --nav-gap: 3px;
   }
   .navContainer .projectBack {
-    width: 48px;
-    height: 48px;
+    // Five controls share the row with two 1px dividers and six gaps.
+    width: calc((100% - 2 * var(--nav-inset) - 2px - 6 * var(--nav-gap)) / 5);
+    height: var(--nav-control-height);
+    svg { width: 26px; height: 26px; }
     margin: 0;
     top: auto;
     bottom: calc(100% + 10px);
-    right: 0;
+    right: var(--nav-inset);
     transform: none;
     border-radius: var(--nav-radius);
   }
@@ -215,8 +220,9 @@ header.position {
     width: 100%;
     > div {
       width: 100%;
-      gap: 3px;
-      > :is(a, button, div:has(a)) { flex: 1 1 0; }
+      gap: var(--nav-gap);
+      // Include the two border pixels on Home and Theme in the flex basis.
+      > :is(a, button, div:has(a)) { box-sizing: border-box; flex: 1 1 2px; }
     }
   }
 }
