@@ -53,6 +53,7 @@ export interface Project {
   coverImage: string;
   fullBleedCover?: boolean;
   laptopPreview?: boolean;
+  phonePreview?: { file: string; alt: string; width: number; height: number }[];
   comparisonNote?: string;
   /** Accent colour used for the cover backdrop. */
   accentColor: string;
@@ -550,8 +551,11 @@ export const projects: Project[] = [
     summary:
       "I built MealMate to plan a week around the food I actually eat. I can mix my own meals with recipe suggestions and take one shopping list to the supermarket.",
     coverImage: "/images/projects/mealmate/desktop/daily-plan.webp",
-    fullBleedCover: true,
-    laptopPreview: true,
+    phonePreview: [
+      { file: "mobile/weekly-plan", alt: "Weekly meal calendar", width: 860, height: 1864 },
+      { file: "mobile/daily-plan", alt: "Daily meals and nutrition totals", width: 860, height: 1864 },
+      { file: "mobile/shopping", alt: "Combined shopping list", width: 780, height: 1800 },
+    ],
     accentColor: "#BCE2D4",
     url: "https://github.com/dpisati/macroprato",
     liveUrl: "https://meal.pisati.dev/",
@@ -826,7 +830,11 @@ export const projects: Project[] = [
     summary:
       "I built PocketJam for short practice sessions. I can tune my cavaquinho or guitar, set a tempo and work through chord changes without switching apps.",
     coverImage: "/images/projects/pocketjam/share.png",
-    fullBleedCover: true,
+    phonePreview: [
+      { file: "en1", alt: "Metronome", width: 640, height: 1385 },
+      { file: "en0", alt: "Cavaquinho tuner", width: 640, height: 1385 },
+      { file: "en2", alt: "Chord fingerings", width: 640, height: 1385 },
+    ],
     accentColor: "#090e12",
     url: "https://github.com/dpisati/pocketjam",
     liveUrl: "https://music.pisati.dev/app",
@@ -887,8 +895,11 @@ export const projects: Project[] = [
       "I built PawWatch in my spare time to check in on my two Scotties. An old phone lets me see how they’re doing, say hello and catch up on any barking I missed.",
     coverImage: "/images/projects/pawwatch/terriers-hero-scottie.webp",
     accentColor: "#F3D397",
-    fullBleedCover: true,
-    laptopPreview: true,
+    phonePreview: [
+      { file: "welmob-scottie", alt: "Welcome screen", width: 780, height: 1688 },
+      { file: "live-viewer", alt: "Demo video of two Scotties", width: 780, height: 1688 },
+      { file: "camera-activity", alt: "Camera activity history", width: 780, height: 1688 },
+    ],
     url: "https://github.com/dpisati/PawWatch",
     liveUrl: "https://www.pisati.dev/pawwatch/install",
     liveAction: "Install",

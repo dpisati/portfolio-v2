@@ -1,0 +1,46 @@
+.stage {
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4%;
+  flex: none;
+  border-radius: var(--radius-l);
+  background-image: radial-gradient(ellipse at 50% 36%, #ffffff30, transparent 75%);
+}
+
+.phone {
+  flex: none;
+  height: 44cqw;
+  padding: 1.3cqw .72cqw;
+  box-sizing: content-box;
+  background: #101115;
+  border-radius: 2.8cqw;
+  box-shadow: inset 0 0 0 .2cqw #737781, 0 0 0 .12cqw #191b21,
+    0 1.6cqw 2.6cqw -.6cqw #0005;
+  position: relative;
+
+  &:nth-child(2) {
+    height: 49cqw;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: .56cqw 40% auto;
+    height: .32cqw;
+    background: #42464d;
+    border-radius: 1cqw;
+  }
+
+  img {
+    display: block;
+    width: auto;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    border-radius: 1.65cqw;
+  }
+}

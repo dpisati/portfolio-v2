@@ -1,3 +1,4 @@
+import { PhonePreview } from "@/components/projects/PhonePreview";
 import { ArrowButton } from "@/components/ArrowButton";
 import { BeforeAndAfter, EnlargeableMedia, ScrollToHash, ToolTags } from "@/components";
 import { about, baseURL, person, projects as projectsPage } from "@/resources";
@@ -134,7 +135,7 @@ export default async function ProjectCaseStudy({
       </Column>
 
       {/* Hero */}
-      <Media
+      {project.phonePreview ? <PhonePreview project={project} priority /> : <Media
         priority
         sizes="(max-width: 1200px) 100vw, 1200px"
         aspectRatio="16 / 9"
@@ -144,7 +145,7 @@ export default async function ProjectCaseStudy({
         src={project.coverImage}
         className={project.fullBleedCover ? undefined : styles.hero}
         style={project.fullBleedCover ? undefined : { background: project.accentColor }}
-      />
+      />}
 
       {/* At a glance */}
       <Column maxWidth="s" fillWidth gap="24">

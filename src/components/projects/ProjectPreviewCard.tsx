@@ -1,3 +1,4 @@
+import { PhonePreview } from "./PhonePreview";
 import { CursorGlow } from "@/components/CursorGlow";
 import Image from "next/image";
 import styles from "./ProjectPreviewCard.module.scss";
@@ -18,7 +19,9 @@ const featuredTools: Record<string, string[]> = {
 
 export function ProjectPreviewCard({ project, priority, featured }: ProjectPreviewCardProps) {
   const highlights = featured && featuredTools[project.slug];
-  const cover = project.laptopPreview ? (
+  const cover = project.phonePreview ? (
+    <PhonePreview project={project} priority={priority} />
+  ) : project.laptopPreview ? (
     <div className={styles.preview} style={{ background: project.accentColor }}>
       <div className={styles.laptop}>
         <Image
