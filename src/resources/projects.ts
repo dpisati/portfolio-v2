@@ -59,6 +59,7 @@ export interface Project {
   /** Link to the live product / company site. */
   url?: string;
   liveUrl?: string;
+  liveAction?: string;
   /** Development technology ids (see tools.ts). */
   technologies: string[];
   /** Design tool ids (see tools.ts). */
@@ -540,124 +541,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "pawwatch",
-    personal: true,
-    title: "PawWatch",
-    tagline: "An old phone, a second life and two Scottish Terriers.",
-    timeframe: "Personal project",
-    role: "UX design & full-stack development",
-    summary:
-      "I built PawWatch in my spare time to check in on my two Scotties. An old phone lets me see how they’re doing, say hello and catch up on any barking I missed.",
-    coverImage: "/images/projects/pawwatch/terriers-hero-scottie.webp",
-    accentColor: "#F3D397",
-    fullBleedCover: true,
-    laptopPreview: true,
-    url: "https://github.com/dpisati/PawWatch",
-    liveUrl: "https://www.pisati.dev/pawwatch",
-    technologies: ["react", "javascript", "tailwind", "node", "express", "docker"],
-    designTools: [],
-    company: {
-      industry: "Personal project · Pet care",
-      about:
-        "I wondered if an old phone tucked away in a drawer could double as a home security camera. My two Scottish Terriers gave me a good reason to try. I wanted to see how they were doing while I was out and know if they’d been barking before I checked in.",
-    },
-    overview:
-      "I prop up the old phone at home, plug it in and leave PawWatch open. From another device, I join the same private room to see and hear what’s happening at home. When I tap “I’m heading out”, the app marks the start of my time away. I can check the bark history later, even if I never opened the viewer while I was out.",
-    objectives: [
-      "Rejoin the last room with a tap, or forget it on a shared device.",
-      "Keep the camera in view while I check the activity log or adjust the sound.",
-      "See how often the dogs barked and for how long, with a breakdown by day.",
-    ],
-    contributions: [
-      "I put the controls over the full-screen feed so I can reach them with one thumb without scrolling past the dogs.",
-      "I separated listening from speaking. I can keep listening in the background, say a quick hello or play a gentle music loop on the phone at home.",
-      "I made PawWatch an installable web app and added automatic reconnection for brief network drops. Background audio and picture in picture depend on the browser and device.",
-    ],
-    process: [
-      {
-        title: "Connecting two phones",
-        description: "I built the interface in React and JavaScript, with Tailwind CSS for the layout. The camera phone asks for access to its camera and microphone. A Node.js server running Express uses Socket.IO to help the two browsers find each other, then WebRTC carries live video and audio between them.",
-      },
-      {
-        title: "Listening for barks",
-        description: "A door closing can be as loud as a bark. I needed a way to tell those sounds apart. An AudioWorklet collects short samples on the camera phone. A Web Worker runs Google’s YAMNet model through MediaPipe to score likely barks and yips. I can fine-tune both the microphone threshold and the minimum score from the viewer.",
-      },
-      {
-        title: "Catching up later",
-        description: "I group nearby detections into episodes. The server saves the time, duration and peak level for each one. That lets me look back at the afternoon without keeping a recording of my living room.",
-      },
-      {
-        title: "Finding activity between check-ins",
-        description: "A quiet room can still be busy. I added local motion analysis alongside bark detection, with alerts and activity filters so I can find movement without listening through the whole afternoon. Motion tells me when to look, not which dog moved.",
-      },
-      {
-        title: "Keeping control of the room",
-        description: "Watching the feed and managing the room are different responsibilities. I added server-side permission checks for master room controls so the server decides who can use them, even if a client shows the wrong controls.",
-      },
-      {
-        title: "Keeping the room open",
-        description: "I made language and theme changes apply without reconnecting the camera. The viewer can also return to an active room after a reload if the saved session is still valid.",
-      },
-    ],
-    outcomes: [
-      "This is the part of software development I enjoy in my spare time. A small frustration at home gives me something to build, try with my dogs and keep improving.",
-    ],
-    galleryIntro: "Here’s how I use PawWatch, from setting up the phone at home to checking in while I’m out. These screens use a simulated feed and sample events.",
-    gallery: [
-      {
-        src: "/images/projects/pawwatch/welmob-scottie.webp",
-        alt: "PawWatch sign-in with two illustrated Scottish Terriers",
-        aspectRatio: "390 / 844",
-        caption: "I gave my two Scotties a spot on the welcome screen. The blue and red collars are a little nod to them.",
-      },
-      {
-        src: "/images/projects/pawwatch/saved-room-scottie.webp",
-        alt: "Watch tab with the living room saved and the passcode hidden",
-        aspectRatio: "390 / 844",
-        caption: "On my own phone, I can rejoin the living room without typing the code again. If I’ve borrowed a device, I can forget the room when I’m done.",
-      },
-      {
-        src: "/images/projects/pawwatch/camera-host.webp",
-        featuredInGallery: true,
-        alt: "Camera host showing one viewer and a button to stop the music playing at home",
-        aspectRatio: "390 / 844",
-        caption: "The phone at home shows how many people are watching. If music is playing, I can stop it here too.",
-      },
-      {
-        src: "/images/projects/pawwatch/live-viewer.webp",
-        featuredInGallery: true,
-        alt: "Full-screen viewer with background listening and calm music switched on",
-        aspectRatio: "390 / 844",
-        caption: "The headphones let me keep listening when I switch apps. The music note plays a quiet loop for the dogs back home.",
-      },
-      {
-        src: "/images/projects/pawwatch/talk-back.webp",
-        alt: "Live viewer with the microphone active and a red Stop talking button",
-        aspectRatio: "390 / 844",
-        caption: "When I want to say hello, I tap Talk. The red button shows my microphone is live. I can stop at any time, and it switches off after 30 seconds.",
-      },
-      {
-        src: "/images/projects/pawwatch/preferences.webp",
-        alt: "PawWatch settings with language and appearance controls",
-        aspectRatio: "390 / 844",
-        caption: "I can switch between Portuguese and English, or follow the phone’s light and dark settings without leaving the room.",
-      },
-      {
-        src: "/images/projects/pawwatch/bark-settings.webp",
-        alt: "Volume and bark classification thresholds with live meters",
-        aspectRatio: "390 / 844",
-        caption: "If a quiet bark goes unnoticed, I can lower the volume threshold remotely. If everyday sounds keep showing up, I can raise the minimum bark score.",
-      },
-      {
-        src: "/images/projects/pawwatch/camera-activity.webp",
-        featuredInGallery: true,
-        alt: "Bark history grouped by day with episode times, duration and peak level",
-        aspectRatio: "390 / 844",
-        caption: "If I missed something, I can look back by day or just at the time I was away. Each episode shows its estimated duration and peak microphone level.",
-      },
-    ],
-  },
-  {
     slug: "mealmate",
     personal: true,
     title: "MealMate",
@@ -671,7 +554,7 @@ export const projects: Project[] = [
     laptopPreview: true,
     accentColor: "#BCE2D4",
     url: "https://github.com/dpisati/macroprato",
-    liveUrl: "https://meal.pisati.dev/about",
+    liveUrl: "https://meal.pisati.dev/",
     technologies: ["nextjs", "react", "typescript", "css", "playwright"],
     designTools: [],
     company: {
@@ -930,6 +813,185 @@ export const projects: Project[] = [
           aspectRatio: "390 / 844",
           alt: "Mobile · Explore MealMate card and planning notes",
         },
+      },
+    ],
+  },
+  {
+    slug: "pocketjam",
+    personal: true,
+    title: "PocketJam",
+    tagline: "Tune a cavaquinho or guitar, find a chord and play along with a backing track, all from one phone.",
+    timeframe: "Personal project",
+    role: "UX design & frontend development",
+    summary:
+      "I built PocketJam for short practice sessions. I can tune my cavaquinho or guitar, set a tempo and work through chord changes without switching apps.",
+    coverImage: "/images/projects/pocketjam/share.png",
+    fullBleedCover: true,
+    accentColor: "#090e12",
+    url: "https://github.com/dpisati/pocketjam",
+    liveUrl: "https://music.pisati.dev/app",
+    technologies: ["nextjs", "react", "typescript", "tailwind"],
+    designTools: [],
+    company: {
+      industry: "Personal project · Music practice",
+      about:
+        "When I sit down to practise, I want to spend that time playing. I wanted the tools I reach for most to be a tap away, even when one hand is holding an instrument.",
+    },
+    overview:
+      "PocketJam is an installable web app. I start by tuning each string, then use the metronome to slow down tricky chord changes. Once I’m comfortable, I can play along with a backing track on YouTube.",
+    objectives: [
+      "Show which string I’m tuning and how close it is to the target note.",
+      "Keep the beat easy to follow while I’m looking at the fretboard.",
+      "Look up a chord on its own or practise it in a short progression.",
+    ],
+    contributions: [
+      "I paired the tuning indicator with a drawing of the headstock so I can see which tuning peg to turn.",
+      "I grouped chords by key and added quadradinhos, short repeating chord progressions used in samba. I can check the finger positions and practise the changes in sequence.",
+      "I kept the practice tools in a bottom bar so I can switch between them with my thumb.",
+    ],
+    gallery: [
+      {
+        src: "/images/projects/pocketjam/en0.webp",
+        alt: "Cavaquinho tuner showing the G string in tune",
+        aspectRatio: "640 / 1385",
+        caption: "The highlighted peg matches the string the microphone picks up.",
+      },
+      {
+        src: "/images/projects/pocketjam/en1.webp",
+        alt: "Four-beat metronome set to 100 BPM",
+        aspectRatio: "640 / 1385",
+        caption: "I can tap out a tempo or adjust it one beat per minute at a time.",
+      },
+      {
+        src: "/images/projects/pocketjam/en2.webp",
+        alt: "Chord library with fingering diagrams and a turnarounds tab",
+        aspectRatio: "640 / 1385",
+        caption: "The diagrams show where to place each finger for a chord.",
+      },
+      {
+        src: "/images/projects/pocketjam/en3.webp",
+        alt: "Backing tracks listed by tempo with links to YouTube",
+        aspectRatio: "640 / 1385",
+        caption: "I can choose a backing track at a comfortable speed and open it on YouTube.",
+      },
+    ],
+  },
+  {
+    slug: "pawwatch",
+    personal: true,
+    title: "PawWatch",
+    tagline: "An old phone, a second life and two Scottish Terriers.",
+    timeframe: "Personal project",
+    role: "UX design & full-stack development",
+    summary:
+      "I built PawWatch in my spare time to check in on my two Scotties. An old phone lets me see how they’re doing, say hello and catch up on any barking I missed.",
+    coverImage: "/images/projects/pawwatch/terriers-hero-scottie.webp",
+    accentColor: "#F3D397",
+    fullBleedCover: true,
+    laptopPreview: true,
+    url: "https://github.com/dpisati/PawWatch",
+    liveUrl: "https://www.pisati.dev/pawwatch/install",
+    liveAction: "Install",
+    technologies: ["react", "javascript", "tailwind", "node", "express", "docker"],
+    designTools: [],
+    company: {
+      industry: "Personal project · Pet care",
+      about:
+        "I wondered if an old phone tucked away in a drawer could double as a home security camera. My two Scottish Terriers gave me a good reason to try. I wanted to see how they were doing while I was out and know if they’d been barking before I checked in.",
+    },
+    overview:
+      "I prop up the old phone at home, plug it in and leave PawWatch open. From another device, I join the same private room to see and hear what’s happening at home. When I tap “I’m heading out”, the app marks the start of my time away. I can check the bark history later, even if I never opened the viewer while I was out.",
+    objectives: [
+      "Rejoin the last room with a tap, or forget it on a shared device.",
+      "Keep the camera in view while I check the activity log or adjust the sound.",
+      "See how often the dogs barked and for how long, with a breakdown by day.",
+    ],
+    contributions: [
+      "I put the controls over the full-screen feed so I can reach them with one thumb without scrolling past the dogs.",
+      "I separated listening from speaking. I can keep listening in the background, say a quick hello or play a gentle music loop on the phone at home.",
+      "I made PawWatch an installable web app and added automatic reconnection for brief network drops. Background audio and picture in picture depend on the browser and device.",
+    ],
+    process: [
+      {
+        title: "Connecting two phones",
+        description: "I built the interface in React and JavaScript, with Tailwind CSS for the layout. The camera phone asks for access to its camera and microphone. A Node.js server running Express uses Socket.IO to help the two browsers find each other, then WebRTC carries live video and audio between them.",
+      },
+      {
+        title: "Listening for barks",
+        description: "A door closing can be as loud as a bark. I needed a way to tell those sounds apart. An AudioWorklet collects short samples on the camera phone. A Web Worker runs Google’s YAMNet model through MediaPipe to score likely barks and yips. I can fine-tune both the microphone threshold and the minimum score from the viewer.",
+      },
+      {
+        title: "Catching up later",
+        description: "I group nearby detections into episodes. The server saves the time, duration and peak level for each one. That lets me look back at the afternoon without keeping a recording of my living room.",
+      },
+      {
+        title: "Finding activity between check-ins",
+        description: "A quiet room can still be busy. I added local motion analysis alongside bark detection, with alerts and activity filters so I can find movement without listening through the whole afternoon. Motion tells me when to look, not which dog moved.",
+      },
+      {
+        title: "Keeping control of the room",
+        description: "Watching the feed and managing the room are different responsibilities. I added server-side permission checks for master room controls so the server decides who can use them, even if a client shows the wrong controls.",
+      },
+      {
+        title: "Keeping the room open",
+        description: "I made language and theme changes apply without reconnecting the camera. The viewer can also return to an active room after a reload if the saved session is still valid.",
+      },
+    ],
+    outcomes: [
+      "This is the part of software development I enjoy in my spare time. A small frustration at home gives me something to build, try with my dogs and keep improving.",
+    ],
+    galleryIntro: "Here’s how I use PawWatch, from setting up the phone at home to checking in while I’m out. These screens use a simulated feed and sample events.",
+    gallery: [
+      {
+        src: "/images/projects/pawwatch/welmob-scottie.webp",
+        alt: "PawWatch sign-in with two illustrated Scottish Terriers",
+        aspectRatio: "390 / 844",
+        caption: "I gave my two Scotties a spot on the welcome screen. The blue and red collars are a little nod to them.",
+      },
+      {
+        src: "/images/projects/pawwatch/saved-room-scottie.webp",
+        alt: "Watch tab with the living room saved and the passcode hidden",
+        aspectRatio: "390 / 844",
+        caption: "On my own phone, I can rejoin the living room without typing the code again. If I’ve borrowed a device, I can forget the room when I’m done.",
+      },
+      {
+        src: "/images/projects/pawwatch/camera-host.webp",
+        featuredInGallery: true,
+        alt: "Camera host showing one viewer and a button to stop the music playing at home",
+        aspectRatio: "390 / 844",
+        caption: "The phone at home shows how many people are watching. If music is playing, I can stop it here too.",
+      },
+      {
+        src: "/images/projects/pawwatch/live-viewer.webp",
+        featuredInGallery: true,
+        alt: "Full-screen viewer with background listening and calm music switched on",
+        aspectRatio: "390 / 844",
+        caption: "The headphones let me keep listening when I switch apps. The music note plays a quiet loop for the dogs back home.",
+      },
+      {
+        src: "/images/projects/pawwatch/talk-back.webp",
+        alt: "Live viewer with the microphone active and a red Stop talking button",
+        aspectRatio: "390 / 844",
+        caption: "When I want to say hello, I tap Talk. The red button shows my microphone is live. I can stop at any time, and it switches off after 30 seconds.",
+      },
+      {
+        src: "/images/projects/pawwatch/preferences.webp",
+        alt: "PawWatch settings with language and appearance controls",
+        aspectRatio: "390 / 844",
+        caption: "I can switch between Portuguese and English, or follow the phone’s light and dark settings without leaving the room.",
+      },
+      {
+        src: "/images/projects/pawwatch/bark-settings.webp",
+        alt: "Volume and bark classification thresholds with live meters",
+        aspectRatio: "390 / 844",
+        caption: "If a quiet bark goes unnoticed, I can lower the volume threshold remotely. If everyday sounds keep showing up, I can raise the minimum bark score.",
+      },
+      {
+        src: "/images/projects/pawwatch/camera-activity.webp",
+        featuredInGallery: true,
+        alt: "Bark history grouped by day with episode times, duration and peak level",
+        aspectRatio: "390 / 844",
+        caption: "If I missed something, I can look back by day or just at the time I was away. Each episode shows its estimated duration and peak microphone level.",
       },
     ],
   },

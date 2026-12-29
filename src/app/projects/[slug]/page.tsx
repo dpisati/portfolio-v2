@@ -164,7 +164,7 @@ export default async function ProjectCaseStudy({
               </Text>
               <Row vertical="center" className={project.liveUrl ? styles.projectLinks : undefined}>
                 {project.liveUrl && (
-                  <ArrowButton href={project.liveUrl}>{`Explore ${project.title}`}</ArrowButton>
+                  <ArrowButton href={project.liveUrl}>{`${project.liveAction ?? "Open"} ${project.title}`}</ArrowButton>
                 )}
                 <SmartLink href={project.url} suffixIcon="arrowUpRightFromSquare">
                   <Text variant="body-default-m">{project.personal ? "View on GitHub" : "Visit website"}</Text>

@@ -18,6 +18,8 @@ export async function generateMetadata() {
 export default function Projects() {
   const allProjects = getProjects();
 
+  const personal = allProjects.filter(project => project.personal);
+
   return (
     <Column maxWidth="l" paddingTop="24" horizontal="center">
       <MobileCardFocus />
@@ -39,14 +41,28 @@ export default function Projects() {
           {projectsPage.title}
         </Heading>
         <Text variant="body-default-l" onBackground="neutral-weak" align="center" wrap="balance">
-          Here’s a mix of work I’ve shared with different teams and two personal projects for keeping an eye on my dogs and planning meals. Pick a project to see how it came together.
+          Explore the products I’ve worked on with teams and three apps I built for everyday life.
         </Text>
       </Column>
       <Grid fillWidth columns="2" s={{ columns: 1 }} marginBottom="40" className={styles.grid}>
-        {allProjects.map((project, index) => (
+        {allProjects.filter(project => !project.personal).map((project, index) => (
           <ProjectPreviewCard key={project.slug} project={project} priority={index < 2} />
         ))}
       </Grid>
+      <Column as="section" id="personal-projects" fillWidth gap="32" paddingTop="40">
+        <Heading as="h2" variant="display-strong-s" align="center">Personal projects</Heading>
+        <Grid fillWidth columns="2" s={{ columns: 1 }} marginBottom="40" className={styles.grid}>
+          {personal.map(project => (
+            <Column key={project.slug} fillWidth gap="12" className={styles.personal}>
+              <ProjectPreviewCard project={project} />
+              <div className={styles.actions}>
+                <a href={project.liveUrl}>{project.liveAction ?? "Open"} {project.title} ↗</a>
+                <a href={project.url} aria-label={project.title + " on GitHub"}>GitHub ↗</a>
+              </div>
+            </Column>
+          ))}
+        </Grid>
+      </Column>
     </Column>
   );
 }
