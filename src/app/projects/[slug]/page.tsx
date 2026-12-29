@@ -16,7 +16,6 @@ import {
   Tag,
   Text,
 } from "@once-ui-system/core";
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -343,12 +342,7 @@ export default async function ProjectCaseStudy({
             </Column>
           )}
           {project.galleryPairs?.map(({ title, caption, desktop, mobile }) => (
-            <figure
-              className={styles.screenPair}
-              key={desktop.src}
-              data-tall={desktop.height > desktop.width * 2}
-              style={{ "--desktop-share": (900 * desktop.width / desktop.height) + "fr" } as CSSProperties}
-            >
+            <figure className={styles.screenPair} key={desktop.src}>
               <Heading as="h3" variant="heading-strong-m">{title}</Heading>
               <div className={styles.desktopShot}>
                 <EnlargeableMedia
@@ -356,7 +350,6 @@ export default async function ProjectCaseStudy({
                   sizes="(max-width: 640px) 100vw, (max-width: 1200px) 75vw, 750px"
                   aspectRatio={desktop.width + " / " + desktop.height}
                   objectFit="contain"
-                  fullPage={desktop.height > desktop.width * 0.7 ? desktop : undefined}
                   alt={desktop.alt}
                   src={desktop.src}
                 />
@@ -365,7 +358,7 @@ export default async function ProjectCaseStudy({
                 <EnlargeableMedia
                   radius="m"
                   sizes="(max-width: 640px) 60vw, 410px"
-                  aspectRatio={mobile.aspectRatio ?? "390 / 900"}
+                  aspectRatio="390 / 844"
                   objectFit="contain"
                   alt={mobile.alt}
                   src={mobile.src}

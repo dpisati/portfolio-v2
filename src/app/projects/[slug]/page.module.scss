@@ -53,11 +53,11 @@
 .screenPair {
   display: grid;
   width: 100%;
-  max-width: 60rem;
+  max-width: 68rem;
   margin: 0;
   gap: 1rem;
-  // Share a common height using each screenshot’s native width-to-height ratio.
-  grid-template-columns: minmax(0, var(--desktop-share)) minmax(0, 390fr);
+  // Match heights for 1536 × 980 desktops and 390 × 844 phones.
+  grid-template-columns: minmax(0, 1.567347fr) minmax(0, 0.462085fr);
   grid-template-areas:
     "title title"
     "desktop mobile"
@@ -68,16 +68,19 @@
   .desktopShot { grid-area: desktop; }
   .mobileShot { grid-area: mobile; }
 
-  &[data-tall="true"] { max-width: 42rem; }
+  .desktopShot, .mobileShot {
+    align-self: start;
+    min-width: 0;
+    border-radius: var(--radius-m);
+    box-shadow: 0 0 0 1px #767e86, 0 0 0 4px #181b20, 0 0 0 5px #767e86;
+  }
 
   @media (max-width: 640px) {
-    &:not([data-tall="true"]) {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      grid-template-areas:
-        "title title"
-        "desktop desktop"
-        "mobile caption";
-    }
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas:
+      "title title"
+      "desktop desktop"
+      "mobile caption";
   }
 }
 

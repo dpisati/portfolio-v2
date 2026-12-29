@@ -86,7 +86,7 @@ export interface Project {
     title: string;
     caption: string;
     desktop: Pick<ProjectImage, "src" | "alt"> & { width: number; height: number };
-    mobile: Pick<ProjectImage, "src" | "alt" | "aspectRatio">;
+    mobile: Pick<ProjectImage, "src" | "alt">;
   }[];
   gallery?: ProjectImage[];
   /** Challenges encountered and how they were solved. */
@@ -585,14 +585,13 @@ export const projects: Project[] = [
         title: "Compare the week",
         caption: "I can highlight fruit across seven days and preview a recipe below the calendar. Each pie uses two shades to show progress toward the day’s targets. A tap reveals the amounts and percentages.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/weekly-plan.webp",
+          src: "/images/projects/mealmate/desktop/weekly-viewport.webp",
           width: 1536,
-          height: 1620,
-          alt: "Desktop · Fruit highlighted across the week with ingredients, directions and recipe video",
+          height: 980,
+          alt: "Desktop · Weekly meal plan with daily totals and a banana pancake preview",
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/weekly-plan.webp",
-          aspectRatio: "430 / 932",
           alt: "Mobile · Thursday’s protein, fat and carbohydrate progress open above the weekly calorie totals",
         },
       },
@@ -607,7 +606,6 @@ export const projects: Project[] = [
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/daily-plan.webp",
-          aspectRatio: "430 / 932",
           alt: "Mobile · Four meals and the button to add an extra meal above the daily summary",
         },
       },
@@ -622,7 +620,6 @@ export const projects: Project[] = [
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/order-plan.webp",
-          aspectRatio: "430 / 932",
           alt: "Mobile · A lunch swap with a choice of breakfast, afternoon snack or dinner",
         },
       },
@@ -637,7 +634,6 @@ export const projects: Project[] = [
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/empty-plan.webp",
-          aspectRatio: "390 / 844",
           alt: "Mobile · Suggested calorie amounts for each empty meal slot",
         },
       },
@@ -652,7 +648,6 @@ export const projects: Project[] = [
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/extra-plan.webp",
-          aspectRatio: "390 / 844",
           alt: "Mobile · Extra meal suggestions with calories, protein, fat and carbs",
         },
       },
@@ -667,7 +662,6 @@ export const projects: Project[] = [
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/profile-plan.webp",
-          aspectRatio: "390 / 844",
           alt: "Mobile · Daily targets and BMI context above the autosave status",
         },
       },
@@ -682,7 +676,6 @@ export const projects: Project[] = [
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/guide-plan.webp",
-          aspectRatio: "390 / 844",
           alt: "Mobile · A scrollable explanation of daily targets and macronutrients",
         },
       },
@@ -690,13 +683,13 @@ export const projects: Project[] = [
         title: "Find a recipe",
         caption: "I can search by ingredient, compare protein per serving and save favourites for another day.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/recipes-full.webp",
+          src: "/images/projects/mealmate/desktop/recipes-viewport.webp",
           width: 1536,
-          height: 6216,
+          height: 980,
           alt: "Desktop · Three columns of recipes with cooking times and protein per serving",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/recipes.webp",
+          src: "/images/projects/mealmate/mobile/recipes-viewport.webp",
           alt: "Mobile · Recipe search, filters and a list sorted by protein per serving",
         },
       },
@@ -711,7 +704,6 @@ export const projects: Project[] = [
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/portions-plan.webp",
-          aspectRatio: "390 / 844",
           alt: "Mobile · Banana pancake ingredients and step-by-step directions",
         },
       },
@@ -726,7 +718,6 @@ export const projects: Project[] = [
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/composer-plan.webp",
-          aspectRatio: "390 / 844",
           alt: "Mobile · Ingredients and calorie distribution per serving",
         },
       },
@@ -734,13 +725,13 @@ export const projects: Project[] = [
         title: "Shop by aisle",
         caption: "The shopping list combines ingredients across meals. I can check off groceries by aisle and see only what’s left.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/shopping-full.webp",
+          src: "/images/projects/mealmate/desktop/shopping-viewport.webp",
           width: 1536,
-          height: 1425,
-          alt: "Desktop · A weekly shopping list grouped into aisles with two items checked off",
+          height: 980,
+          alt: "Desktop · A weekly shopping list grouped into aisles",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/shopping.webp",
+          src: "/images/projects/mealmate/mobile/shopping-viewport.webp",
           alt: "Mobile · Produce checklist with quantities in pieces and grams",
         },
       },
@@ -748,14 +739,14 @@ export const projects: Project[] = [
         title: "Cook in batches",
         caption: "I can see how much to cook together, then check the amounts for each portion.",
         desktop: {
-          src: "/images/projects/mealmate/desktop/prep-full.webp",
+          src: "/images/projects/mealmate/desktop/prep-viewport.webp",
           width: 1536,
-          height: 4117,
+          height: 980,
           alt: "Desktop · Shared ingredients and individual portions side by side",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/prep.webp",
-          alt: "Mobile · Batch quantities for potatoes, chickpeas, lentils and other ingredients",
+          src: "/images/projects/mealmate/mobile/prep-viewport.webp",
+          alt: "Mobile · Batch quantities for potatoes, chickpeas, quinoa and other ingredients",
         },
       },
       {
@@ -769,7 +760,6 @@ export const projects: Project[] = [
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/foods-plan.webp",
-          aspectRatio: "390 / 844",
           alt: "Mobile · Meal count, diet and ingredient choices",
         },
       },
@@ -784,7 +774,6 @@ export const projects: Project[] = [
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/health-plan.webp",
-          aspectRatio: "390 / 844",
           alt: "Mobile · Health conditions menu and allergy options",
         },
       },
@@ -799,7 +788,6 @@ export const projects: Project[] = [
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/general-plan.webp",
-          aspectRatio: "390 / 844",
           alt: "Mobile · Settings with a nutrition shortcut and transfer controls",
         },
       },
@@ -814,7 +802,6 @@ export const projects: Project[] = [
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/about-plan.webp",
-          aspectRatio: "390 / 844",
           alt: "Mobile · Explore MealMate card and planning notes",
         },
       },
