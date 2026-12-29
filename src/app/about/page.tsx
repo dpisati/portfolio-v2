@@ -1,6 +1,5 @@
 import { PortfolioSeo, pageMetadata } from "@/components/PortfolioSeo";
 import Image from "next/image";
-import { LocalTime } from "@/components/about/LocalTime";
 import { DanielScene } from "@/components/DanielScene";
 import { SkillTip } from "@/components/about/SkillTip";
 import { FiGitBranch, FiSliders, FiCheckSquare } from "react-icons/fi";
@@ -21,7 +20,6 @@ import {
   Icon,
   IconButton,
   Row,
-  Tag,
   Text,
 } from "@once-ui-system/core";
 import React from "react";
@@ -140,24 +138,6 @@ export default function About() {
             horizontal="center"
           >
             <DanielScene scene="hero" />
-            <Column data-reveal="" horizontal="center" gap="m">
-              <Row gap="8" vertical="center">
-                <Icon onBackground="accent-weak" name="globe" />
-                New Zealand
-              </Row>
-              <Text variant="body-default-s" onBackground="neutral-weak">
-                <LocalTime timeZone={person.location} />
-              </Text>
-              {person.languages && person.languages.length > 0 && (
-                <Row wrap gap="8" horizontal="center">
-                  {person.languages.map((language, index) => (
-                    <Tag key={index} size="l">
-                      {language}
-                    </Tag>
-                  ))}
-                </Row>
-              )}
-            </Column>
           </Column>
         )}
         <Column className={styles.aboutContent} flex={9} paddingBottom="128">

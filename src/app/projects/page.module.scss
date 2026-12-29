@@ -1,13 +1,13 @@
 @use "../../components/breakpoints.scss" as breakpoints;
 
 .grid {
-  --column-gap: var(--static-space-40);
-  gap: var(--static-space-48) var(--column-gap);
+  --column-gap: var(--static-space-48);
+  gap: 4rem var(--column-gap);
 }
 
 @media (max-width: breakpoints.$s) {
   .grid {
-    row-gap: 4.5rem;
+    row-gap: 5.5rem;
   }
 }
 

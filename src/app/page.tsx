@@ -113,7 +113,7 @@ export default function Home() {
               {home.selectedWork.description}
             </Text>
           </Flex>
-          <Grid className={styles.body} style={{ gridAutoRows: "1fr" }} fillWidth columns="2" s={{ columns: 1 }} gap="32" paddingTop="24">
+          <Grid className={styles.body} style={{ gridAutoRows: "1fr" }} fillWidth columns="2" s={{ columns: 1 }} gap="48" paddingTop="24">
             {featuredProjects.map((project) => (
               <Flex data-reveal="" key={project.slug} fillWidth>
                 <ProjectPreviewCard project={project} featured />
