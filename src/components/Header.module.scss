@@ -34,6 +34,9 @@ header.position {
         a, button { min-width: 44px; min-height: 44px; }
     }
 }
+.glass { view-transition-name: portfolio-nav; }
+.projectBack { view-transition-name: portfolio-back; }
+
 .projectBack, .glass {
   position: relative;
   z-index: 2;

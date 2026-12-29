@@ -481,12 +481,14 @@ a:focus-visible [data-spotlight]::before { opacity: var(--spot-strength); }
   [data-spotlight][data-lit]:not(:disabled)::before { opacity: var(--spot-strength); background-position: 100% center; }
 }
 
-/* Keep the live navigation above the changing page and its shared cover. */
-header:has(nav[aria-label="Main"]) { view-transition-name: portfolio-nav; }
+/* Capture each glass surface separately. Naming their parent blocks the page backdrop. */
 ::view-transition { pointer-events: none; }
-::view-transition-group(portfolio-nav) { z-index: 10; animation: none; }
-::view-transition-old(portfolio-nav) { display: none; }
-::view-transition-new(portfolio-nav) { animation: none; }
+::view-transition-group(portfolio-nav),
+::view-transition-group(portfolio-back) { z-index: 10; animation: none; }
+::view-transition-old(portfolio-nav),
+::view-transition-old(portfolio-back) { display: none; }
+::view-transition-new(portfolio-nav),
+::view-transition-new(portfolio-back) { animation: none; }
 ::view-transition-group(*) { animation-duration: .23s; }
 ::view-transition-group(.shared-cover) { z-index: 2; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
 ::view-transition-old(.route-page) { animation: route-out .15s ease-in both; }
