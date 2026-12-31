@@ -557,7 +557,7 @@ export const projects: Project[] = [
     ],
     accentColor: "#143C31",
     url: "https://github.com/dpisati/macroprato",
-    liveUrl: "https://meal.pisati.dev/",
+    liveUrl: "https://meal.pisati.dev/about",
     technologies: ["nextjs", "react", "typescript", "css", "playwright"],
     designTools: [],
     company: {
