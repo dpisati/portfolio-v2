@@ -573,7 +573,7 @@ export const projects: Project[] = [
       "Combine ingredients across the selected days for shopping and batch cooking.",
     ],
     contributions: [
-      "I kept the day and week controls in the same place so switching views doesn’t move the next click. In the weekly grid, I separated a quick hover preview from a pinned selection. Clicking a calorie total opens that day.",
+      "I placed the date controls above the daily meal list so the nutrition summary can use the full height of the screen. In the weekly grid, I separated a quick hover preview from a pinned selection. Clicking a calorie total opens that day.",
       "I separated foods people enjoy from foods they avoid and allergies they report. Suggestions check known ingredients and recipe text, while meals already logged stay in place. The filter can’t verify product labels or cross-contact.",
       "I designed a meal editor that accepts several barcodes or manual entries. It checks saved products and a local catalogue before looking up unfamiliar codes. Changing the yield recalculates calories and macros per serving.",
       "I built shared controls for single and multiple selection. Settings takes its height from the General tab, so switching tabs keeps the header and actions in place. I tested the layout in English and Portuguese, from narrow phones to large monitors.",
@@ -586,17 +586,17 @@ export const projects: Project[] = [
         desktop: {
           src: "/images/projects/mealmate/desktop/weekly-viewport.webp",
           width: 1536,
-          height: 980,
-          alt: "Desktop · Weekly meal plan with daily totals and a banana pancake preview",
+          height: 860,
+          alt: "Desktop · Weekly meal plan with today’s column outlined from the date to the calorie chart",
         },
         mobile: {
-          src: "/images/projects/mealmate/mobile/weekly-plan.webp",
+          src: "/images/projects/mealmate/mobile/weekly-macros.webp",
           alt: "Mobile · Thursday’s protein, fat and carbohydrate progress open above the weekly calorie totals",
         },
       },
       {
         title: "Plan the day",
-        caption: "The calendar lines up with the Planned and Eaten switch. I gave each meal more room so the dish, serving and nutrition labels are easier to read together.",
+        caption: "On desktop, the nutrition summary stays visible as I scroll through the meals. I gave each meal more room so the dish, serving and nutrition labels are easier to read together.",
         desktop: {
           src: "/images/projects/mealmate/desktop/daily-plan.webp",
           width: 1536,
@@ -610,16 +610,16 @@ export const projects: Project[] = [
       },
       {
         title: "Move or swap a meal",
-        caption: "I can move lunch into an empty slot or swap it with dinner. Portions move with the food. Times and reminders stay with the slot.",
+        caption: "I can move lunch up or down the list, swap the recipe or use it as the starting point for a custom meal.",
         desktop: {
           src: "/images/projects/mealmate/desktop/order-plan.webp",
           width: 1536,
           height: 980,
-          alt: "Desktop · Lunch with the available swap destinations and existing portions",
+          alt: "Desktop · Lunch menu with options to customise, move or duplicate the meal",
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/order-plan.webp",
-          alt: "Mobile · A lunch swap with a choice of breakfast, afternoon snack or dinner",
+          alt: "Mobile · Lunch actions open over the daily meal list",
         },
       },
       {
@@ -661,7 +661,7 @@ export const projects: Project[] = [
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/profile-plan.webp",
-          alt: "Mobile · Daily targets and BMI context above the autosave status",
+          alt: "Mobile · Body measurements, activity level and daily calorie estimate",
         },
       },
       {
@@ -685,11 +685,11 @@ export const projects: Project[] = [
           src: "/images/projects/mealmate/desktop/recipes-viewport.webp",
           width: 1536,
           height: 980,
-          alt: "Desktop · Three columns of recipes with cooking times and protein per serving",
+          alt: "Desktop · Three columns of recipes with cooking times, calories and macro badges",
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/recipes-viewport.webp",
-          alt: "Mobile · Recipe search, filters and a list sorted by protein per serving",
+          alt: "Mobile · Recipe search, filters and colour-coded macro badges",
         },
       },
       {
@@ -713,7 +713,7 @@ export const projects: Project[] = [
           src: "/images/projects/mealmate/desktop/composer-plan.webp",
           width: 1536,
           height: 980,
-          alt: "Desktop · Create meal editor with three ingredients and an estimated 291 kcal per serving",
+          alt: "Desktop · Create meal editor with three ingredients and an estimated 213 kcal per serving",
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/composer-plan.webp",
@@ -745,7 +745,7 @@ export const projects: Project[] = [
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/prep-viewport.webp",
-          alt: "Mobile · Batch quantities for potatoes, chickpeas, quinoa and other ingredients",
+          alt: "Mobile · Batch quantities and serving counts for the week",
         },
       },
       {
@@ -755,7 +755,7 @@ export const projects: Project[] = [
           src: "/images/projects/mealmate/desktop/foods-plan.webp",
           width: 1536,
           height: 980,
-          alt: "Desktop · Separate sections for preferred and avoided foods",
+          alt: "Desktop · Meal and snack counts, diet choices and food preferences",
         },
         mobile: {
           src: "/images/projects/mealmate/mobile/foods-plan.webp",
