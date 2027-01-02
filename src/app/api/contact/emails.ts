@@ -20,7 +20,7 @@ function layout(preview: string, title: string, body: string) {
 <style>@media only screen and (max-width:480px){
 .pad{padding:24px 20px!important}.hero{padding:22px 0 22px 20px!important}
 .art{width:80px!important;height:auto!important}h1{font-size:25px!important}
-.outer{padding:12px 6px!important}
+.outer{padding:12px 6px!important}.sign{padding:16px 20px!important}
 }</style></head>
 <body style="margin:0;background:#eff3f6;${font}color:#152332">
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${preview}</div>
@@ -38,14 +38,14 @@ function layout(preview: string, title: string, body: string) {
 <tr><td class="pad" style="${font}padding:32px 36px;color:#152332;font-size:16px;line-height:1.55;overflow-wrap:anywhere;word-wrap:break-word">
 ${body}
 </td></tr>
-<tr><td class="pad" bgcolor="#f8fafb" style="${font}border-top:1px solid #dce5eb;padding:24px 36px;font-size:14px;line-height:1.7;color:#435361">
+<tr><td class="sign" bgcolor="#f8fafb" style="border-top:1px solid #dce5eb;padding:18px 36px">
 <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td width="72" valign="middle" style="padding:0 16px 0 0"><img width="72" height="72" src="cid:head@pisati.dev" alt="" style="display:block;border:0"></td>
-<td valign="middle" style="${font}font-size:14px;line-height:1.7;color:#435361">
-<strong style="font-size:18px;color:#152332;letter-spacing:-.5px">Daniel Pisati<span style="color:#008799">.</span></strong><br>
+<td width="60" valign="middle" style="padding:0 14px 0 0"><img width="60" height="60" src="cid:head@pisati.dev" alt="" style="display:block;border:0"></td>
+<td valign="middle" style="${font}font-size:12px;line-height:18px;color:#435361">
+<strong style="font-size:16px;line-height:20px;color:#152332;letter-spacing:-.3px">Daniel Pisati<span style="color:#008799">.</span></strong><br>
 <a href="mailto:${mail}" style="${link}">${mail}</a><br>
 ${escape(role)}<br>
-<a href="${site}" style="${link}">pisati.dev</a> &nbsp;·&nbsp; <a href="${site}/projects" style="${link}">Projects</a> &nbsp;·&nbsp; <a href="${linkedin}" style="${link}">LinkedIn</a>
+<a href="${site}" style="${link}">pisati.dev</a> · <a href="${site}/projects" style="${link}">Projects</a> · <a href="${linkedin}" style="${link}">LinkedIn</a>
 </td></tr></table>
 </td></tr></table>
 <!--[if mso]></td></tr></table><![endif]-->
