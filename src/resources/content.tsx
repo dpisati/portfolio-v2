@@ -59,7 +59,7 @@ const home: Home = {
   headline: <>UX Designer and Frontend Developer</>,
   subline: <>UX design, frontend development and AI-assisted implementation.</>,
   quickPitch: (
-    <>I’ve spent over 10 years in design and 5 years programming. I learn how people work, then design and build software that makes their everyday tasks easier.</>
+    <>I love designing things, and I love building them too. Being at home on both sides helps me smooth out the bumps between design and code, so good ideas don’t get lost along the way.</>
   ),
   philosophy: {
     display: true,
