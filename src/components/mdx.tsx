@@ -9,7 +9,6 @@ import {
   AccordionGroup,
   Button,
   Card,
-  CodeBlock,
   Column,
   Feedback,
   Grid,
@@ -121,33 +120,9 @@ function createInlineCode({ children }: { children: ReactNode }) {
   return <InlineCode>{children}</InlineCode>;
 }
 
-function createCodeBlock(props: any) {
-  // For pre tags that contain code blocks
-  if (props.children?.props?.className) {
-    const { className, children } = props.children.props;
-
-    // Extract language from className (format: language-xxx)
-    const language = className.replace("language-", "");
-    const label = language.charAt(0).toUpperCase() + language.slice(1);
-
-    return (
-      <CodeBlock
-        marginTop="8"
-        marginBottom="16"
-        codes={[
-          {
-            code: children,
-            language,
-            label,
-          },
-        ]}
-        copyButton={true}
-      />
-    );
-  }
-
-  // Fallback for other pre tags or empty code blocks
-  return <pre {...props} />;
+// No page shows code yet, so the highlighter is left out of the bundle.
+function createCodeBlock(props: React.ComponentProps<"pre">) {
+  return <pre tabIndex={0} {...props} style={{ overflowX: "auto" }} />;
 }
 
 function createList({ children }: { children: ReactNode }) {
@@ -188,7 +163,6 @@ const components = {
   hr: createHR as any,
   Heading,
   Text,
-  CodeBlock,
   InlineCode,
   Accordion,
   AccordionGroup,

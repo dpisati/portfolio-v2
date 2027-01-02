@@ -63,7 +63,8 @@ export async function generateMetadata({
       path: `/projects/${project.slug}`,
       title: `${project.title} | ${person.name}`,
       description: project.summary,
-      image: project.coverImage,
+      image: `/images/og/projects/${project.slug}.jpg`,
+      imageAlt: `${project.title}, a project by ${person.name}`,
     });
   }
 

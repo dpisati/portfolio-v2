@@ -3,7 +3,7 @@ import { baseURL, getProject, getProjects, home, person, social } from "@/resour
 
 import { toolLookup } from "@/resources/tools";
 
-type Page = { path: string; title: string; description: string; image?: string };
+type Page = { path: string; title: string; description: string; image?: string; imageAlt?: string };
 const absolute = (path: string) => new URL(path, baseURL).href;
 
 export const expertise = ["UX design", "Frontend development", "Product design", "React", "TypeScript", "Figma", "AI-assisted development"];
@@ -19,9 +19,14 @@ function topics(path: string) {
   return Array.from(new Set([project.title, project.role, ...tools].filter(Boolean)));
 }
 
-export function pageMetadata({ path, title, description, image }: Page): Metadata {
+export function pageMetadata({ path, title, description, image, imageAlt }: Page): Metadata {
   const url = absolute(path);
-  const images = [absolute(image || home.image)];
+  const images = [{
+    url: absolute(image || home.image),
+    width: 1200,
+    height: 630,
+    alt: imageAlt || `${person.name}, ${person.role}`,
+  }];
   return {
     title, description,
     keywords: [person.name, ...topics(path)],

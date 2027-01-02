@@ -151,14 +151,12 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   font-size: 1.125rem;
-  line-height: 1.5;
   max-width: 62rem;
   span { padding: 0 1rem; }
   span + span { border-left: 1px solid var(--neutral-alpha-medium); }
   @media (max-width: 680px) {
     grid-template-columns: 1fr;
     gap: .5rem;
-    font-size: 1rem;
     span { padding: 0; }
     span + span { border: 0; }
   }

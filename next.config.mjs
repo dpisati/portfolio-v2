@@ -43,6 +43,8 @@ const nextConfig = {
       { source: "/pawwatch/install", destination: "/pawwatch-install.html" },
     ];
   },
+  // One stylesheet per page, loaded after the layout so page styles win over Once UI's classes.
+  experimental: { cssChunking: false },
   outputFileTracingIncludes: { "/cv": ["./src/app/cv/*.html", "./src/app/cv/*.css"] },
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   // Restrict the UI barrel to the modules used by this portfolio.

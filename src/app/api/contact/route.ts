@@ -86,10 +86,16 @@ export async function POST(req: Request) {
       },
     });
 
-    const portrait = await readFile(join(process.cwd(), "src/app/api/contact/daniel.jpg"));
+    const [portrait, head] = await Promise.all([
+      readFile(join(process.cwd(), "src/app/api/contact/daniel.jpg")),
+      readFile(join(process.cwd(), "src/app/api/contact/head.png")),
+    ]);
     const envelope = {
       from: { name: "Daniel Pisati", address: CONTACT_SMTP_USER },
-      attachments: [{ filename: "daniel.jpg", content: portrait, cid: "plane@pisati.dev" }],
+      attachments: [
+        { filename: "daniel.jpg", content: portrait, cid: "plane@pisati.dev" },
+        { filename: "daniel-head.png", content: head, cid: "head@pisati.dev" },
+      ],
     };
     const { notification, confirmation } = contactEmails(body);
     await transporter.sendMail({

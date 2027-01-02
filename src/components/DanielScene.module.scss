@@ -212,8 +212,11 @@ a.workLink:any-link {
   outline: 3px solid var(--neutral-on-background-strong);
   outline-offset: 3px;
 }
+// Stay readable while the message is being sent.
+.contact button[type="submit"]:disabled,
 :global([data-theme="light"]) .contact button[type="submit"]:disabled {
-  color: #595959;
+  background: #83e8f4;
+  color: #082737;
 }
 .aboutLink svg { width: .9rem; height: .9rem; }
 @media (prefers-reduced-motion: no-preference) {

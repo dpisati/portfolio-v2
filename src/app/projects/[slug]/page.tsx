@@ -22,6 +22,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "./page.module.scss";
 
+// 1200×630 JPEG, the size and format that link previews handle best.
+const shareImage = (slug: string) => `/images/og/projects/${slug}.jpg`;
 const heroSizes = "(max-width: 1200px) 100vw, 1200px";
 
 export const dynamicParams = false;
@@ -42,7 +44,8 @@ export async function generateMetadata({
   return pageMetadata({
     title: `${project.title} | ${project.role} | ${person.name}`,
     description: project.summary,
-    image: project.coverImage,
+    image: shareImage(project.slug),
+    imageAlt: `${project.title}, a project by ${person.name}`,
     path: `${projectsPage.path}/${project.slug}`,
   });
 }
@@ -125,7 +128,7 @@ export default async function ProjectCaseStudy({
 
   return (
     <Column as="section" maxWidth="l" horizontal="center" gap="xl" paddingTop="12">
-      <PortfolioSeo path={`/projects/${project.slug}`} title={project.title} description={project.summary} image={project.coverImage} />
+      <PortfolioSeo path={`/projects/${project.slug}`} title={project.title} description={project.summary} image={shareImage(project.slug)} />
 
       {/* Header */}
       <Column fillWidth horizontal="center" align="center" gap="16">

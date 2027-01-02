@@ -15,8 +15,32 @@ const Boundary = (React as typeof React & {
   ViewTransition?: React.ComponentType<BoundaryProps>;
 }).ViewTransition;
 
+let projectBack = false;
+
+// React skips ViewTransition for the browser's own Back and Forward, so those
+// pages would cut in abruptly. Fade the new page in instead, unless the browser
+// already animates the gesture, as Safari does for a swipe.
+function useHistoryFade(path: string) {
+  const traversed = React.useRef(false);
+  React.useEffect(() => {
+    function onPopState(event: PopStateEvent) {
+      traversed.current = !event.hasUAVisualTransition && !projectBack;
+    }
+    // Capture, to run before the router renders the page inside this same event.
+    window.addEventListener("popstate", onPopState, true);
+    return () => window.removeEventListener("popstate", onPopState, true);
+  }, []);
+  React.useLayoutEffect(() => {
+    if (!traversed.current) return;
+    traversed.current = false;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelector(".portfolio-content")?.animate({ opacity: [0, 1] }, { duration: 220, easing: "ease-out" });
+  }, [path]);
+}
+
 export function PageTransition({ children }: React.PropsWithChildren) {
   const path = usePathname();
+  useHistoryFade(path);
   if (!Boundary) return children;
   return (
     <Boundary key={path} enter="route-page" exit="route-page" update="none">
@@ -58,11 +82,13 @@ export function useProjectBack() {
       return;
     }
     if (finish.current) return;
+    projectBack = true;
     const committed = new Promise<void>(resolve => {
       const timer = window.setTimeout(() => finish.current?.(), 450);
       finish.current = () => {
         window.clearTimeout(timer);
         finish.current = null;
+        projectBack = false;
         resolve();
       };
     });
