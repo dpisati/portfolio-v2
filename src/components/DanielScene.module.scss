@@ -255,8 +255,12 @@ a.workLink:any-link {
   30% { transform: translateY(3px); }
 }
 
-@media (max-width: 768px) and (max-height: 820px), (min-width: 769px) and (max-height: 740px) {
-  .scrollCue { position: static; transform: none; }
+// Short windows: stay centred, and rise beside the artwork to remain in view.
+@media (min-width: 769px) and (max-height: 740px) {
+  .scrollCue { top: calc(100% - .5rem); }
+}
+@media (min-width: 769px) and (max-height: 680px) {
+  .scrollCue { top: calc(100% - 4.25rem); }
 }
 
 .intro > :first-child { position: static; }
