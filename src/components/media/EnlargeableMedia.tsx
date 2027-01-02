@@ -11,6 +11,8 @@ interface EnlargeableMediaProps extends Omit<MediaProps, "enlarge"> {
   enlargedQuality?: number;
   /** Show long page captures at reading width with vertical scrolling. */
   fullPage?: { width: number; height: number };
+  /** Hand the click to a shared viewer, such as the gallery carousel, instead of the overlay. */
+  onEnlarge?: () => void;
 }
 
 const isYouTube = (src: string) => /youtube\.com|youtu\.be/.test(src);
@@ -28,6 +30,7 @@ export function EnlargeableMedia({
   alt = "",
   enlargedQuality = 90,
   fullPage,
+  onEnlarge,
   ...rest
 }: EnlargeableMediaProps) {
   const [isEnlarged, setIsEnlarged] = useState(false);
@@ -39,7 +42,7 @@ export function EnlargeableMedia({
   useEffect(() => setIsMounted(true), []);
 
   const close = useCallback(() => setIsEnlarged(false), []);
-  const open = useCallback(() => setIsEnlarged(true), []);
+  const open = onEnlarge ?? (() => setIsEnlarged(true));
 
   // Modal dialog handles Escape and focus trapping, we only lock the page scroll.
   useEffect(() => {

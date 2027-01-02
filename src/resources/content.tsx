@@ -59,7 +59,7 @@ const home: Home = {
   headline: <>UX Designer and Frontend Developer</>,
   subline: <>UX design, frontend development and AI-assisted implementation.</>,
   quickPitch: (
-    <>I’m based in New Zealand. With over 10 years in design and 5 years of programming, I turn what I learn from people into software that makes everyday tasks easier.</>
+    <>I’ve spent over 10 years in design and 5 years programming. I learn how people work, then design and build software that makes their everyday tasks easier.</>
   ),
   philosophy: {
     display: true,

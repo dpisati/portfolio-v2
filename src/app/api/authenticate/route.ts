@@ -1,9 +1,10 @@
 import * as cookie from "cookie";
 import { type NextRequest, NextResponse } from "next/server";
+import { matches, sessionToken } from "./session";
 
 export async function POST(request: NextRequest) {
-  const body = await request.json();
-  const { password } = body;
+  const body = await request.json().catch(() => null);
+  const password = body?.password;
   const correctPassword = process.env.PAGE_ACCESS_PASSWORD;
 
   if (!correctPassword) {
@@ -11,12 +12,12 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ message: "Internal server error" }, { status: 500 });
   }
 
-  if (password === correctPassword) {
+  if (typeof password === "string" && matches(password, correctPassword)) {
     const response = NextResponse.json({ success: true }, { status: 200 });
 
     response.headers.set(
       "Set-Cookie",
-      cookie.serialize("authToken", "authenticated", {
+      cookie.serialize("authToken", sessionToken(correctPassword), {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         maxAge: 60 * 60,

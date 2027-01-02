@@ -41,7 +41,7 @@ export default function Projects() {
               <ProjectPreviewCard project={project} />
               <div className={styles.actions}>
                 {project.liveUrl && <OpenProjectLink href={project.liveUrl} title={project.title} />}
-                <a data-spotlight="" href={project.url} aria-label={project.title + " on GitHub"}>GitHub <FiExternalLink size={16} aria-hidden="true" /></a>
+                <a data-spotlight="" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={project.title + " on GitHub"}>GitHub <FiExternalLink size={16} aria-hidden="true" /></a>
               </div>
             </Column>
           ))}

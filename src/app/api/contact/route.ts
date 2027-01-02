@@ -36,6 +36,9 @@ export async function POST(req: Request) {
 
     // Rate limit logic
     const now = Date.now();
+    if (ipMessageCounts.size >= 1000) {
+      for (const [key, { last }] of ipMessageCounts) if (now - last > WINDOW_MS) ipMessageCounts.delete(key);
+    }
     const entry = ipMessageCounts.get(ip);
     if (entry) {
       // Reset count if window expired
