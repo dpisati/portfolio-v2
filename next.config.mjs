@@ -60,6 +60,8 @@ const nextConfig = {
   transpilePackages: ["next-mdx-remote"],
   images: {
     formats: ["image/avif", "image/webp"],
+    // The defaults jump from 384 to 640. Phones need about 512 for the hero.
+    imageSizes: [32, 48, 64, 96, 128, 256, 384, 512],
     // 90 is for the enlarged view, see EnlargeableMedia.
     qualities: [75, 90],
   },

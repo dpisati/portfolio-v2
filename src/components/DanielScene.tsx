@@ -33,7 +33,7 @@ export function DanielScene({ scene }: { scene: "hero" | "design" | "contact" })
             <span className={styles.tooltip} aria-hidden>
               {label}
             </span>
-            <img src={"/images/tools/" + tool + ".svg"} alt="" />
+            <img src={"/images/tools/" + tool + ".svg"} width={32} height={32} alt="" />
           </span>
         ))
       ) : scene === "design" ? (
