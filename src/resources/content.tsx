@@ -174,7 +174,7 @@ const home: Home = {
     ),
     paragraphs: [
       "On a busy workboard, I use design principles such as colour, spacing, typography and contrast to create a clear visual hierarchy. People can spot overdue tasks without reading every row.",
-      "How an interface behaves is part of the design too. When I build one, I think about what should still be there after a refresh, like your filters or a half-written comment, and how new data can load without the screen flickering. And when you find the right view, its link should open that same view for whoever you share it with.",
+      "UX lives in the code too. I keep filters in the URL so a view can be shared with a link, save drafts so they survive a refresh, and load new data without flicker or layout shifts.",
     ],
     concepts: ["Visual hierarchy", "Responsiveness", "Typography", "Reusable components", "Interaction design", "State management"],
     closing: (
