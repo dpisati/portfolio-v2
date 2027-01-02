@@ -102,7 +102,7 @@ const home: Home = {
   toolkit: {
     display: true,
     title: "What I work with",
-    description: "I use these tools to explore ideas with my team, build interfaces and test how they work across devices.",
+    description: "These are the tools I reach for today. They change over time, and I love trying new ones and adapting when something could help me work better.",
     categories: [
       { title: "Design & prototyping", description: "At ProWorkflow, I used Figma to compare layouts, refine interfaces and test interactions with the team before we started coding.", items: ["figma", "affinity", "canva", "photoshop", "autocad"] },
       { title: "Frontend", description: "At Syncaida, I build reusable components in React and TypeScript so familiar interactions work consistently across the product.", items: ["react", "typescript", "nextjs", "tailwind"] },
@@ -114,7 +114,7 @@ const home: Home = {
     title: "Good ideas grow together",
     closing: (
       <>
-        I like to share a rough sketch and ask, “What am I missing?”
+        I like to share a rough sketch and ask, “Am I missing something?”
         I bring the feedback together and look at <span className="mindset-highlight">how it fits the bigger picture.</span>{" "}
         When someone spots something
         I’ve missed, I adjust the design with <span className="mindset-highlight">everyone who uses it</span> in mind.
@@ -135,7 +135,7 @@ const home: Home = {
         title: "A clear point of view",
         description: (
           <>
-            I come to the team with a recommendation and explain the trade-offs. Once we agree on a direction, I see it through to release.
+            I like to bring an idea to get us started, and I’m open about the parts I’m not sure of. I’m happy to change my mind, and once we pick a direction together, I’ll help carry it through to release.
           </>
         ),
       },
@@ -144,7 +144,7 @@ const home: Home = {
         title: "Sharing what we know",
         description: (
           <>
-            If I’ve figured something out, I’m always happy to walk someone through it. I love when we sit down to solve one thing and both come away having learned something.
+            I don’t like keeping what I learn to myself. If you’re curious about something I know, I’d love to sit down and go through it with you. I usually come away having learned something too.
           </>
         ),
       },
