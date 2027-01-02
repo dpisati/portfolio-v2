@@ -868,7 +868,7 @@ export const projects: Project[] = [
         src: "/images/projects/pocketjam/songbook.webp",
         alt: "PocketJam songbook with search, artist names and favorite buttons",
         aspectRatio: "640 / 1385",
-        caption: "I can search by title or artist and save favorites for the next practice session.",
+        caption: "I can search by title or artist, save favorites and set the scrolling speed so I can keep both hands on the instrument.",
       },
       {
         src: "/images/projects/pocketjam/chord-view.webp",
