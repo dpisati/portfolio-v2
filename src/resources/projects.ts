@@ -814,7 +814,7 @@ export const projects: Project[] = [
     timeframe: "Personal project",
     role: "UX design & frontend development",
     summary:
-      "I’m learning the cavaquinho. I built PocketJam to keep my tuner, metronome, chord diagrams and links to samba backing tracks together so I can spend more time playing.",
+      "I’m learning the cavaquinho. I built PocketJam to keep my tuner, metronome, chord diagrams, samba backing tracks and songbook together so I can spend more time playing.",
     coverImage: "/images/projects/pocketjam/share-v31.png",
     phonePreview: [
       { file: "en1", alt: "Metronome", width: 640, height: 1385 },
@@ -837,11 +837,11 @@ export const projects: Project[] = [
       "When I’m learning a tricky chord change, I start slowly and work my way up to playing along with a backing track.",
     objectives: [
       "I pluck a string on my cavaquinho or guitar and watch a continuous pitch curve. As I turn the tuning peg, I can see the line move towards the target.",
-      "I check the chord diagrams, then practise the change to a steady beat on the metronome. Once I can keep time, I raise the tempo a few beats per minute.",
+      "I tap a chord in the songbook to check the fingering, then practise the change to a steady beat on the metronome. Once I can keep time, I raise the tempo a few beats per minute.",
       "I pick a samba backing track by BPM and open it on YouTube at the speed I’ve been practising.",
     ],
     contributions: [
-      "I put the four tools in a bottom bar so I can reach them with my thumb while holding the instrument.",
+      "I put all five tools in a bottom bar so I can reach them with my thumb while holding the instrument.",
       "I added diagrams for individual chords and quadradinhos, short chord sequences common in samba. Each chord has its full name alongside the symbol, so I can learn what the shorthand means as I play.",
       "I built PocketJam as a progressive web app I can install on my phone. After the first load, the tuner, metronome, chord library and list of backing tracks work offline. Playing the YouTube videos requires an internet connection.",
     ],
@@ -860,9 +860,21 @@ export const projects: Project[] = [
       },
       {
         src: "/images/projects/pocketjam/en2.webp",
-        alt: "Chord library with fingering diagrams and a turnarounds tab",
+        alt: "First exercise in C major with four cavaquinho chord diagrams",
         aspectRatio: "640 / 1385",
-        caption: "The diagrams show where to place each finger for a chord.",
+        caption: "I practise one turnaround at a time and swipe to the next. The course remembers where I stopped.",
+      },
+      {
+        src: "/images/projects/pocketjam/songbook.webp",
+        alt: "PocketJam songbook with search, artist names and favorite buttons",
+        aspectRatio: "640 / 1385",
+        caption: "I can search by title or artist and save favorites for the next practice session.",
+      },
+      {
+        src: "/images/projects/pocketjam/chord-view.webp",
+        alt: "B dominant seventh fingering diagram over a song sheet",
+        aspectRatio: "640 / 1385",
+        caption: "Tapping a chord opens its fingering diagram. When I close it, the song is still at the same line.",
       },
       {
         src: "/images/projects/pocketjam/en3.webp",
