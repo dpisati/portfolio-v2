@@ -815,9 +815,9 @@ export const projects: Project[] = [
     role: "UX design & frontend development",
     summary:
       "I’m learning the cavaquinho. I built PocketJam to keep my tuner, metronome, chord diagrams, samba backing tracks and songbook together so I can spend more time playing.",
-    coverImage: "/images/projects/pocketjam/share-v31.png",
+    coverImage: "/images/projects/pocketjam/share-v42.png",
     phonePreview: [
-      { file: "en1", alt: "Metronome", width: 640, height: 1385 },
+      { file: "scroll42", alt: "Songbook with adjustable auto-scroll", width: 640, height: 1385 },
       { file: "tuner-v31", alt: "Cavaquinho tuner", width: 640, height: 1385 },
       { file: "en2", alt: "Chord fingerings", width: 640, height: 1385 },
     ],
@@ -842,7 +842,7 @@ export const projects: Project[] = [
     ],
     contributions: [
       "I put all five tools in a bottom bar so I can reach them with my thumb while holding the instrument.",
-      "I added diagrams for individual chords and quadradinhos, short chord sequences common in samba. Each chord has its full name alongside the symbol, so I can learn what the shorthand means as I play.",
+      "I paired 264 cavaquinho chord diagrams with their full names and arranged 92 exercises by difficulty. I can swipe left to advance through the quadradinhos, short chord sequences common in samba, or swipe right to practise the last one again.",
       "I built PocketJam as a progressive web app I can install on my phone. After the first load, the tuner, metronome, chord library and list of backing tracks work offline. Playing the YouTube videos requires an internet connection.",
     ],
     gallery: [
@@ -868,13 +868,19 @@ export const projects: Project[] = [
         src: "/images/projects/pocketjam/songbook.webp",
         alt: "PocketJam songbook with search, artist names and favorite buttons",
         aspectRatio: "640 / 1385",
-        caption: "I can search by title or artist, save favorites and set the scrolling speed so I can keep both hands on the instrument.",
+        caption: "I can search by title or artist, save favourites and add my own charts.",
+      },
+      {
+        src: "/images/projects/pocketjam/scroll42.webp",
+        alt: "Chord shortcuts above the song and a scrolling speed slider above the navigation bar",
+        aspectRatio: "640 / 1385",
+        caption: "I put the chords at the top and the speed control near my thumb. Auto-scroll works in both PDF and text views and remembers the speed I chose.",
       },
       {
         src: "/images/projects/pocketjam/chord-view.webp",
         alt: "B dominant seventh fingering diagram over a song sheet",
         aspectRatio: "640 / 1385",
-        caption: "Tapping a chord opens its fingering diagram. When I close it, the song is still at the same line.",
+        caption: "I tap a chord to see where to put my fingers. Scrolling pauses while I swipe between diagrams, so I can return to the same line.",
       },
       {
         src: "/images/projects/pocketjam/en3.webp",
