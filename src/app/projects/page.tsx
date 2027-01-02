@@ -30,7 +30,7 @@ export default function Projects() {
       </Column>
       <Grid fillWidth columns="2" s={{ columns: 1 }} marginBottom="40" className={styles.grid}>
         {allProjects.filter(project => !project.personal).map((project, index) => (
-          <ProjectPreviewCard key={project.slug} project={project} priority={index < 2} />
+          <ProjectPreviewCard key={project.slug} project={project} priority={index < 2} lead={index === 0} />
         ))}
       </Grid>
       <Column as="section" id="personal-projects" fillWidth gap="32" paddingTop="40">

@@ -1,5 +1,6 @@
 import { PortfolioSeo, pageMetadata } from "@/components/PortfolioSeo";
 import { ProjectTransition } from "@/components/PageTransition";
+import { PreloadImage } from "@/components/media/PreloadImage";
 import { PhonePreview } from "@/components/projects/PhonePreview";
 import { OpenProjectLink } from "@/components/projects/OpenProjectLink";
 import { BeforeAndAfter, EnlargeableMedia, ScrollToHash, ToolTags } from "@/components";
@@ -20,6 +21,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "./page.module.scss";
+
+const heroSizes = "(max-width: 1200px) 100vw, 1200px";
 
 export const dynamicParams = false;
 
@@ -143,10 +146,11 @@ export default async function ProjectCaseStudy({
       </Column>
 
       {/* Hero */}
+      {!project.phonePreview && <PreloadImage src={project.coverImage} sizes={heroSizes} />}
       <ProjectTransition slug={project.slug}>
-        {project.phonePreview ? <PhonePreview project={project} priority /> : <Media
+        {project.phonePreview ? <PhonePreview project={project} priority lead /> : <Media
           priority
-          sizes="(max-width: 1200px) 100vw, 1200px"
+          sizes={heroSizes}
           aspectRatio="16 / 9"
           radius="l"
           objectFit={project.fullBleedCover ? "cover" : "contain"}

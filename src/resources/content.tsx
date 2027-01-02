@@ -336,52 +336,52 @@ const gallery: Gallery = {
       images: [
         {
           src: "/images/projects/mkt/proworkflow/File10.png",
-          alt: "File10.png",
+          alt: "ProWorkflow homepage with project charts, team workload and weekly tracked time",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File11.png",
-          alt: "File11.png",
+          alt: "Time tracking in ProWorkflow with a running timer, manual log form and mobile app",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File12.png",
-          alt: "File12.png",
+          alt: "Project summary cards for time spent, budget, due date, margin and profit",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File13.png",
-          alt: "File13.png",
+          alt: "Quote editor with a list of quotes and their approval status",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File14.png",
-          alt: "File14.png",
+          alt: "Project messages with a thread list, an open message and a notification",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File15.png",
-          alt: "File15.png",
+          alt: "Team structure chart where staff are dragged between groups and roles",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File16.png",
-          alt: "File16.png",
+          alt: "Invoice editor with a three-step flow for creating an invoice",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File17.png",
-          alt: "File17.png",
+          alt: "Task details with work stage history, project files and tracked time",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File18.png",
-          alt: "File18.png",
+          alt: "Client list with a company details window showing its contacts",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File19.png",
-          alt: "File19.png",
+          alt: "Roles and permissions settings with a warning about clients without a role",
           orientation: "horizontal",
         },
         // {
@@ -391,27 +391,27 @@ const gallery: Gallery = {
         // },
         {
           src: "/images/projects/mkt/proworkflow/File20.png",
-          alt: "File20.png",
+          alt: "Report menu beside a summary of projects grouped by client",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File21.png",
-          alt: "File21.png",
+          alt: "Weekly schedule showing the tasks assigned to each staff member",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File22.png",
-          alt: "File22.png",
+          alt: "Products and services table with cost, margin and profit forecasts",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File23-2.png",
-          alt: "File23-2.png",
+          alt: "Weekly timesheet calendar with a form for adding a time entry",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File23.png",
-          alt: "File23.png",
+          alt: "Task with a running timer, tracked time and a profit forecast",
           orientation: "horizontal",
         },
 
@@ -442,12 +442,12 @@ const gallery: Gallery = {
         // },
         {
           src: "/images/projects/mkt/proworkflow/File8.png",
-          alt: "File8.png",
+          alt: "Gantt chart of a multi-phase project with completed, active and overdue items",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File9.png",
-          alt: "File9.png",
+          alt: "Kanban board with a task card being dragged between columns",
           orientation: "horizontal",
         },
         // {
@@ -467,22 +467,22 @@ const gallery: Gallery = {
         // },
         {
           src: "/images/projects/mkt/proworkflow/File24.jpg",
-          alt: "File24.jpg",
+          alt: "ProWorkflow Kanban board on a desktop computer",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File25.jpg",
-          alt: "File25.jpg",
+          alt: "Two people working beside a ProWorkflow Gantt chart on a desktop computer",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File26.jpg",
-          alt: "File26.jpg",
+          alt: "Person taking notes beside a laptop showing a ProWorkflow Gantt chart",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/proworkflow/File27.jpg",
-          alt: "File27.jpg",
+          alt: "Person holding a laptop that shows a ProWorkflow Kanban board",
           orientation: "horizontal",
         },
       ],
@@ -493,32 +493,32 @@ const gallery: Gallery = {
       images: [
         {
           src: "/images/projects/mkt/ui/01.png",
-          alt: "01.png",
+          alt: "Urban Intelligence planning dashboard with maps, charts and asset views",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/ui/02.png",
-          alt: "02.png",
+          alt: "Urban Intelligence dashboard screens and a list of its features",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/ui/03.png",
-          alt: "03.png",
+          alt: "Exporting a property report from the Urban Intelligence dashboard",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/ui/04.png",
-          alt: "04.png",
+          alt: "Adding and filtering map layers in the Urban Intelligence dashboard",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/ui/05.png",
-          alt: "05.png",
+          alt: "Flood risk for roads, with exposure, replacement cost and severity charts",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/ui/06.png",
-          alt: "06.png",
+          alt: "Urban Intelligence risk map on a laptop, tablet and phone, with a printed report",
           orientation: "horizontal",
         },
       ],
@@ -534,17 +534,17 @@ const gallery: Gallery = {
         // },
         {
           src: "/images/projects/mkt/mixr/mixr-1.png",
-          alt: "01.png",
+          alt: "Isometric icons of a phone scanning an image to reveal 3D objects, video and other media",
           orientation: "vertical",
         },
         {
           src: "/images/projects/mkt/joinery-scene/js-1.png",
-          alt: "01.png",
+          alt: "Cover and inside pages of the Joinery Scene ordering guide",
           orientation: "horizontal",
         },
         {
           src: "/images/projects/mkt/suncorp/suncorp-1.jpg",
-          alt: "01.png",
+          alt: "Suncorp “Let’s get started” screen on a phone, tablet and laptop",
           orientation: "horizontal",
         },
       ],

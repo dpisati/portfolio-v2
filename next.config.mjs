@@ -12,7 +12,9 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+      // Cloudflare adds its Web Analytics script to the live site.
+      `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+      "connect-src 'self' https://cloudflareinsights.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
       "font-src 'self' data:",
@@ -54,6 +56,11 @@ const nextConfig = {
     return config;
   },
   transpilePackages: ["next-mdx-remote"],
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // 90 is for the enlarged view, see EnlargeableMedia.
+    qualities: [75, 90],
+  },
   sassOptions: {
     compiler: "modern",
     silenceDeprecations: ["legacy-js-api"],

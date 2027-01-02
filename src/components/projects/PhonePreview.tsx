@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Project } from "@/resources/projects";
 import styles from "./PhonePreview.module.scss";
 
-export function PhonePreview({ project, priority }: { project: Project; priority?: boolean }) {
+export function PhonePreview({ project, priority, lead }: { project: Project; priority?: boolean; lead?: boolean }) {
   return (
     <div data-app={project.slug} className={styles.stage} style={{ backgroundColor: project.accentColor }}>
       {project.phonePreview?.map(({ file, alt, width, height }) => (
@@ -14,6 +14,7 @@ export function PhonePreview({ project, priority }: { project: Project; priority
             height={height}
             sizes="(max-width: 768px) 24vw, 300px"
             priority={priority}
+            fetchPriority={lead ? "high" : undefined}
           />
         </div>
       ))}

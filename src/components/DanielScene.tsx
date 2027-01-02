@@ -20,6 +20,7 @@ export function DanielScene({ scene }: { scene: "hero" | "design" | "contact" })
         src={scene === "contact" ? contactAvatar : "/images/daniel-" + scene + ".webp"}
         alt=""
         preload={scene === "hero"}
+        fetchPriority={scene === "hero" ? "high" : undefined}
       />
       {scene === "hero" ? (
         [

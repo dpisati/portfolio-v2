@@ -1,4 +1,5 @@
 import { ProjectTransition } from "../PageTransition";
+import { PreloadImage } from "@/components/media/PreloadImage";
 import { PhonePreview } from "./PhonePreview";
 import { CursorGlow } from "@/components/CursorGlow";
 import Image from "next/image";
@@ -10,18 +11,22 @@ import { Card, Column, Heading, Media, Row, Text } from "@once-ui-system/core";
 interface ProjectPreviewCardProps {
   project: Project;
   priority?: boolean;
+  /** The first card on the page, whose cover is fetched before anything else. */
+  lead?: boolean;
   featured?: boolean;
 }
+
+const coverSizes = "(max-width: 768px) calc(90vw - 40px), (max-width: 1100px) 40vw, 496px";
 
 const featuredTools: Record<string, string[]> = {
   syncaida: ["claude", "codex", "graphql", "react", "typescript", "tailwind"],
   proworkflow: ["figma", "react", "typescript", "graphql", "material-ui", "playwright"],
 };
 
-export function ProjectPreviewCard({ project, priority, featured }: ProjectPreviewCardProps) {
+export function ProjectPreviewCard({ project, priority, lead, featured }: ProjectPreviewCardProps) {
   const highlights = featured && featuredTools[project.slug];
   const cover = project.phonePreview ? (
-    <PhonePreview project={project} priority={priority} />
+    <PhonePreview project={project} priority={priority} lead={lead} />
   ) : project.laptopPreview ? (
     <div className={styles.preview} style={{ background: project.accentColor }}>
       <div className={styles.laptop}>
@@ -29,6 +34,7 @@ export function ProjectPreviewCard({ project, priority, featured }: ProjectPrevi
           src={project.coverImage}
           alt={`${project.title} cover`}
           priority={priority}
+          fetchPriority={lead ? "high" : undefined}
           width={1200}
           height={675}
           sizes="(max-width: 768px) 60vw, (max-width: 1100px) 30vw, 320px"
@@ -36,15 +42,18 @@ export function ProjectPreviewCard({ project, priority, featured }: ProjectPrevi
       </div>
     </div>
   ) : (
-    <Media
-      priority={priority}
-      sizes="(max-width: 768px) calc(90vw - 40px), (max-width: 1100px) 40vw, 496px"
-      aspectRatio="16 / 9"
-      objectFit="contain"
-      alt={`${project.title} cover`}
-      src={project.coverImage}
-      style={{ background: project.accentColor, padding: project.fullBleedCover ? 0 : "20px" }}
-    />
+    <>
+      {lead && <PreloadImage src={project.coverImage} sizes={coverSizes} />}
+      <Media
+        priority={priority}
+        sizes={coverSizes}
+        aspectRatio="16 / 9"
+        objectFit="contain"
+        alt={`${project.title} cover`}
+        src={project.coverImage}
+        style={{ background: project.accentColor, padding: project.fullBleedCover ? 0 : "20px" }}
+      />
+    </>
   );
   return (
     <Card

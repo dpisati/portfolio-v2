@@ -8,9 +8,6 @@ import s from "./GalleryCarousel.module.scss";
 
 export type GalleryImage = { src: string; alt: string; section: string };
 
-// Some gallery entries only carry their file name, which is no use as a caption.
-const isFileName = (alt: string) => /^\S+\.(png|jpe?g|webp|gif|svg)$/i.test(alt);
-
 type Props = { images: GalleryImage[]; start: number; onClose: () => void };
 
 /** Full screen viewer. Slides sit in a native scroll-snap track, so swipe and trackpad just work. */
@@ -22,7 +19,6 @@ export function GalleryCarousel({ images, start, onClose }: Props) {
   const [index, setIndex] = useState(start);
   const total = images.length;
   const { section, alt } = images[index];
-  const caption = alt && !isFileName(alt) ? alt : "";
 
   function show(next: number, behavior: ScrollBehavior) {
     target.current = next;
@@ -122,7 +118,7 @@ export function GalleryCarousel({ images, start, onClose }: Props) {
             {Math.abs(i - index) <= 1 && (
               <Image
                 src={image.src}
-                alt={isFileName(image.alt) ? `${image.section} illustration` : image.alt}
+                alt={image.alt}
                 width={1920}
                 height={1080}
                 loading="eager"
@@ -133,7 +129,7 @@ export function GalleryCarousel({ images, start, onClose }: Props) {
           </div>
         ))}
       </div>
-      <p className={s.caption}>{caption}</p>
+      <p className={s.caption}>{alt}</p>
       {total > 1 && (
         <>
           <button

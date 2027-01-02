@@ -1,6 +1,7 @@
 "use client";
 
 import { EnlargeableMedia } from "@/components/media/EnlargeableMedia";
+import { PreloadImage } from "@/components/media/PreloadImage";
 import { gallery } from "@/resources";
 import { syncaida } from "@/resources/syncaida";
 import { Grid, Column, Heading, Text, MasonryGrid } from "@once-ui-system/core";
@@ -14,6 +15,7 @@ const images: GalleryImage[] = [
     images.map(({ src, alt }) => ({ src, alt, section: title })),
   ),
 ];
+const leadSizes = "(max-width: 720px) 100vw, 50vw";
 const offsets = gallery.projects.map((_, index) =>
   gallery.projects
     .slice(0, index)
@@ -33,6 +35,7 @@ export default function GalleryView() {
             {syncaida.galleryIntro}
           </Text>
         </Column>
+        <PreloadImage src={syncaida.gallery[0].src} sizes={leadSizes} />
         <Grid columns="2" s={{ columns: 1 }} gap="16" fillWidth>
           {syncaida.gallery.map((image, index) => (
             <EnlargeableMedia
@@ -42,7 +45,8 @@ export default function GalleryView() {
               aspectRatio={image.aspectRatio ?? "16 / 9"}
               radius="m"
               objectFit="contain"
-              sizes="(max-width: 720px) 100vw, 50vw"
+              priority={index === 0}
+              sizes={leadSizes}
               onEnlarge={() => setOpened(index)}
             />
           ))}
